@@ -1,0 +1,28 @@
+; Moteur : Godot 4.3+ (GDScript, aucun asset externe)
+config_version=5
+
+[application]
+
+config/name="GreenCooling"
+config/description="Jeu de gestion écologique : reverdir le Sahara, boucler le phosphore, coopérer entre factions."
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.3", "GL Compatibility")
+
+[display]
+
+window/size/viewport_width=720
+window/size/viewport_height=1280
+window/size/window_width_override=432
+window/size/window_height_override=768
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+window/handheld/orientation=1
+
+[input_devices]
+
+pointing/emulate_mouse_from_touch=true
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"

@@ -1,0 +1,14 @@
+# Godot
+.godot/
+.import/
+*.translation
+export_presets.cfg
+export_credentials.cfg
+# Builds
+build/
+*.apk
+*.aab
+*.idsig
+# Divers
+.DS_Store
+*.tmp

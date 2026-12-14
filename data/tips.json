@@ -1,0 +1,42 @@
+{
+ "eau": [
+  "Les arbres à pivot profond descendent chercher l'eau où les herbes n'arrivent pas.",
+  "La vapeur des forêts peut entraîner l'air humide vers l'intérieur des terres.",
+  "Un sol nu renvoie la lumière : la sécheresse s'entretient d'elle-même."
+ ],
+ "sol": [
+  "Un sol sans matière organique retient peu l'eau et peu de nutriments.",
+  "Le phosphore exporté par les récoltes doit revenir au champ.",
+  "Les légumineuses nourrissent le sol avant de nourrir les gens."
+ ],
+ "littoral": [
+  "Les oiseaux marins ramènent du phosphore de la mer vers la terre.",
+  "Une pêche côtière trop intense appauvrit ce transfert.",
+  "Les arbres du littoral profitent de l'air humide venu de l'océan."
+ ],
+ "oasis": [
+  "Un palmier a les pieds dans l'eau et la tête dans le soleil.",
+  "Un couloir d'humidité aide la vapeur à circuler plus loin.",
+  "À l'ombre des palmiers, les cultures perdent moins d'eau."
+ ],
+ "urbain": [
+  "Un parking de moins, c'est souvent quelques degrés de moins en été.",
+  "On aime un quartier où l'on peut flâner et se retrouver.",
+  "Le temps libre nourrit la création : surveillez l'ennui."
+ ],
+ "agricole": [
+  "Moins de références produits, c'est du temps de travail libéré.",
+  "Un sol vivant demande moins d'engrais importé.",
+  "Les circuits courts rapprochent les gens de leur assiette."
+ ],
+ "route": [
+  "Une route secondaire peu utilisée peut devenir piste cyclable ou citerne.",
+  "Les revêtements sombres emmagasinent la chaleur.",
+  "La mobilité douce se développe là où elle est sûre."
+ ],
+ "foret": [
+  "Une forêt mélangée résiste mieux aux incendies qu'une plantation uniforme.",
+  "Les aires de bivouac attirent un tourisme lent.",
+  "Le confort ressenti dépend autant de l'ombre que de la température."
+ ]
+}

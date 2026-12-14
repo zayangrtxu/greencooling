@@ -1,0 +1,467 @@
+[
+ {
+  "id": "forage_captage",
+  "name": "Forage et maille de captage",
+  "bot": "AdminEau",
+  "faction": "tropicaux",
+  "cost": 40,
+  "duration": 2,
+  "order": 1,
+  "effects": {
+   "soil": 0.1,
+   "econ": 0.03,
+   "value": 4
+  },
+  "gives": "puits",
+  "gauges": {
+   "capitaux": 2
+  }
+ },
+ {
+  "id": "pompe_biotique",
+  "name": "Couloir de pompe biotique",
+  "bot": "AdminEau",
+  "faction": "tropicaux",
+  "cost": 60,
+  "duration": 3,
+  "order": 2,
+  "prereq": "forage_captage",
+  "effects": {
+   "soil": 0.18,
+   "econ": 0.05,
+   "value": 6
+  },
+  "gives": "pompe",
+  "lessons": {
+   "prereq": "pompe_prereq"
+  },
+  "hint_prereq": "Un forage d'abord"
+ },
+ {
+  "id": "pepiniere_acacias",
+  "name": "Pépinière d'acacias (Faidherbia)",
+  "bot": "AdminHorticulture",
+  "faction": "tropicaux",
+  "cost": 35,
+  "duration": 2,
+  "order": 1,
+  "effects": {
+   "soil": 0.1,
+   "econ": 0.02,
+   "value": 3
+  },
+  "gives": "semences"
+ },
+ {
+  "id": "palmeraie_dattiers",
+  "name": "Palmeraie de dattiers (bioéthanol)",
+  "bot": "AdminHorticulture",
+  "faction": "tropicaux",
+  "cost": 70,
+  "duration": 3,
+  "order": 3,
+  "prereq": "pompe_biotique",
+  "effects": {
+   "soil": 0.16,
+   "econ": 0.12,
+   "value": 8
+  },
+  "gauges": {
+   "capitaux": 3
+  },
+  "lessons": {
+   "prereq": "palmiers_prereq"
+  }
+ },
+ {
+  "id": "cereales_legumineuses",
+  "name": "Céréales et légumineuses",
+  "bot": "AdminHorticulture",
+  "faction": "tropicaux",
+  "cost": 45,
+  "duration": 2,
+  "order": 3,
+  "prereq": "compost_phosphore",
+  "effects": {
+   "soil": 0.14,
+   "econ": 0.08,
+   "value": 5
+  },
+  "lessons": {
+   "prereq": "cereales_prereq"
+  }
+ },
+ {
+  "id": "compost_phosphore",
+  "name": "Toilettes sèches et compost de phosphore",
+  "bot": "AdminCompostage",
+  "faction": "tropicaux",
+  "cost": 30,
+  "duration": 2,
+  "order": 1,
+  "effects": {
+   "soil": 0.12,
+   "econ": 0.02,
+   "value": 4
+  },
+  "gives": "compost"
+ },
+ {
+  "id": "campement_reboisement",
+  "name": "Campement de reforestation",
+  "bot": "AdminCompostage",
+  "faction": "tropicaux",
+  "cost": 45,
+  "duration": 2,
+  "order": 1,
+  "effects": {
+   "soil": 0.08,
+   "econ": 0.05,
+   "value": 4
+  },
+  "gives": "campement"
+ },
+ {
+  "id": "terrasses_diguettes",
+  "name": "Terrasses et diguettes",
+  "bot": "AdminTerrassement",
+  "faction": "tropicaux",
+  "cost": 35,
+  "duration": 2,
+  "order": 1,
+  "effects": {
+   "soil": 0.1,
+   "econ": 0.04,
+   "value": 3
+  },
+  "gives": "terrasses"
+ },
+ {
+  "id": "solaire_pompage",
+  "name": "Mini-centrale solaire de pompage",
+  "bot": "AdminSolarBuild",
+  "faction": "tropicaux",
+  "cost": 65,
+  "duration": 3,
+  "order": 2,
+  "requires": "transfert_competences",
+  "requires_label": "Les Septentrionaux doivent conclure un accord de transfert de compétences.",
+  "effects": {
+   "soil": 0.06,
+   "econ": 0.15,
+   "value": 7
+  },
+  "gives": "solaire",
+  "lessons": {
+   "lever": "solaire_lever"
+  }
+ },
+ {
+  "id": "grenades_vertes",
+  "name": "Grenades de graines vertes",
+  "bot": "AdminMilitaire",
+  "faction": "tropicaux",
+  "cost": 55,
+  "duration": 2,
+  "order": 2,
+  "requires": "modularite",
+  "requires_label": "Les Septentrionaux doivent fournir des appareils modulaires et réparables.",
+  "effects": {
+   "soil": 0.12,
+   "econ": 0,
+   "value": 4
+  },
+  "gauges": {
+   "ordre": 3,
+   "guerre": 3
+  },
+  "lessons": {
+   "lever": "grenades_lever"
+  }
+ },
+ {
+  "id": "arganiers_paturage",
+  "name": "Arganiers et pâturage arboricole",
+  "bot": "AdminChevres",
+  "faction": "tropicaux",
+  "cost": 50,
+  "duration": 3,
+  "order": 3,
+  "needs_coastal": true,
+  "requires": "peche_reduite",
+  "requires_label": "Zone côtière uniquement ; les Septentrionaux doivent réduire la pêche côtière.",
+  "effects": {
+   "soil": 0.16,
+   "econ": 0.1,
+   "value": 6
+  },
+  "lessons": {
+   "coastal": "arganiers_coastal",
+   "lever": "arganiers_lever"
+  }
+ },
+ {
+  "id": "formation_locale",
+  "name": "Formation agro-écologique locale",
+  "bot": "AdminEcole",
+  "faction": "tropicaux",
+  "cost": 30,
+  "duration": 2,
+  "order": 1,
+  "effects": {
+   "soil": 0.06,
+   "econ": 0.08,
+   "value": 3
+  },
+  "gives": "formation",
+  "gauges": {
+   "rebellion": -3
+  }
+ },
+ {
+  "id": "peche_reduite",
+  "name": "Réduire la pêche côtière",
+  "bot": "AdminDiplomatie",
+  "faction": "septentrionaux",
+  "cost": 40,
+  "duration": 2,
+  "order": 1,
+  "effects": {
+   "soil": 0.08,
+   "econ": -0.03,
+   "value": 3
+  },
+  "gives": "peche_reduite",
+  "gauges": {
+   "capitaux": -3
+  }
+ },
+ {
+  "id": "vrac_reutilisable",
+  "name": "Réseau de vrac et d'emballages réutilisables",
+  "bot": "AdminCompostage",
+  "faction": "septentrionaux",
+  "cost": 35,
+  "duration": 2,
+  "order": 1,
+  "effects": {
+   "soil": 0.1,
+   "econ": 0.02,
+   "value": 5
+  },
+  "gives": "dechets_reduits"
+ },
+ {
+  "id": "transfert_dechets",
+  "name": "Déchets non recyclables vers les campements du Sahara",
+  "bot": "AdminCompostage",
+  "faction": "septentrionaux",
+  "cost": 45,
+  "duration": 2,
+  "order": 2,
+  "prereq": "vrac_reutilisable",
+  "requires": "campement",
+  "requires_label": "Les Tropicaux doivent avoir installé des campements de reforestation.",
+  "effects": {
+   "soil": 0.07,
+   "econ": 0.03,
+   "value": 4
+  },
+  "lessons": {
+   "prereq": "dechets_prereq",
+   "lever": "dechets_lever"
+  }
+ },
+ {
+  "id": "usine_velomobile",
+  "name": "Site de production de vélomobiles",
+  "bot": "Velomobile",
+  "faction": "septentrionaux",
+  "cost": 60,
+  "duration": 3,
+  "order": 2,
+  "requires": "solaire",
+  "requires_label": "Les Tropicaux doivent fournir de l'énergie solaire.",
+  "effects": {
+   "soil": 0.1,
+   "econ": 0.12,
+   "value": 6
+  },
+  "gives": "velomobiles",
+  "lessons": {
+   "lever": "velomobile_lever"
+  }
+ },
+ {
+  "id": "reparabilite_modularite",
+  "name": "Réparabilité et modularité des appareils",
+  "bot": "AdminSolarBuild",
+  "faction": "septentrionaux",
+  "cost": 50,
+  "duration": 3,
+  "order": 2,
+  "effects": {
+   "soil": 0.1,
+   "econ": 0.05,
+   "value": 5
+  },
+  "gives": "modularite",
+  "gauges": {
+   "capitaux": -2
+  }
+ },
+ {
+  "id": "cours_distance",
+  "name": "Réseau de cours à distance",
+  "bot": "AdminEcole",
+  "faction": "septentrionaux",
+  "cost": 35,
+  "duration": 2,
+  "order": 1,
+  "effects": {
+   "soil": 0.08,
+   "econ": 0.03,
+   "value": 4
+  },
+  "gives": "ecole_distance",
+  "gauges": {
+   "rebellion": -2
+  }
+ },
+ {
+  "id": "pistes_cyclables",
+  "name": "Parkings convertis en pistes cyclables et jardins",
+  "bot": "AdminTerrassement",
+  "faction": "septentrionaux",
+  "cost": 40,
+  "duration": 2,
+  "order": 1,
+  "effects": {
+   "soil": 0.12,
+   "econ": 0.02,
+   "value": 4
+  },
+  "gives": "espaces_rendus"
+ },
+ {
+  "id": "camping_bivouac",
+  "name": "Campings et aires de bivouac",
+  "bot": "AdminTerrassement",
+  "faction": "septentrionaux",
+  "cost": 45,
+  "duration": 2,
+  "order": 3,
+  "prereq": "pistes_cyclables",
+  "effects": {
+   "soil": 0.12,
+   "econ": 0.1,
+   "value": 6
+  },
+  "lessons": {
+   "prereq": "camping_prereq"
+  }
+ },
+ {
+  "id": "festival_culturel",
+  "name": "Festivals et initiatives culturelles",
+  "bot": "AdminEcole",
+  "faction": "septentrionaux",
+  "cost": 40,
+  "duration": 2,
+  "order": 3,
+  "prereq": "cours_distance",
+  "effects": {
+   "soil": 0.1,
+   "econ": 0.06,
+   "value": 10
+  },
+  "lessons": {
+   "prereq": "festival_prereq"
+  }
+ },
+ {
+  "id": "sobriete_fusion",
+  "name": "Sobriété énergétique et recherche sur la fusion",
+  "bot": "AdminSolarBuild",
+  "faction": "septentrionaux",
+  "cost": 75,
+  "duration": 3,
+  "order": 3,
+  "prereq": "reparabilite_modularite",
+  "effects": {
+   "soil": 0.15,
+   "econ": 0.1,
+   "value": 8
+  },
+  "gauges": {
+   "capitaux": -4
+  },
+  "lessons": {
+   "prereq": "sobriete_prereq"
+  }
+ },
+ {
+  "id": "accord_transfert",
+  "name": "Accord de transfert de compétences",
+  "bot": "AdminDiplomatie",
+  "faction": "septentrionaux",
+  "cost": 55,
+  "duration": 2,
+  "order": 1,
+  "requires": "formation",
+  "requires_label": "Les Tropicaux doivent avoir formé des équipes locales.",
+  "effects": {
+   "soil": 0.04,
+   "econ": 0.02,
+   "value": 4
+  },
+  "gives": "transfert_competences",
+  "lessons": {
+   "lever": "accord_lever"
+  }
+ },
+ {
+  "id": "impot_transition",
+  "name": "Impôt de transition",
+  "bot": "AdminDiplomatie",
+  "faction": "both",
+  "cost": 0,
+  "duration": 1,
+  "order": 1,
+  "transient": true,
+  "reward": 70,
+  "gauges": {
+   "impots": 15,
+   "rebellion": 4,
+   "capitaux": 3
+  }
+ },
+ {
+  "id": "maintien_ordre",
+  "name": "Maintien de l'ordre public",
+  "bot": "AdminMilitaire",
+  "faction": "both",
+  "cost": 20,
+  "duration": 1,
+  "order": 1,
+  "transient": true,
+  "gauges": {
+   "ordre": 20,
+   "rebellion": -8
+  }
+ },
+ {
+  "id": "sommet_diplomatique",
+  "name": "Sommet diplomatique",
+  "bot": "AdminDiplomatie",
+  "faction": "both",
+  "cost": 30,
+  "duration": 1,
+  "order": 1,
+  "transient": true,
+  "gauges": {
+   "guerre": -12,
+   "rebellion": -2
+  }
+ }
+]

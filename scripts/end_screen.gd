@@ -1,0 +1,77 @@
+class_name EndScreen
+extends Control
+## Fin de partie : retraite au paradis retrouvé (victoire) ou game over (guerre / rébellion).
+
+signal replay
+signal menu
+
+var state: GameState
+
+
+func _init(game: GameState) -> void:
+	state = game
+
+
+func _ready() -> void:
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 16)
+	add_child(box)
+	box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var inner := VBoxContainer.new()
+	inner.add_theme_constant_override("separation", 16)
+	box.add_child(Ui.margin(inner, 36))
+	if state.won:
+		inner.add_child(Ui.label("Retraite bien méritée", 56, Ui.ACCENT))
+		inner.add_child(Ui.label("« Vous voyez, ici avant c'était un désert, et voyez le paradis que c'est devenu ! Il faut le protéger. »", 32, Ui.TEXT))
+	else:
+		inner.add_child(Ui.label("Game over", 64, Ui.BAD))
+		var why := "La guerre mondiale a éclaté : sécheresses et déluges à répétition en Europe, désolation totale au Sahara."
+		if state.end_reason == "rebellion":
+			why = "La rébellion a renversé le projet : sécheresses et déluges à répétition en Europe, désolation totale au Sahara."
+		inner.add_child(Ui.label(why, 30, Ui.TEXT))
+		inner.add_child(Ui.label("Chaque échec enseigne : relancez, et surtout coopérez avec l'autre camp.", 24, Ui.MUTED))
+	var spacer := Control.new()
+	spacer.custom_minimum_size = Vector2(0, 360)
+	inner.add_child(spacer)
+	inner.add_child(Ui.label("Score : %d · Grade : %s · Tour %d" % [state.score(), state.grade(), state.turn], 28, Ui.ACCENT))
+	var again := Ui.button("Rejouer", 36, Ui.ACCENT, Ui.BG)
+	again.pressed.connect(func(): replay.emit())
+	inner.add_child(again)
+	var home := Ui.button("Menu principal", 28, Ui.PANEL)
+	home.pressed.connect(func(): menu.emit())
+	inner.add_child(home)
+
+
+func _draw() -> void:
+	var w := size.x
+	var h := size.y
+	if state.won:
+		draw_rect(Rect2(0, 0, w, h), Color("#8fd0ee"))
+		draw_circle(Vector2(w * 0.8, h * 0.12), 70, Color("#fbe3a1"))
+		_hills(0.52, Color("#4f9a4a"), 0.0)
+		_hills(0.60, Color("#3a8a45"), 2.0)
+		for i in 8:
+			var x := w * (0.08 + i * 0.12)
+			var y := h * 0.60 + sin(x * 0.012 + 2.0) * 14.0
+			draw_rect(Rect2(x - 4, y - 6, 8, 40), Color("#6b4a2b"))
+			draw_circle(Vector2(x, y - 14), 26, Color("#2f7d3a"))
+		draw_circle(Vector2(w * 0.40, h * 0.66), 10, Color("#f2c9a0"))
+		draw_circle(Vector2(w * 0.47, h * 0.675), 7, Color("#f2c9a0"))
+		draw_circle(Vector2(w * 0.52, h * 0.675), 7, Color("#f2c9a0"))
+	else:
+		draw_rect(Rect2(0, 0, w, h), Color("#5a3b2e"))
+		draw_rect(Rect2(0, h * 0.5, w, h * 0.5), Color("#8c6a45"))
+		for i in 12:
+			var y := h * 0.52 + i * 18.0
+			draw_line(Vector2(10, y), Vector2(w - 10, y + sin(i) * 12.0), Color("#5a4028"), 3.0)
+		var flood := PackedVector2Array([Vector2(0, h * 0.62), Vector2(w * 0.5, h * 0.60), Vector2(w * 0.5, h * 0.72), Vector2(0, h * 0.74)])
+		draw_colored_polygon(flood, Color("#3a6a8a"))
+
+
+func _hills(base: float, color: Color, phase: float) -> void:
+	var pts := PackedVector2Array([Vector2(0, size.y)])
+	for i in 25:
+		var x := size.x * i / 24.0
+		pts.append(Vector2(x, size.y * base + sin(x * 0.012 + phase) * 30.0))
+	pts.append(Vector2(size.x, size.y))
+	draw_colored_polygon(pts, color)

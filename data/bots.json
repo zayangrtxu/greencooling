@@ -1,0 +1,72 @@
+[
+ {
+  "id": "AdminEau",
+  "name": "Maître des Puits",
+  "glyph": "P",
+  "color": "#3a86c8",
+  "desc": "Forages, mailles de captage et couloirs de pompe biotique : l'eau d'abord, la forêt ensuite."
+ },
+ {
+  "id": "AdminHorticulture",
+  "name": "Jardinier des Dunes",
+  "glyph": "J",
+  "color": "#4caf50",
+  "desc": "Pépinières, acacias, palmeraies de dattiers (bioéthanol), céréales et légumineuses."
+ },
+ {
+  "id": "AdminTerrassement",
+  "name": "Bulldozer Doux",
+  "glyph": "B",
+  "color": "#c9892b",
+  "desc": "Terrasses, diguettes, et côté Europe : reconversion des routes et parkings en jardins, pistes cyclables et bivouacs."
+ },
+ {
+  "id": "AdminCompostage",
+  "name": "Chef Compost",
+  "glyph": "C",
+  "color": "#8d6e3f",
+  "desc": "Toilettes sèches, compost, boucle du phosphore, campements de reforestation et vrac réutilisable."
+ },
+ {
+  "id": "AdminSolarBuild",
+  "name": "Bâtisseur Solaire",
+  "glyph": "S",
+  "color": "#f2b84b",
+  "desc": "Énergie solaire, sobriété énergétique, appareils modulaires et réparables, recherche sur la fusion."
+ },
+ {
+  "id": "AdminDiplomatie",
+  "name": "Diplomate des Sables",
+  "glyph": "D",
+  "color": "#b07acc",
+  "desc": "Accords, transferts de compétences, impôts de transition et sommets pour éviter la guerre."
+ },
+ {
+  "id": "AdminMilitaire",
+  "name": "Brigade Grenades Vertes",
+  "glyph": "G",
+  "color": "#5b8c5a",
+  "desc": "Reboisement de masse par grenades de graines. Ligne pacifiste : ordre public, logistique, arrêt économique d'urgence."
+ },
+ {
+  "id": "AdminChevres",
+  "name": "Berger des Arganiers",
+  "glyph": "A",
+  "color": "#d98c5f",
+  "desc": "Arganiers et pâturage arboricole, à condition d'un littoral vivant."
+ },
+ {
+  "id": "AdminEcole",
+  "name": "École du Vent",
+  "glyph": "E",
+  "color": "#4fb3b3",
+  "desc": "Formation locale, cours à distance et festivals : le temps libre nourrit la culture."
+ },
+ {
+  "id": "Velomobile",
+  "name": "Vélomobile Factory",
+  "glyph": "V",
+  "color": "#e0605a",
+  "desc": "Sites de production de vélomobiles et tour d'Europe : la mobilité sobre qui séduit."
+ }
+]

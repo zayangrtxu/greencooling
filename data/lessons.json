@@ -1,0 +1,19 @@
+{
+ "generic_prereq": "Un chantier a été terminé avant celui dont il dépendait. En écologie comme en maçonnerie, l'ordre d'achèvement compte.",
+ "generic_lever": "Il manquait une coopération du camp adverse. Ici, personne ne réussit seul.",
+ "generic_coastal": "Cette culture exigeait une autre situation géographique.",
+ "palmiers_prereq": "Vos palmiers dattiers sont morts : il fallait créer un couloir de pompe biotique.",
+ "pompe_prereq": "Votre pompe biotique n'a rien pompé : sans forage ni maille de captage, la vapeur n'a pas de relais. Commencez par l'eau.",
+ "cereales_prereq": "Vos céréales ont jauni : sans retour du phosphore (toilettes sèches et compost), le sol s'est épuisé en une saison.",
+ "arganiers_coastal": "Vos arganiers sont morts : ils n'étaient pas en zone côtière. Il n'y avait pas assez d'oiseaux pour ramener le phosphore de la mer vers la terre. Il fallait demander aux Septentrionaux de baisser la pêche côtière !",
+ "arganiers_lever": "Vos arganiers dépérissent malgré le littoral : trop peu d'oiseaux marins, car la pêche côtière reste trop forte. Il fallait demander aux Septentrionaux de la réduire.",
+ "solaire_lever": "Votre centrale solaire est tombée en panne faute de techniciens formés. Il fallait un accord de transfert de compétences, obtenu par la diplomatie septentrionale.",
+ "grenades_lever": "Vos lanceurs de graines se sont enrayés : sans appareils modulaires et réparables fournis par les Septentrionaux, impossible de les entretenir sur place.",
+ "dechets_prereq": "Vos déchets sont arrivés en vrac et mélangés. Sans réseau de vrac et d'emballages réutilisables en amont, le tri ne tient pas.",
+ "dechets_lever": "Vos déchets s'accumulent : aucun campement de reforestation n'était prêt à les recevoir (chauffage par incinérateur). Il fallait demander aux Tropicaux d'en installer.",
+ "velomobile_lever": "Votre usine est à l'arrêt : sans énergie solaire fournie par les Tropicaux, la production sobre n'a pas démarré.",
+ "camping_prereq": "Votre camping est vide : aucune piste cyclable ne le dessert.",
+ "festival_prereq": "Le festival n'a pas trouvé son public : sans cours à distance, le temps libre manquait.",
+ "sobriete_prereq": "La recherche sur la sobriété a calé : des appareils non réparables rendent toute économie d'énergie illusoire.",
+ "accord_lever": "L'accord est resté lettre morte : sans équipes locales formées par les Tropicaux, rien ne se transfère."
+}

@@ -1,0 +1,52 @@
+class_name TitleScreen
+extends Control
+## Écran titre : paysage dessiné (soleil, dunes, jeunes arbres).
+
+signal start_pressed
+
+
+func _ready() -> void:
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 18)
+	add_child(box)
+	box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var top := Control.new()
+	top.custom_minimum_size = Vector2(0, 170)
+	box.add_child(top)
+	box.add_child(Ui.label("GreenCooling", 88, Ui.ACCENT, HORIZONTAL_ALIGNMENT_CENTER))
+	box.add_child(Ui.label("Reverdir le Sahara, boucler le phosphore, refroidir la planète.", 30, Ui.TEXT, HORIZONTAL_ALIGNMENT_CENTER))
+	var spacer := Control.new()
+	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	box.add_child(spacer)
+	var play := Ui.button("Jouer", 44, Ui.ACCENT, Ui.BG)
+	play.pressed.connect(func(): start_pressed.emit())
+	box.add_child(Ui.margin(play, 70))
+	box.add_child(Ui.label("Prototype v0.1 · Godot 4", 20, Ui.MUTED, HORIZONTAL_ALIGNMENT_CENTER))
+	var bottom := Control.new()
+	bottom.custom_minimum_size = Vector2(0, 70)
+	box.add_child(bottom)
+
+
+func _draw() -> void:
+	var w := size.x
+	var h := size.y
+	draw_rect(Rect2(0, 0, w, h * 0.55), Color("#f0b861"))
+	draw_rect(Rect2(0, h * 0.55, w, h * 0.45), Color("#d9a85a"))
+	draw_circle(Vector2(w * 0.72, h * 0.30), 120, Color("#fbe3a1"))
+	_dune(0.62, 0.05, 0.0, Color("#d29c55"))
+	_dune(0.72, 0.06, 1.7, Color("#b9c46a"))
+	_dune(0.83, 0.05, 3.1, Color("#6aa65a"))
+	for i in 9:
+		var x := w * (0.08 + i * 0.105)
+		var y := h * 0.83 + sin(x * 0.02 + 3.1) * h * 0.05 * 0.5 + 18
+		draw_rect(Rect2(x - 3, y - 30, 6, 30), Color("#6b4a2b"))
+		draw_circle(Vector2(x, y - 38), 16, Color("#2f7d3a"))
+
+
+func _dune(base: float, amp: float, phase: float, color: Color) -> void:
+	var pts := PackedVector2Array([Vector2(0, size.y)])
+	for i in 25:
+		var x := size.x * i / 24.0
+		pts.append(Vector2(x, size.y * (base + sin(x * 0.012 + phase) * amp * 0.5)))
+	pts.append(Vector2(size.x, size.y))
+	draw_colored_polygon(pts, color)

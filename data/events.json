@@ -1,0 +1,155 @@
+[
+ {
+  "id": "secheresse",
+  "name": "Sécheresse prolongée",
+  "kind": "negatif",
+  "faction": "tropicaux",
+  "min_level": 1,
+  "text": "Les pluies se font attendre et les jeunes plants souffrent.",
+  "effects": {
+   "soil": -0.04,
+   "gauges": {
+    "rebellion": 2,
+    "capitaux": -2
+   }
+  }
+ },
+ {
+  "id": "el_nino",
+  "name": "El Niño",
+  "kind": "negatif",
+  "faction": "both",
+  "min_level": 1,
+  "text": "Les pluies sont décalées : les récoltes sont perturbées des deux côtés.",
+  "effects": {
+   "soil": -0.03,
+   "gauges": {
+    "rebellion": 2
+   }
+  }
+ },
+ {
+  "id": "ouragan",
+  "name": "Ouragan cyclique",
+  "kind": "negatif",
+  "faction": "both",
+  "min_level": 2,
+  "text": "Un ouragan ravage les infrastructures côtières.",
+  "effects": {
+   "soil": -0.05,
+   "econ": -0.04,
+   "gauges": {
+    "ordre": -4,
+    "capitaux": -3
+   }
+  }
+ },
+ {
+  "id": "incendie",
+  "name": "Incendie",
+  "kind": "negatif",
+  "faction": "both",
+  "min_level": 1,
+  "text": "Un feu de végétation file sur les chantiers.",
+  "effects": {
+   "soil": -0.05,
+   "gauges": {
+    "ordre": -3
+   }
+  }
+ },
+ {
+  "id": "pandemie",
+  "name": "Pandémie",
+  "kind": "negatif",
+  "faction": "both",
+  "min_level": 2,
+  "text": "Une épidémie ralentit les déplacements et l'économie.",
+  "effects": {
+   "econ": -0.06,
+   "gauges": {
+    "ordre": -5,
+    "capitaux": -5,
+    "rebellion": 3
+   }
+  }
+ },
+ {
+  "id": "conflit_fossile",
+  "name": "Conflit commercial sur les ressources fossiles",
+  "kind": "negatif",
+  "faction": "septentrionaux",
+  "min_level": 1,
+  "text": "Les prix de l'énergie flambent et les tensions montent.",
+  "effects": {
+   "econ": -0.05,
+   "gauges": {
+    "guerre": 3,
+    "capitaux": -4
+   }
+  }
+ },
+ {
+  "id": "gulf_stream",
+  "name": "Arrêt du Gulf Stream",
+  "kind": "negatif",
+  "faction": "septentrionaux",
+  "min_level": 2,
+  "hard_only": true,
+  "text": "Hivers extrêmes en Europe : les récoltes chutent et la colère gronde.",
+  "effects": {
+   "soil": -0.08,
+   "econ": -0.05,
+   "gauges": {
+    "guerre": 4,
+    "rebellion": 5
+   }
+  }
+ },
+ {
+  "id": "tour_velomobile",
+  "name": "Tour d'Europe en vélomobile",
+  "kind": "positif",
+  "faction": "septentrionaux",
+  "min_level": 1,
+  "text": "Un grand tour d'Europe en vélomobile booste la popularité du projet.",
+  "effects": {
+   "soil": 0.03,
+   "econ": 0.03,
+   "gauges": {
+    "capitaux": 6,
+    "rebellion": -4
+   }
+  }
+ },
+ {
+  "id": "baisse_co2",
+  "name": "Baisse des émissions de CO2",
+  "kind": "positif",
+  "faction": "both",
+  "min_level": 1,
+  "text": "Les émissions reculent : le scénario du GIEC s'améliore.",
+  "effects": {
+   "soil": 0.02,
+   "gauges": {
+    "guerre": -4,
+    "rebellion": -3,
+    "capitaux": 3
+   }
+  }
+ },
+ {
+  "id": "mousson",
+  "name": "Mousson généreuse",
+  "kind": "positif",
+  "faction": "tropicaux",
+  "min_level": 1,
+  "text": "Les pluies remontent loin vers le nord : la pompe biotique tourne à plein régime.",
+  "effects": {
+   "soil": 0.04,
+   "gauges": {
+    "capitaux": 2
+   }
+  }
+ }
+]

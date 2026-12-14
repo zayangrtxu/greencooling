@@ -1,0 +1,182 @@
+{
+ "tropicaux": [
+  {
+   "id": "hoggar",
+   "name": "Hoggar",
+   "x": 0.22,
+   "y": 0.1,
+   "theme": "eau",
+   "coastal": false,
+   "value": 38,
+   "econ": 0.35,
+   "soil": 0.28
+  },
+  {
+   "id": "adrar",
+   "name": "Adrar des Ifoghas",
+   "x": 0.72,
+   "y": 0.12,
+   "theme": "sol",
+   "coastal": false,
+   "value": 34,
+   "econ": 0.3,
+   "soil": 0.22
+  },
+  {
+   "id": "tibesti",
+   "name": "Tibesti",
+   "x": 0.46,
+   "y": 0.29,
+   "theme": "eau",
+   "coastal": false,
+   "value": 40,
+   "econ": 0.25,
+   "soil": 0.3
+  },
+  {
+   "id": "atlantique",
+   "name": "Côte atlantique",
+   "x": 0.18,
+   "y": 0.44,
+   "theme": "littoral",
+   "coastal": true,
+   "value": 46,
+   "econ": 0.45,
+   "soil": 0.35
+  },
+  {
+   "id": "air",
+   "name": "Aïr",
+   "x": 0.74,
+   "y": 0.46,
+   "theme": "oasis",
+   "coastal": false,
+   "value": 36,
+   "econ": 0.3,
+   "soil": 0.2
+  },
+  {
+   "id": "fezzan",
+   "name": "Fezzan",
+   "x": 0.45,
+   "y": 0.62,
+   "theme": "oasis",
+   "coastal": false,
+   "value": 32,
+   "econ": 0.28,
+   "soil": 0.18
+  },
+  {
+   "id": "mauritanie",
+   "name": "Littoral mauritanien",
+   "x": 0.2,
+   "y": 0.8,
+   "theme": "littoral",
+   "coastal": true,
+   "value": 44,
+   "econ": 0.4,
+   "soil": 0.32
+  },
+  {
+   "id": "kharga",
+   "name": "Oasis de Kharga",
+   "x": 0.72,
+   "y": 0.82,
+   "theme": "sol",
+   "coastal": false,
+   "value": 42,
+   "econ": 0.38,
+   "soil": 0.34
+  }
+ ],
+ "septentrionaux": [
+  {
+   "id": "bretagne",
+   "name": "Bretagne",
+   "x": 0.22,
+   "y": 0.1,
+   "theme": "agricole",
+   "coastal": false,
+   "value": 40,
+   "econ": 0.55,
+   "soil": 0.4
+  },
+  {
+   "id": "flandre",
+   "name": "Flandre",
+   "x": 0.72,
+   "y": 0.12,
+   "theme": "route",
+   "coastal": false,
+   "value": 44,
+   "econ": 0.65,
+   "soil": 0.35
+  },
+  {
+   "id": "ile_de_france",
+   "name": "Île-de-France",
+   "x": 0.46,
+   "y": 0.29,
+   "theme": "urbain",
+   "coastal": false,
+   "value": 50,
+   "econ": 0.75,
+   "soil": 0.3
+  },
+  {
+   "id": "beauce",
+   "name": "Beauce",
+   "x": 0.18,
+   "y": 0.44,
+   "theme": "agricole",
+   "coastal": false,
+   "value": 38,
+   "econ": 0.55,
+   "soil": 0.38
+  },
+  {
+   "id": "rhone",
+   "name": "Vallée du Rhône",
+   "x": 0.74,
+   "y": 0.46,
+   "theme": "route",
+   "coastal": false,
+   "value": 42,
+   "econ": 0.62,
+   "soil": 0.42
+  },
+  {
+   "id": "lombardie",
+   "name": "Plaine du Pô",
+   "x": 0.45,
+   "y": 0.62,
+   "theme": "urbain",
+   "coastal": false,
+   "value": 46,
+   "econ": 0.7,
+   "soil": 0.34
+  },
+  {
+   "id": "cantabrique",
+   "name": "Cantabrique",
+   "x": 0.2,
+   "y": 0.8,
+   "theme": "foret",
+   "coastal": false,
+   "value": 36,
+   "econ": 0.5,
+   "soil": 0.5
+  },
+  {
+   "id": "baviere",
+   "name": "Bavière",
+   "x": 0.72,
+   "y": 0.82,
+   "theme": "foret",
+   "coastal": false,
+   "value": 40,
+   "econ": 0.6,
+   "soil": 0.46
+  }
+ ]
+}
