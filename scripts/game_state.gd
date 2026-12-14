@@ -19,10 +19,12 @@ var events: Array = []
 var lessons: Dictionary = {}
 var notes: Array = []
 var plot_defs: Dictionary = {}
+var means_defs: Dictionary = {}
+var difficulty_defs: Dictionary = {}
 
 var player_faction := "tropicaux"
 var mode := "libre"           # "libre" ou "fixe"
-var hard := false
+var difficulty := "moyen"  # facile / moyen / difficile (data/difficulty.json)
 var beginner := true
 var turn := 1
 var plots := {"tropicaux": [], "septentrionaux": []}
@@ -47,13 +49,15 @@ func _init() -> void:
 	lessons = DataStore.load_json(DATA_DIR + "lessons.json")
 	notes = DataStore.load_json(DATA_DIR + "notes.json")
 	plot_defs = DataStore.load_json(DATA_DIR + "plots.json")
+	means_defs = DataStore.load_json(DATA_DIR + "means.json")
+	difficulty_defs = DataStore.load_json(DATA_DIR + "difficulty.json")
 	_tips = DataStore.load_json(DATA_DIR + "tips.json")
 
 
-func new_game(faction: String, game_mode: String, is_hard: bool, is_beginner: bool, seed_value := -1) -> void:
+func new_game(faction: String, game_mode: String, level_id: String, is_beginner: bool, seed_value := -1) -> void:
 	player_faction = faction
 	mode = game_mode
-	hard = is_hard
+	difficulty = level_id if difficulty_defs.has(level_id) else "moyen"
 	beginner = is_beginner
 	if seed_value >= 0:
 		rng.seed = seed_value
@@ -98,6 +102,48 @@ func switch_faction() -> void:
 
 func _empty_slot() -> Dictionary:
 	return {"task": "", "progress": 0, "status": "empty"}
+
+
+## Difficulté : vrai seulement en Difficile (Gulf Stream, captage absent).
+func hard() -> bool:
+	return bool(difficulty_defs[difficulty].get("hard_events", false))
+
+
+func difficulty_label() -> String:
+	return difficulty_defs[difficulty]["label"]
+
+
+func means_name(id: String) -> String:
+	for m in means_defs["means"]:
+		if m["id"] == id:
+			return m["name"]
+	return id
+
+
+## Moyens techniques encore disponibles pour un camp (stock moins ceux mobilisés).
+func means_available(faction: String, id: String) -> int:
+	var total := int(means_defs["pools"][faction].get(id, 0))
+	for p in plots[faction]:
+		for s in p["slots"]:
+			if s["status"] == "running" or s["status"] == "failed":
+				total -= int(tasks[s["task"]].get("means", {}).get(id, 0))
+	return total
+
+
+func means_summary(faction: String) -> String:
+	var parts: Array = []
+	for m in means_defs["means"]:
+		if m["pool"] == faction:
+			parts.append("%s %d/%d" % [m["name"], means_available(faction, m["id"]), int(means_defs["pools"][faction][m["id"]])])
+	return " · ".join(parts)
+
+
+func means_text(t: Dictionary) -> String:
+	var parts: Array = []
+	var m: Dictionary = t.get("means", {})
+	for id in m:
+		parts.append("%d %s" % [int(m[id]), means_name(id).to_lower()])
+	return ", ".join(parts)
 
 
 func level() -> int:
@@ -184,6 +230,10 @@ func assign_problem(p: Dictionary, slot_idx: int, task_id: String) -> String:
 	for o in p["slots"]:
 		if o["task"] == task_id and (o["status"] == "running" or o["status"] == "done"):
 			return "Déjà engagée ici."
+	var need: Dictionary = t.get("means", {})
+	for id in need:
+		if means_available(p["faction"], id) < int(need[id]):
+			return "Moyens insuffisants : %s." % means_name(id).to_lower()
 	return ""
 
 
@@ -327,11 +377,11 @@ func _economy() -> void:
 
 
 func _random_event(reports: Array) -> void:
-	if rng.randf() > 0.4:
+	if rng.randf() > float(difficulty_defs[difficulty]["event_chance"]):
 		return
 	var pool: Array = []
 	for e in events:
-		if e.get("hard_only", false) and not hard:
+		if e.get("hard_only", false) and not hard():
 			continue
 		if int(e.get("min_level", 1)) > level():
 			continue
@@ -339,7 +389,7 @@ func _random_event(reports: Array) -> void:
 	if pool.is_empty():
 		return
 	var e: Dictionary = pool[rng.randi_range(0, pool.size() - 1)]
-	var severity := rng.randi_range(1, level())
+	var severity := rng.randi_range(1, mini(level(), int(difficulty_defs[difficulty]["severity_max"])))
 	_apply_event(e, severity)
 	if e["faction"] == "both" or e["faction"] == player_faction:
 		reports.append({
@@ -487,3 +537,49 @@ func alerts(faction: String) -> Array:
 		out.append({"level": 1, "text": "Capitaux en fuite"})
 	out.sort_custom(func(a, b): return a["level"] > b["level"])
 	return out
+
+
+# ---------------------------------------------------------------- Sauvegarde
+
+const SAVE_VERSION := 2
+
+
+func to_dict() -> Dictionary:
+	return {
+		"version": SAVE_VERSION, "player_faction": player_faction, "mode": mode,
+		"difficulty": difficulty, "beginner": beginner, "turn": turn, "plots": plots,
+		"ch": ch, "gauges": gauges, "levers": levers, "unlocked_notes": unlocked_notes,
+		"done_count": done_count, "journal": journal, "finished": finished, "won": won,
+		"end_reason": end_reason,
+	}
+
+
+## Restaure une partie ; renvoie false si les données sont invalides.
+func from_dict(d: Dictionary) -> bool:
+	if int(d.get("version", 0)) != SAVE_VERSION or not d.has("plots"):
+		return false
+	player_faction = d["player_faction"]
+	mode = d["mode"]
+	difficulty = d["difficulty"] if difficulty_defs.has(d["difficulty"]) else "moyen"
+	beginner = bool(d["beginner"])
+	turn = int(d["turn"])
+	plots = d["plots"]
+	for f in FACTIONS:
+		for p in plots[f]:
+			p["x"] = float(p["x"])
+			p["y"] = float(p["y"])
+			p["value"] = float(p["value"])
+			p["econ"] = float(p["econ"])
+			p["soil"] = float(p["soil"])
+			for sl in p["slots"]:
+				sl["progress"] = int(sl["progress"])
+	ch = d["ch"]
+	gauges = d["gauges"]
+	levers = d["levers"]
+	unlocked_notes = int(d["unlocked_notes"])
+	done_count = int(d["done_count"])
+	journal = d["journal"]
+	finished = bool(d["finished"])
+	won = bool(d["won"])
+	end_reason = d["end_reason"]
+	return true

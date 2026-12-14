@@ -2,7 +2,7 @@ class_name SetupScreen
 extends Control
 ## Choix du camp, du mode (Libre / Fixe), de la difficulté et des indices débutant.
 
-signal confirmed(faction: String, mode: String, hard: bool, beginner: bool)
+signal confirmed(faction: String, mode: String, beginner: bool)
 signal back
 
 const FACTION_TEXT := {
@@ -14,7 +14,7 @@ const MODE_TEXT := {
 	"fixe": "Fixe : vous gardez votre camp jusqu'au bout.",
 }
 
-var choice := {"faction": "tropicaux", "mode": "libre", "hard": false, "beginner": true}
+var choice := {"faction": "tropicaux", "mode": "libre", "beginner": true}
 var description: Label
 
 
@@ -31,15 +31,13 @@ func _ready() -> void:
 	inner.add_child(_toggle_row("faction", [["Tropicaux", "tropicaux"], ["Septentrionaux", "septentrionaux"]]))
 	inner.add_child(Ui.label("Mode de jeu", 28, Ui.MUTED))
 	inner.add_child(_toggle_row("mode", [["Libre", "libre"], ["Fixe", "fixe"]]))
-	inner.add_child(Ui.label("Difficulté", 28, Ui.MUTED))
-	inner.add_child(_toggle_row("hard", [["Normale", false], ["Difficile", true]]))
 	inner.add_child(Ui.label("Indices débutant", 28, Ui.MUTED))
 	inner.add_child(_toggle_row("beginner", [["Oui", true], ["Non", false]]))
 	description = Ui.label("", 24, Ui.TEXT)
 	description.custom_minimum_size = Vector2(0, 170)
 	inner.add_child(description)
 	var go := Ui.button("Commencer", 38, Ui.ACCENT, Ui.BG)
-	go.pressed.connect(func(): confirmed.emit(choice["faction"], choice["mode"], choice["hard"], choice["beginner"]))
+	go.pressed.connect(func(): confirmed.emit(choice["faction"], choice["mode"], choice["beginner"]))
 	inner.add_child(go)
 	var back_button := Ui.button("Retour", 28, Ui.PANEL)
 	back_button.pressed.connect(func(): back.emit())

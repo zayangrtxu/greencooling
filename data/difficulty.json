@@ -1,0 +1,20 @@
+{
+ "facile": {
+  "label": "Facile",
+  "event_chance": 0.22,
+  "severity_max": 1,
+  "hard_events": false
+ },
+ "moyen": {
+  "label": "Moyen",
+  "event_chance": 0.4,
+  "severity_max": 2,
+  "hard_events": false
+ },
+ "difficile": {
+  "label": "Difficile",
+  "event_chance": 0.62,
+  "severity_max": 3,
+  "hard_events": true
+ }
+}

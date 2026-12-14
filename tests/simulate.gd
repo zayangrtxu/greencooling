@@ -11,7 +11,7 @@ func _init() -> void:
 	var n := 200
 	for i in n:
 		var g := GameState.new()
-		g.new_game("tropicaux" if i % 2 == 0 else "septentrionaux", "libre", i % 3 == 0, false, i)
+		g.new_game("tropicaux" if i % 2 == 0 else "septentrionaux", "libre", ["facile", "moyen", "difficile"][i % 3], false, i)
 		var guard := 0
 		while not g.finished and guard < 150:
 			g.ai_play(g.player_faction, 2)

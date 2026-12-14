@@ -1,0 +1,106 @@
+{
+ "means": [
+  {
+   "id": "foreuses",
+   "name": "Foreuses",
+   "pool": "tropicaux"
+  },
+  {
+   "id": "camions_citernes",
+   "name": "Camions citernes",
+   "pool": "tropicaux"
+  },
+  {
+   "id": "engins_terrassement",
+   "name": "Engins de terrassement",
+   "pool": "tropicaux"
+  },
+  {
+   "id": "equipes_chantier",
+   "name": "Équipes de chantier",
+   "pool": "tropicaux"
+  },
+  {
+   "id": "pepinieres",
+   "name": "Pépinières",
+   "pool": "tropicaux"
+  },
+  {
+   "id": "drones_semis",
+   "name": "Drones de semis",
+   "pool": "tropicaux"
+  },
+  {
+   "id": "lanceurs_graines",
+   "name": "Lanceurs de grenades de graines",
+   "pool": "tropicaux"
+  },
+  {
+   "id": "ateliers_compost",
+   "name": "Ateliers de compostage",
+   "pool": "tropicaux"
+  },
+  {
+   "id": "engins_terrassement_s",
+   "name": "Engins de terrassement",
+   "pool": "septentrionaux"
+  },
+  {
+   "id": "equipes_chantier_s",
+   "name": "Équipes de chantier",
+   "pool": "septentrionaux"
+  },
+  {
+   "id": "robots",
+   "name": "Robots",
+   "pool": "septentrionaux"
+  },
+  {
+   "id": "ateliers_reparation",
+   "name": "Ateliers de réparation",
+   "pool": "septentrionaux"
+  },
+  {
+   "id": "camions_logistique",
+   "name": "Camions logistiques",
+   "pool": "septentrionaux"
+  },
+  {
+   "id": "ateliers_velomobile",
+   "name": "Ateliers de vélomobiles",
+   "pool": "septentrionaux"
+  },
+  {
+   "id": "studios_numeriques",
+   "name": "Studios numériques",
+   "pool": "septentrionaux"
+  },
+  {
+   "id": "equipes_culturelles",
+   "name": "Équipes culturelles",
+   "pool": "septentrionaux"
+  }
+ ],
+ "pools": {
+  "tropicaux": {
+   "foreuses": 3,
+   "camions_citernes": 5,
+   "engins_terrassement": 5,
+   "equipes_chantier": 10,
+   "pepinieres": 4,
+   "drones_semis": 3,
+   "lanceurs_graines": 2,
+   "ateliers_compost": 3
+  },
+  "septentrionaux": {
+   "engins_terrassement_s": 5,
+   "equipes_chantier_s": 10,
+   "robots": 4,
+   "ateliers_reparation": 3,
+   "camions_logistique": 4,
+   "ateliers_velomobile": 2,
+   "studios_numeriques": 3,
+   "equipes_culturelles": 3
+  }
+ }
+}

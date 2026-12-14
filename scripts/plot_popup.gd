@@ -19,12 +19,13 @@ func _render_plot() -> void:
 	clear()
 	var tropic: bool = plot["faction"] == "tropicaux"
 	add_title(plot["name"])
-	content.add_child(PlotLandscape.new(plot, state.hard))
+	content.add_child(PlotLandscape.new(plot, state.hard()))
 	content.add_child(Ui.label("%s : %d" % ["Valeur Carbon-Hydrix" if tropic else "Valeur culturelle", state.plot_value(plot)], 30))
 	content.add_child(_stat("Économie", plot["econ"], Ui.BLUE))
 	content.add_child(_stat("Sols" if tropic else "Satisfaction", plot["soil"], Ui.GOOD))
 	if state.beginner:
 		content.add_child(Ui.label("Conseil débutant : lancez d'abord les tâches d'ordre 1, puis 2, puis 3. Terminer un chantier avant celui dont il dépend le fait échouer.", 21, Ui.MUTED))
+	content.add_child(Ui.label("Moyens techniques disponibles : " + state.means_summary(plot["faction"]), 19, Ui.MUTED))
 	for i in GameState.SLOTS:
 		content.add_child(_slot_row(i))
 	var close_button := Ui.button("Fermer", 28, Ui.PANEL)
@@ -80,6 +81,9 @@ func _render_choose(slot_idx: int) -> void:
 	for t in state.available_tasks(plot["faction"]):
 		var problem := state.assign_problem(plot, slot_idx, t["id"])
 		var text := "%s\n%s · %d CH · %d tours · ordre %d" % [t["name"], state.bot_name(t["bot"]), int(t["cost"]), int(t["duration"]), int(t["order"])]
+		var means := state.means_text(t)
+		if means != "":
+			text += "\nMoyens : " + means
 		if t.has("requires"):
 			text += "\nDépend du camp adverse"
 		if problem != "":

@@ -15,6 +15,10 @@
   "gives": "puits",
   "gauges": {
    "capitaux": 2
+  },
+  "means": {
+   "foreuses": 1,
+   "equipes_chantier": 1
   }
  },
  {
@@ -35,7 +39,12 @@
   "lessons": {
    "prereq": "pompe_prereq"
   },
-  "hint_prereq": "Un forage d'abord"
+  "hint_prereq": "Un forage d'abord",
+  "means": {
+   "camions_citernes": 2,
+   "pepinieres": 1,
+   "equipes_chantier": 2
+  }
  },
  {
   "id": "pepiniere_acacias",
@@ -50,7 +59,11 @@
    "econ": 0.02,
    "value": 3
   },
-  "gives": "semences"
+  "gives": "semences",
+  "means": {
+   "pepinieres": 1,
+   "equipes_chantier": 1
+  }
  },
  {
   "id": "palmeraie_dattiers",
@@ -71,6 +84,11 @@
   },
   "lessons": {
    "prereq": "palmiers_prereq"
+  },
+  "means": {
+   "camions_citernes": 1,
+   "pepinieres": 1,
+   "equipes_chantier": 2
   }
  },
  {
@@ -89,6 +107,10 @@
   },
   "lessons": {
    "prereq": "cereales_prereq"
+  },
+  "means": {
+   "equipes_chantier": 2,
+   "camions_citernes": 1
   }
  },
  {
@@ -104,7 +126,11 @@
    "econ": 0.02,
    "value": 4
   },
-  "gives": "compost"
+  "gives": "compost",
+  "means": {
+   "ateliers_compost": 1,
+   "equipes_chantier": 1
+  }
  },
  {
   "id": "campement_reboisement",
@@ -119,7 +145,11 @@
    "econ": 0.05,
    "value": 4
   },
-  "gives": "campement"
+  "gives": "campement",
+  "means": {
+   "ateliers_compost": 1,
+   "equipes_chantier": 2
+  }
  },
  {
   "id": "terrasses_diguettes",
@@ -134,7 +164,11 @@
    "econ": 0.04,
    "value": 3
   },
-  "gives": "terrasses"
+  "gives": "terrasses",
+  "means": {
+   "engins_terrassement": 2,
+   "equipes_chantier": 1
+  }
  },
  {
   "id": "solaire_pompage",
@@ -154,6 +188,10 @@
   "gives": "solaire",
   "lessons": {
    "lever": "solaire_lever"
+  },
+  "means": {
+   "equipes_chantier": 2,
+   "camions_citernes": 1
   }
  },
  {
@@ -177,6 +215,10 @@
   },
   "lessons": {
    "lever": "grenades_lever"
+  },
+  "means": {
+   "drones_semis": 1,
+   "lanceurs_graines": 1
   }
  },
  {
@@ -198,6 +240,10 @@
   "lessons": {
    "coastal": "arganiers_coastal",
    "lever": "arganiers_lever"
+  },
+  "means": {
+   "pepinieres": 1,
+   "equipes_chantier": 1
   }
  },
  {
@@ -216,6 +262,9 @@
   "gives": "formation",
   "gauges": {
    "rebellion": -3
+  },
+  "means": {
+   "equipes_chantier": 1
   }
  },
  {
@@ -234,6 +283,9 @@
   "gives": "peche_reduite",
   "gauges": {
    "capitaux": -3
+  },
+  "means": {
+   "camions_logistique": 1
   }
  },
  {
@@ -249,7 +301,11 @@
    "econ": 0.02,
    "value": 5
   },
-  "gives": "dechets_reduits"
+  "gives": "dechets_reduits",
+  "means": {
+   "camions_logistique": 1,
+   "equipes_chantier_s": 1
+  }
  },
  {
   "id": "transfert_dechets",
@@ -270,6 +326,9 @@
   "lessons": {
    "prereq": "dechets_prereq",
    "lever": "dechets_lever"
+  },
+  "means": {
+   "camions_logistique": 2
   }
  },
  {
@@ -290,6 +349,11 @@
   "gives": "velomobiles",
   "lessons": {
    "lever": "velomobile_lever"
+  },
+  "means": {
+   "ateliers_velomobile": 1,
+   "robots": 1,
+   "equipes_chantier_s": 1
   }
  },
  {
@@ -308,6 +372,10 @@
   "gives": "modularite",
   "gauges": {
    "capitaux": -2
+  },
+  "means": {
+   "ateliers_reparation": 1,
+   "robots": 1
   }
  },
  {
@@ -326,6 +394,9 @@
   "gives": "ecole_distance",
   "gauges": {
    "rebellion": -2
+  },
+  "means": {
+   "studios_numeriques": 1
   }
  },
  {
@@ -341,7 +412,11 @@
    "econ": 0.02,
    "value": 4
   },
-  "gives": "espaces_rendus"
+  "gives": "espaces_rendus",
+  "means": {
+   "engins_terrassement_s": 1,
+   "equipes_chantier_s": 2
+  }
  },
  {
   "id": "camping_bivouac",
@@ -359,6 +434,10 @@
   },
   "lessons": {
    "prereq": "camping_prereq"
+  },
+  "means": {
+   "engins_terrassement_s": 1,
+   "equipes_chantier_s": 1
   }
  },
  {
@@ -377,6 +456,9 @@
   },
   "lessons": {
    "prereq": "festival_prereq"
+  },
+  "means": {
+   "equipes_culturelles": 1
   }
  },
  {
@@ -398,6 +480,10 @@
   },
   "lessons": {
    "prereq": "sobriete_prereq"
+  },
+  "means": {
+   "robots": 2,
+   "ateliers_reparation": 1
   }
  },
  {
@@ -418,6 +504,9 @@
   "gives": "transfert_competences",
   "lessons": {
    "lever": "accord_lever"
+  },
+  "means": {
+   "studios_numeriques": 1
   }
  },
  {
@@ -434,7 +523,8 @@
    "impots": 15,
    "rebellion": 4,
    "capitaux": 3
-  }
+  },
+  "means": {}
  },
  {
   "id": "maintien_ordre",
@@ -448,7 +538,8 @@
   "gauges": {
    "ordre": 20,
    "rebellion": -8
-  }
+  },
+  "means": {}
  },
  {
   "id": "sommet_diplomatique",
@@ -462,6 +553,7 @@
   "gauges": {
    "guerre": -12,
    "rebellion": -2
-  }
+  },
+  "means": {}
  }
 ]

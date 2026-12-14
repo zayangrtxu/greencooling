@@ -4,6 +4,7 @@ extends Control
 
 signal finished(won: bool)
 signal quit_to_menu
+signal load_requested
 
 const GAUGES := [
 	["impots", "Impôts", Ui.WARN],
@@ -14,6 +15,7 @@ const GAUGES := [
 ]
 
 var state: GameState
+var music: Music
 var map: MapView
 var hud_title: Label
 var hud_turn: Label
@@ -27,8 +29,9 @@ var tip_box: PanelContainer = null
 var _queue: Array = []
 
 
-func _init(game: GameState) -> void:
+func _init(game: GameState, player: Music = null) -> void:
 	state = game
+	music = player
 
 
 func _ready() -> void:
@@ -79,7 +82,7 @@ func _build_top_bar() -> Control:
 		info.add_child(l)
 	row.add_child(info)
 	var alerts := Ui.button("ALERTS", 20, Ui.BAD.darkened(0.25))
-	alerts.custom_minimum_size = Vector2(132, 54)
+	alerts.custom_minimum_size = Vector2(140, 64)
 	alerts.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	alerts.pressed.connect(_toggle_alerts)
 	row.add_child(alerts)
@@ -114,7 +117,7 @@ func _fill_bots() -> void:
 	for c in bot_box.get_children():
 		bot_box.remove_child(c)
 		c.queue_free()
-	for b in state.bots_for(state.player_faction):
+	for b in state.bots:
 		var icon := BotIcon.new(b)
 		icon.pressed.connect(_on_bot_pressed.bind(b))
 		bot_box.add_child(icon)
@@ -123,7 +126,7 @@ func _fill_bots() -> void:
 func _refresh() -> void:
 	var f := state.player_faction
 	hud_title.text = "Tropicaux · Sahara" if f == "tropicaux" else "Septentrionaux · Europe"
-	hud_turn.text = "Tour %d · Niveau %d%s" % [state.turn, state.level(), " · Difficile" if state.hard else ""]
+	hud_turn.text = "Tour %d · Niveau %d%s" % [state.turn, state.level(), " · %s" % state.difficulty_label()]
 	hud_ch.text = "%d Carbon-Hydrix" % int(state.ch[f])
 	for k in gauge_bars:
 		gauge_bars[k].value = state.gauges[k]
@@ -157,10 +160,10 @@ func _show_actions() -> void:
 		swap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		swap.pressed.connect(_on_switch)
 		row.add_child(swap)
-	var menu := Ui.button("Menu", 24, Ui.PANEL_LIGHT)
-	menu.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	menu.pressed.connect(func(): quit_to_menu.emit())
-	row.add_child(menu)
+	var options := Ui.button("Options", 24, Ui.PANEL_LIGHT)
+	options.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	options.pressed.connect(_show_options)
+	row.add_child(options)
 	v.add_child(row)
 	_set_bottom(v)
 
@@ -261,9 +264,14 @@ func _on_bot_pressed(bot: Dictionary) -> void:
 	m.content.add_child(Ui.label("Bot : " + bot["id"], 20, Ui.MUTED))
 	m.content.add_child(Ui.label(bot["desc"], 26))
 	m.content.add_child(Ui.label("Leviers d'action", 26, Ui.ACCENT))
-	for t in state.available_tasks(state.player_faction):
+	var any := false
+	for t in state.tasks.values():
 		if t["bot"] == bot["id"]:
-			m.content.add_child(Ui.label("• %s (%d CH, %d tours)" % [t["name"], int(t["cost"]), int(t["duration"])], 22))
+			any = true
+			var camp := "" if t["faction"] == "both" else (" (Tropicaux)" if t["faction"] == "tropicaux" else " (Septentrionaux)")
+			m.content.add_child(Ui.label("• %s%s (%d CH, %d tours)" % [t["name"], camp, int(t["cost"]), int(t["duration"])], 22))
+	if not any:
+		m.content.add_child(Ui.label("Aucun levier pour l'instant.", 22, Ui.MUTED))
 	var close_button := Ui.button("Fermer", 28, Ui.PANEL)
 	close_button.pressed.connect(m.close)
 	m.content.add_child(close_button)
@@ -285,8 +293,17 @@ func _show_notes() -> void:
 	add_child(m)
 
 
+func _show_options() -> void:
+	var o := OptionsPanel.new(state, music, true)
+	o.load_requested.connect(func(): load_requested.emit())
+	o.quit_requested.connect(func(): quit_to_menu.emit())
+	add_child(o)
+
+
 func _on_switch() -> void:
 	state.switch_faction()
+	if music != null:
+		music.play_for(state.player_faction)
 	_exit_alert_mode()
 	_fill_bots()
 	_show_actions()
