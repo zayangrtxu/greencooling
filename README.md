@@ -1,4 +1,8 @@
 # GreenCooling
+
+**[Play in browser](https://zayangrtxu.github.io/greencooling/)** (portrait, works on phones) · **[Download the Android APK (v0.3)](https://github.com/zayangrtxu/greencooling/releases/tag/v0.3)**
+
+**v0.3**: English in-game text; aerial map of edge-to-edge octagonal territories with 13 terrain profiles (erg, reg, wadi, oasis, sahel, coast, wetland, mountain, plain, city, valley, bocage, forest) and discreet procedural textures; imaginary place names (northern-sounding for the Septentrionaux, desert-sounding for the Tropicaux); clear land/sea contrast with a coastline; procedural images for the cooperation-success and failure endings; Web build and debug APK (arm64-v8a, Android 5+, tested headless only).
 > A grok bot architecture to sensibilise about phosphorus and climate emergency by creating and imaging solutions.
 > Please check my X account for more informations.
 > But also soon :
@@ -54,8 +58,7 @@ The in-game currency is **Carbon-Hydrix**.
 
 ### Known limits
 
-- The installable APK is not built yet; the game runs in the Godot editor on desktop.
-- The UI text in the game is still in French (English translation planned).
+- The debug APK has not yet been tested on a physical phone.
 - Music has not been listened to on a device yet; tests are automated and headless.
 - Balancing is rough: out of 200 automated AI-vs-AI games, 67 wins, 38 losses, 95 undecided.
 - Not implemented yet: multiple-choice diplomacy, fund transfers, per-bot units, detailed photogrammetry map of a territory.
