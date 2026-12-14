@@ -184,6 +184,12 @@ What could not be done in this version because of the project's economic constra
 - multiplayer mode;
 - making the whole game more pleasant.
 
+Production strategy:
+
+- heavy files (images, videos) will be generated at the very end of development, to save computing time and avoid energy-hungry server workloads;
+- 3D will be introduced progressively: a new 3D branch of the Android game will be created once the 2D version is finalised;
+- the Android version will then serve as the base for the PC and console versions, each on its own branch, possibly under different names.
+
 Fixes planned for the next versions:
 
 - add the remaining languages (Chinese, Hindi, Arabic, Bengali) to reach the 10 most spoken languages, with proper fonts and right-to-left/complex script shaping;
