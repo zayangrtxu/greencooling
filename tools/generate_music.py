@@ -167,6 +167,44 @@ def flute():
     return _finish(loop)
 
 
+
+def title():
+    """Musique d'accueil douce : arpèges de harpe en la pentatonique mineur, très lents."""
+    beat = 60.0 / 66.0 / 2.0
+    chords = [["A2", "E3", "A3", "C4", "E4", "A4"], ["F2", "C3", "F3", "A3", "C4", "F4"],
+              ["C3", "G3", "C4", "E4", "G4", "C5"], ["G2", "D3", "G3", "B3", "D4", "G4"]]
+    bars = 8
+    events = []
+    for b in range(bars):
+        chord = chords[b % 4]
+        for k in range(8):
+            note = chord[[0, 1, 2, 3, 4, 3, 2, 1][k]]
+            events.append(((b * 8 + k) * beat, note, 2.6, 0.9 if k else 1.0))
+    return render(events, bars * 8 * beat, harp_note)
+
+
+def beep():
+    """Petit bip de sélection (0,09 s)."""
+    n = int(0.09 * SR)
+    t = np.arange(n) / SR
+    snd = (np.sin(2 * np.pi * 988 * t) + 0.5 * np.sin(2 * np.pi * 1319 * t)) * np.exp(-t * 38)
+    snd *= np.minimum(1.0, t / 0.004)
+    return (snd / np.max(np.abs(snd)) * 0.5 * 32767).astype(np.int16)
+
+
+def save_sfx(name, data):
+    out = os.path.join(ROOT, "assets", "sfx")
+    os.makedirs(out, exist_ok=True)
+    with wave.open(os.path.join(out, name), "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(SR)
+        w.writeframes(data.tobytes())
+    print("écrit assets/sfx/" + name)
+
+
 if __name__ == "__main__":
     save("harpe_septentrionaux.wav", harp())
     save("flute_tropicaux.wav", flute())
+    save("title_gentle.wav", title())
+    save_sfx("beep.wav", beep())

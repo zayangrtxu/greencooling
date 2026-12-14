@@ -75,3 +75,32 @@ static func margin(child: Control, px: int) -> MarginContainer:
 
 static func level_color(level: int) -> Color:
 	return [GOOD, WARN, BAD][clampi(level, 0, 2)]
+
+
+## Rangée de boutons à choix unique et exclusif (aucun double état possible).
+static func choice_row(options: Array, selected: Variant, on_change: Callable, font_size := 28) -> HBoxContainer:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 12)
+	var buttons: Array = []
+	for o in options:
+		var b := button(o[0], font_size, PANEL)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.set_meta("value", o[1])
+		row.add_child(b)
+		buttons.append(b)
+	var refresh := func(sel: Variant) -> void:
+		for b in buttons:
+			var on: bool = b.get_meta("value") == sel
+			var bg := ACCENT if on else PANEL
+			var fg := BG if on else TEXT
+			for st in ["normal", "hover", "pressed"]:
+				b.add_theme_stylebox_override(st, box(bg, 18, Color(0, 0, 0, 0), 0, 10))
+			for c in ["font_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color"]:
+				b.add_theme_color_override(c, fg)
+	for b in buttons:
+		b.pressed.connect(func():
+			var v: Variant = b.get_meta("value")
+			refresh.call(v)
+			on_change.call(v))
+	refresh.call(selected)
+	return row

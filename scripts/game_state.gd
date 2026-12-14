@@ -86,7 +86,7 @@ func new_game(faction: String, game_mode: String, level_id: String, is_beginner:
 				"value": float(d["value"]), "econ": float(d["econ"]), "soil": float(d["soil"]),
 				"profile": d.get("profile", "plain"), "tips": _tips[d["theme"]], "slots": slots, "reached": false,
 			})
-	_log("Turn 1: pick a territory and assign a first task.")
+	_log(I18n.t("Turn 1: pick a territory and assign a first task."))
 
 
 # ---------------------------------------------------------------- Aides
@@ -110,13 +110,13 @@ func hard() -> bool:
 
 
 func difficulty_label() -> String:
-	return difficulty_defs[difficulty]["label"]
+	return I18n.t(difficulty_defs[difficulty]["label"])
 
 
 func means_name(id: String) -> String:
 	for m in means_defs["means"]:
 		if m["id"] == id:
-			return m["name"]
+			return I18n.t(m["name"])
 	return id
 
 
@@ -134,7 +134,7 @@ func means_summary(faction: String) -> String:
 	var parts: Array = []
 	for m in means_defs["means"]:
 		if m["pool"] == faction:
-			parts.append("%s %d/%d" % [m["name"], means_available(faction, m["id"]), int(means_defs["pools"][faction][m["id"]])])
+			parts.append(I18n.t("%s %d/%d") % [I18n.t(m["name"]), means_available(faction, m["id"]), int(means_defs["pools"][faction][m["id"]])])
 	return " · ".join(parts)
 
 
@@ -142,7 +142,7 @@ func means_text(t: Dictionary) -> String:
 	var parts: Array = []
 	var m: Dictionary = t.get("means", {})
 	for id in m:
-		parts.append("%d %s" % [int(m[id]), means_name(id).to_lower()])
+		parts.append(I18n.t("%d %s") % [int(m[id]), means_name(id).to_lower()])
 	return ", ".join(parts)
 
 
@@ -180,7 +180,7 @@ func reached_count(faction: String) -> int:
 func bot_name(bot_id: String) -> String:
 	for b in bots:
 		if b["id"] == bot_id:
-			return b["name"]
+			return I18n.t(b["name"])
 	return bot_id
 
 
@@ -222,18 +222,18 @@ func assign_problem(p: Dictionary, slot_idx: int, task_id: String) -> String:
 	var s: Dictionary = p["slots"][slot_idx]
 	var t: Dictionary = tasks[task_id]
 	if s["status"] != "empty":
-		return "Slot already in use."
+		return I18n.t("Slot already in use.")
 	if t["faction"] != "both" and t["faction"] != p["faction"]:
-		return "Task reserved for the other faction."
+		return I18n.t("Task reserved for the other faction.")
 	if ch[p["faction"]] < float(t["cost"]):
-		return "Not enough Carbon-Hydrix."
+		return I18n.t("Not enough Carbon-Hydrix.")
 	for o in p["slots"]:
 		if o["task"] == task_id and (o["status"] == "running" or o["status"] == "done"):
-			return "Already engaged here."
+			return I18n.t("Already engaged here.")
 	var need: Dictionary = t.get("means", {})
 	for id in need:
 		if means_available(p["faction"], id) < int(need[id]):
-			return "Not enough means: %s." % means_name(id).to_lower()
+			return I18n.t("Not enough means: %s.") % means_name(id).to_lower()
 	return ""
 
 
@@ -245,7 +245,7 @@ func _start_task(p: Dictionary, slot_idx: int, task_id: String) -> void:
 func assign(p: Dictionary, slot_idx: int, task_id: String) -> void:
 	var t: Dictionary = tasks[task_id]
 	_start_task(p, slot_idx, task_id)
-	_log("%s: %s started (%d turns)." % [p["name"], t["name"], int(t["duration"])])
+	_log(I18n.t("%s: %s started (%d turns).") % [p["name"], I18n.t(t["name"]), int(t["duration"])])
 
 
 func clear_slot(p: Dictionary, slot_idx: int) -> void:
@@ -273,7 +273,7 @@ func _resolve(p: Dictionary, idx: int, reports: Array) -> void:
 		_apply_gauges({"rebellion": 2.0})
 		if f == player_faction:
 			var lesson_id: String = t.get("lessons", {}).get(reason, "generic_" + reason)
-			reports.append({"kind": "lesson", "title": "Failed: " + t["name"], "body": lessons.get(lesson_id, "")})
+			reports.append({"kind": "lesson", "title": I18n.t("Failed: ") + I18n.t(t["name"]), "body": I18n.t(lessons.get(lesson_id, ""))})
 		return
 	var eff: Dictionary = t.get("effects", {})
 	p["soil"] = clampf(p["soil"] + float(eff.get("soil", 0.0)), 0.0, 1.0)
@@ -288,13 +288,13 @@ func _resolve(p: Dictionary, idx: int, reports: Array) -> void:
 	else:
 		s["status"] = "done"
 	if f == player_faction:
-		_log("%s: %s completed." % [p["name"], t["name"]])
+		_log(I18n.t("%s: %s completed.") % [p["name"], I18n.t(t["name"])])
 		if not t.get("transient", false):
 			done_count += 1
 			if unlocked_notes < notes.size():
 				var n: Dictionary = notes[unlocked_notes]
 				unlocked_notes += 1
-				reports.append({"kind": "note", "title": "%s · %s" % [n["year"], n["title"]], "body": n["text"]})
+				reports.append({"kind": "note", "titleI18n.t(": ")%s · %s" % [n["year"], I18n.t(n["title"])], "body": I18n.t(n["text"])})
 
 
 # ---------------------------------------------------------------- Tour de jeu
@@ -393,8 +393,8 @@ func _random_event(reports: Array) -> void:
 	_apply_event(e, severity)
 	if e["faction"] == "both" or e["faction"] == player_faction:
 		reports.append({
-			"kind": "event", "positive": e["kind"] == "positif", "title": e["name"],
-			"body": "%s\nSeverity: %d/3" % [e["text"], severity],
+			"kind": "event", "positive": e["kind"] == "positif", "title": I18n.t(e["name"]),
+			"bodyI18n.t(": ")%s\nSeverity: %d/3" % [I18n.t(e["text"]), severity],
 		})
 
 
@@ -428,7 +428,7 @@ func _update_reached() -> void:
 		for p in plots[f]:
 			var now: bool = p["soil"] >= REACHED_SOIL and done_ids(p).size() >= 2
 			if now and not p["reached"] and f == player_faction:
-				_log("%s: goal reached!" % p["name"])
+				_log(I18n.t("%s: goal reached!") % p["name"])
 			p["reached"] = now
 
 
@@ -460,12 +460,12 @@ func score() -> int:
 func grade() -> String:
 	var s := score()
 	if s < 600:
-		return "Apprentice gardener"
+		return I18n.t("Apprentice gardener")
 	if s < 1100:
-		return "Desert technician"
+		return I18n.t("Desert technician")
 	if s < 1700:
-		return "Site manager"
-	return "Master of paradise"
+		return I18n.t("Site manager")
+	return I18n.t("Master of paradise")
 
 
 # ---------------------------------------------------------------- Alertes (calque ALERTS)
@@ -479,12 +479,12 @@ func ssp() -> String:
 			n += 1
 	var s: float = 0.6 * (soil / n * 100.0) + 0.2 * (100.0 - gauges["guerre"]) + 0.2 * (100.0 - gauges["rebellion"])
 	if s >= 70.0:
-		return "SSP1-2.6"
+		return I18n.t("SSP1-2.6")
 	if s >= 50.0:
-		return "SSP2-4.5"
+		return I18n.t("SSP2-4.5")
 	if s >= 35.0:
-		return "SSP3-7.0"
-	return "SSP5-8.5"
+		return I18n.t("SSP3-7.0")
+	return I18n.t("SSP5-8.5")
 
 
 ## 0 = correct, 1 = fragile, 2 = seuil critique.
@@ -499,10 +499,10 @@ func plot_alert_level(p: Dictionary) -> int:
 ## Ressenti des usagers (Septentrionaux).
 func feel(p: Dictionary) -> String:
 	if p["soil"] < 0.3:
-		return "stifling"
+		return I18n.t("stifling")
 	if p["econ"] > 0.6 and p["soil"] < 0.5:
-		return "boredom, temptation to return to consumerism"
-	return "comfortable"
+		return I18n.t("boredom, temptation to return to consumerism")
+	return I18n.t("comfortable")
 
 
 func alerts(faction: String) -> Array:
@@ -513,28 +513,28 @@ func alerts(faction: String) -> Array:
 			continue
 		var text: String
 		if faction == "tropicaux":
-			text = "%s: %s" % [p["name"], "degraded soil, critical threshold" if lvl == 2 else "fragile soil"]
+			text = I18n.t("%s: %s") % [p["name"], I18n.t("degraded soil, critical threshold") if lvl == 2 else I18n.t("fragile soil")]
 		else:
-			text = "%s: satisfaction %s (%s)" % [p["name"], "very low" if lvl == 2 else "average", feel(p)]
+			text = I18n.t("%s: satisfaction %s (%s)") % [p["name"], I18n.t("very low") if lvl == 2 else I18n.t("average"), feel(p)]
 		out.append({"level": lvl, "text": text})
 		for s in p["slots"]:
 			if s["status"] == "failed":
-				out.append({"level": 1, "text": "%s: a task failed" % p["name"]})
+				out.append({"level": 1, "textI18n.t(": ")%s: a task failed" % p["name"]})
 				break
 	if gauges["guerre"] >= 60.0:
-		out.append({"level": 2, "text": "High world-war risk"})
+		out.append({"level": 2, "text": I18n.t("High world-war risk")})
 	elif gauges["guerre"] >= 40.0:
-		out.append({"level": 1, "text": "International tensions"})
+		out.append({"level": 1, "text": I18n.t("International tensions")})
 	if gauges["rebellion"] >= 60.0:
-		out.append({"level": 2, "text": "Rebellion near breaking point"})
+		out.append({"level": 2, "text": I18n.t("Rebellion near breaking point")})
 	elif gauges["rebellion"] >= 40.0:
-		out.append({"level": 1, "text": "Popular anger"})
+		out.append({"level": 1, "text": I18n.t("Popular anger")})
 	if gauges["ordre"] < 30.0:
-		out.append({"level": 1, "text": "Fragile public order"})
+		out.append({"level": 1, "text": I18n.t("Fragile public order")})
 	if gauges["impots"] > 60.0:
-		out.append({"level": 1, "text": "High tax pressure"})
+		out.append({"level": 1, "text": I18n.t("High tax pressure")})
 	if gauges["capitaux"] < 25.0:
-		out.append({"level": 1, "text": "Capital flight"})
+		out.append({"level": 1, "text": I18n.t("Capital flight")})
 	out.sort_custom(func(a, b): return a["level"] > b["level"])
 	return out
 

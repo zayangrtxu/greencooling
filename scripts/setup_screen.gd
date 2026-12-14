@@ -46,28 +46,10 @@ func _ready() -> void:
 
 
 func _toggle_row(key: String, options: Array) -> HBoxContainer:
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 12)
-	var group := ButtonGroup.new()
-	for o in options:
-		var b := Ui.button(o[0], 28, Ui.PANEL)
-		b.toggle_mode = true
-		b.button_group = group
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		var on := Ui.box(Ui.ACCENT, 18, Color(0, 0, 0, 0), 0, 10)
-		b.add_theme_stylebox_override("pressed", on)
-		b.add_theme_stylebox_override("hover_pressed", on)
-		b.add_theme_color_override("font_pressed_color", Ui.BG)
-		b.add_theme_color_override("font_hover_pressed_color", Ui.BG)
-		b.button_pressed = (o[1] == choice[key])
-		var value: Variant = o[1]
-		b.pressed.connect(func():
-			choice[key] = value
-			_update_description())
-		row.add_child(b)
-	return row
-
+	return Ui.choice_row(options, choice[key], func(v):
+		choice[key] = v
+		_update_description())
 
 func _update_description() -> void:
 	if description:
-		description.text = "%s\n\n%s" % [FACTION_TEXT[choice["faction"]], MODE_TEXT[choice["mode"]]]
+		description.text = I18n.t("%s\n\n%s") % [I18n.t(FACTION_TEXT[choice["faction"]]), I18n.t(MODE_TEXT[choice["mode"]])]

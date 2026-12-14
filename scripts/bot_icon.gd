@@ -14,9 +14,9 @@ func _init(b: Dictionary) -> void:
 
 
 func _draw() -> void:
-	var font := ThemeDB.fallback_font
+	var font := get_theme_default_font()
 	var center := Vector2(size.x / 2.0, 38)
 	draw_circle(center, 31, Color(bot["color"]))
 	draw_arc(center, 31, 0.0, TAU, 32, Ui.TEXT, 2.5)
 	draw_string(font, Vector2(0, 50), bot["glyph"], HORIZONTAL_ALIGNMENT_CENTER, size.x, 34, Color.WHITE)
-	draw_multiline_string(font, Vector2(2, 92), bot["name"], HORIZONTAL_ALIGNMENT_CENTER, size.x - 4, 15, 3, Ui.TEXT)
+	draw_multiline_string(font, Vector2(2, 92), I18n.t(bot["name"]), HORIZONTAL_ALIGNMENT_CENTER, size.x - 4, 15, 3, Ui.TEXT)

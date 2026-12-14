@@ -77,7 +77,7 @@ func _draw() -> void:
 		draw_colored_polygon(octagon(_center(p), r * 1.2), Color("#f3e7c4"))
 	for p in _plots():
 		draw_colored_polygon(octagon(_center(p), r * 1.12), land)
-	var font := ThemeDB.fallback_font
+	var font := get_theme_default_font()
 	for p in _plots():
 		var c := _center(p)
 		var pts := octagon(c, r * 0.97)
@@ -96,11 +96,11 @@ func _draw() -> void:
 			draw_circle(c + Vector2((i - 1) * 24, r * 0.52), 8, pip)
 		if alert_mode:
 			var words := ["OK", "FRAGILE", "CRITICAL"]
-			draw_string(font, c + Vector2(-r, r * 0.3), words[state.plot_alert_level(p)], HORIZONTAL_ALIGNMENT_CENTER, r * 2.0, 16, ink)
+			draw_string(font, c + Vector2(-r, r * 0.3), I18n.t(words[state.plot_alert_level(p)]), HORIZONTAL_ALIGNMENT_CENTER, r * 2.0, 16, ink)
 	var legend := "Pink: managed · Blue: Charney reached · Light/dark: economy · Green/grey: soil"
 	if alert_mode:
 		legend = "ALERTS layer · green: fine · orange: fragile · red: critical"
-	draw_string(font, Vector2(8, size.y - 10), legend, HORIZONTAL_ALIGNMENT_LEFT, size.x - 16, 14, Color(1, 1, 1, 0.85))
+	draw_string(font, Vector2(8, size.y - 10), I18n.t(legend), HORIZONTAL_ALIGNMENT_LEFT, size.x - 16, 14, Color(1, 1, 1, 0.85))
 
 
 ## Discreet top-down terrain texture per profile.

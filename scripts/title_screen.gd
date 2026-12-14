@@ -4,6 +4,7 @@ extends Control
 
 signal start_pressed(difficulty: String)
 signal options_pressed
+signal language_pressed
 
 const LEVELS := [["Easy", "facile"], ["Medium", "moyen"], ["Hard", "difficile"]]
 
@@ -24,24 +25,9 @@ func _ready() -> void:
 	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	box.add_child(spacer)
 	box.add_child(Ui.label("Difficulty", 28, Ui.TEXT, HORIZONTAL_ALIGNMENT_CENTER))
-	var levels := HBoxContainer.new()
-	levels.add_theme_constant_override("separation", 12)
-	var group := ButtonGroup.new()
-	for lv in LEVELS:
-		var b := Ui.button(lv[0], 30, Ui.PANEL)
-		b.toggle_mode = true
-		b.button_group = group
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.custom_minimum_size = Vector2(0, 84)
-		var on := Ui.box(Ui.ACCENT, 18, Color(0, 0, 0, 0), 0, 10)
-		b.add_theme_stylebox_override("pressed", on)
-		b.add_theme_stylebox_override("hover_pressed", on)
-		b.add_theme_color_override("font_pressed_color", Ui.BG)
-		b.add_theme_color_override("font_hover_pressed_color", Ui.BG)
-		b.button_pressed = lv[1] == difficulty
-		var id: String = lv[1]
-		b.pressed.connect(func(): difficulty = id)
-		levels.add_child(b)
+	var levels := Ui.choice_row(LEVELS, difficulty, func(v): difficulty = v, 30)
+	for lb in levels.get_children():
+		lb.custom_minimum_size = Vector2(0, 84)
 	box.add_child(Ui.margin(levels, 40))
 	var play := Ui.button("Play", 44, Ui.ACCENT, Ui.BG)
 	play.custom_minimum_size = Vector2(0, 100)
@@ -50,7 +36,10 @@ func _ready() -> void:
 	var options := Ui.button("Options", 30, Ui.PANEL)
 	options.pressed.connect(func(): options_pressed.emit())
 	box.add_child(Ui.margin(options, 140))
-	box.add_child(Ui.label("Prototype v0.3 · Godot 4", 20, Ui.MUTED, HORIZONTAL_ALIGNMENT_CENTER))
+	var lang := Ui.button(I18n.t("Language") + ": " + I18n.native_name(I18n.current), 26, Ui.PANEL)
+	lang.pressed.connect(func(): language_pressed.emit())
+	box.add_child(Ui.margin(lang, 140))
+	box.add_child(Ui.label("Prototype v0.4 · Godot 4", 20, Ui.MUTED, HORIZONTAL_ALIGNMENT_CENTER))
 	var bottom := Control.new()
 	bottom.custom_minimum_size = Vector2(0, 70)
 	box.add_child(bottom)

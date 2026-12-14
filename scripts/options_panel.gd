@@ -5,6 +5,7 @@ extends ModalPanel
 
 signal load_requested
 signal quit_requested
+signal language_changed(code: String)
 
 var state: GameState
 var music: Music
@@ -44,6 +45,14 @@ func _render() -> void:
 		music.set_enabled(not music.enabled)
 		music_button.text = _music_text())
 	content.add_child(music_button)
+	var sounds_button := Ui.button(_sounds_text(), 28, Ui.PANEL_LIGHT)
+	sounds_button.pressed.connect(func():
+		music.set_sounds(not music.sounds)
+		sounds_button.text = _sounds_text())
+	content.add_child(sounds_button)
+	var lang_button := Ui.button(I18n.t("Language") + ": " + I18n.native_name(I18n.current), 28, Ui.PANEL_LIGHT)
+	lang_button.pressed.connect(_open_languages)
+	content.add_child(lang_button)
 	content.add_child(status)
 	if in_game:
 		var quit_button := Ui.button("Back to main menu", 26, Ui.PANEL)
@@ -62,3 +71,15 @@ func _music_text() -> String:
 
 func _on_save() -> void:
 	status.text = "Game saved." if SaveManager.save_game(state) else "Save failed."
+
+
+func _sounds_text() -> String:
+	return "Sounds: on" if music.sounds else "Sounds: off"
+
+
+func _open_languages() -> void:
+	var lp := LanguagePanel.new()
+	lp.chosen.connect(func(code: String):
+		language_changed.emit(code)
+		close())
+	add_child(lp)

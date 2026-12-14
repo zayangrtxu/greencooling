@@ -38,7 +38,7 @@ static func save_summary() -> String:
 	if typeof(parsed) != TYPE_DICTIONARY:
 		return "Unreadable save"
 	var camp := "Tropicaux" if parsed.get("player_faction", "") == "tropicaux" else "Septentrionaux"
-	return "Save: %s · turn %d · %s" % [camp, int(parsed.get("turn", 1)), parsed.get("mode", "")]
+	return I18n.t("Save: %s · turn %d · %s") % [camp, int(parsed.get("turn", 1)), parsed.get("mode", "")]
 
 
 static func load_settings() -> Dictionary:

@@ -5,6 +5,7 @@ extends Control
 signal finished(won: bool)
 signal quit_to_menu
 signal load_requested
+signal language_changed(code: String)
 
 const GAUGES := [
 	["impots", "Taxes", Ui.WARN],
@@ -125,9 +126,9 @@ func _fill_bots() -> void:
 
 func _refresh() -> void:
 	var f := state.player_faction
-	hud_title.text = "Tropicaux · southern lands" if f == "tropicaux" else "Septentrionaux · northern lands"
-	hud_turn.text = "Turn %d · Level %d%s" % [state.turn, state.level(), " · %s" % state.difficulty_label()]
-	hud_ch.text = "%d Carbon-Hydrix" % int(state.ch[f])
+	hud_title.text = I18n.t("Tropicaux · southern lands") if f == "tropicaux" else I18n.t("Septentrionaux · northern lands")
+	hud_turn.text = I18n.t("Turn %d · Level %d%s") % [state.turn, state.level(), I18n.t(" · %s") % state.difficulty_label()]
+	hud_ch.text = I18n.t("%d Carbon-Hydrix") % int(state.ch[f])
 	for k in gauge_bars:
 		gauge_bars[k].value = state.gauges[k]
 	journal_label.text = "\n".join(state.journal.slice(-2))
@@ -151,7 +152,7 @@ func _show_actions() -> void:
 	v.add_child(next)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 8)
-	var notes := Ui.button("Notes (%d)" % state.unlocked_notes, 24, Ui.PANEL_LIGHT)
+	var notes := Ui.button(I18n.t("Notes (%d)") % state.unlocked_notes, 24, Ui.PANEL_LIGHT)
 	notes.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	notes.pressed.connect(_show_notes)
 	row.add_child(notes)
@@ -170,7 +171,7 @@ func _show_actions() -> void:
 
 func _show_alerts_panel() -> void:
 	var v := VBoxContainer.new()
-	v.add_child(Ui.label("IPCC scenario followed: %s" % state.ssp(), 26, Ui.ACCENT))
+	v.add_child(Ui.label(I18n.t("IPCC scenario followed: %s") % state.ssp(), 26, Ui.ACCENT))
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -220,7 +221,7 @@ func _show_tip(plot: Dictionary) -> void:
 	_clear_tip()
 	var text: String = "\n".join(plot["tips"])
 	if plot["faction"] == "septentrionaux":
-		text += "\nHow residents feel: " + state.feel(plot)
+		text += "\n" + I18n.t("How residents feel: ") + state.feel(plot)
 	tip_box = PanelContainer.new()
 	tip_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tip_box.add_theme_stylebox_override("panel", Ui.box(Color(0.05, 0.1, 0.1, 0.92), 16, Ui.ACCENT, 2, 12))
@@ -261,7 +262,7 @@ func _on_background_tapped() -> void:
 func _on_bot_pressed(bot: Dictionary) -> void:
 	var m := ModalPanel.new(160, 160)
 	m.add_title(bot["name"], Color(bot["color"]).lightened(0.2))
-	m.content.add_child(Ui.label("Bot: " + bot["id"], 20, Ui.MUTED))
+	m.content.add_child(Ui.label(I18n.t("Bot: ") + bot["id"], 20, Ui.MUTED))
 	m.content.add_child(Ui.label(bot["desc"], 26))
 	m.content.add_child(Ui.label("Action levers", 26, Ui.ACCENT))
 	var any := false
@@ -269,7 +270,7 @@ func _on_bot_pressed(bot: Dictionary) -> void:
 		if t["bot"] == bot["id"]:
 			any = true
 			var camp := "" if t["faction"] == "both" else (" (Tropicaux)" if t["faction"] == "tropicaux" else " (Septentrionaux)")
-			m.content.add_child(Ui.label("• %s%s (%d CH, %d turns)" % [t["name"], camp, int(t["cost"]), int(t["duration"])], 22))
+			m.content.add_child(Ui.label(I18n.t("• %s%s (%d CH, %d turns)") % [t["name"], camp, int(t["cost"]), int(t["duration"])], 22))
 	if not any:
 		m.content.add_child(Ui.label("No lever yet.", 22, Ui.MUTED))
 	var close_button := Ui.button("Close", 28, Ui.PANEL)
@@ -285,7 +286,7 @@ func _show_notes() -> void:
 		m.content.add_child(Ui.label("No notes yet: complete tasks to unlock the great discoveries of climate and ecology (1800-2027).", 24, Ui.MUTED))
 	for i in state.unlocked_notes:
 		var n: Dictionary = state.notes[i]
-		m.content.add_child(Ui.label("%s · %s" % [n["year"], n["title"]], 26, Ui.BLUE))
+		m.content.add_child(Ui.label(I18n.t("%s · %s") % [n["year"], n["title"]], 26, Ui.BLUE))
 		m.content.add_child(Ui.label(n["text"], 22, Ui.MUTED))
 	var close_button := Ui.button("Close", 28, Ui.PANEL)
 	close_button.pressed.connect(m.close)
@@ -297,6 +298,7 @@ func _show_options() -> void:
 	var o := OptionsPanel.new(state, music, true)
 	o.load_requested.connect(func(): load_requested.emit())
 	o.quit_requested.connect(func(): quit_to_menu.emit())
+	o.language_changed.connect(func(code: String): language_changed.emit(code))
 	add_child(o)
 
 

@@ -34,7 +34,7 @@ func _draw() -> void:
 		draw_polyline(river, Color("#3a86c8"), 7.0)
 		if not hard:
 			draw_circle(river[5], 9, Ui.ACCENT)
-			draw_string(ThemeDB.fallback_font, river[5] + Vector2(-30, -14), "water point", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color.WHITE)
+			draw_string(get_theme_default_font(), river[5] + Vector2(-30, -14), "water point", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color.WHITE)
 		for k in int(soil * 9.0):
 			var x := w * (0.06 + 0.105 * k)
 			var y := h * 0.55 + sin(x * 0.03 + phase) * 8.0

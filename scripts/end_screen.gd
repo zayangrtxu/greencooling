@@ -36,7 +36,7 @@ func _ready() -> void:
 	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	pic.custom_minimum_size = Vector2(0, 360)
 	inner.add_child(pic)
-	inner.add_child(Ui.label("Score: %d · Rank: %s · Turn %d" % [state.score(), state.grade(), state.turn], 28, Ui.ACCENT))
+	inner.add_child(Ui.label(I18n.t("Score: %d · Rank: %s · Turn %d") % [state.score(), state.grade(), state.turn], 28, Ui.ACCENT))
 	var again := Ui.button("Play again", 36, Ui.ACCENT, Ui.BG)
 	again.pressed.connect(func(): replay.emit())
 	inner.add_child(again)
