@@ -4,7 +4,7 @@ extends RefCounted
 ## Les Label et Button traduisent leur texte automatiquement ; le reste passe par I18n.t().
 
 const LANGS := [
-	["en", "English"], ["fr", "Français"], ["it", "Italiano"], ["ja", "日本語"], ["pt", "Português"],
+	["en", "English"], ["fr", "Français"], ["it", "Italiano"], ["ja", "日本語"], ["pt", "Português"], ["es", "Español"],
 ]
 
 static var current := "en"
