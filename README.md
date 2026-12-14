@@ -1,6 +1,8 @@
 # GreenCooling
 
-**[Play in browser](https://zayangrtxu.github.io/greencooling/)** (portrait, works on phones) · **[Download the Android APK (v0.3)](https://github.com/zayangrtxu/greencooling/releases/tag/v0.3)**
+**[Play in browser](https://zayangrtxu.github.io/greencooling/)** (portrait, works on phones) · **[Download the Android APK (v0.4)](https://github.com/zayangrtxu/greencooling/releases/tag/v0.4)**
+
+🎉 **Positive Grok for Builders offer, big projects in preparation!**
 
 **v0.3**: English in-game text; aerial map of edge-to-edge octagonal territories with 13 terrain profiles (erg, reg, wadi, oasis, sahel, coast, wetland, mountain, plain, city, valley, bocage, forest) and discreet procedural textures; imaginary place names (northern-sounding for the Septentrionaux, desert-sounding for the Tropicaux); clear land/sea contrast with a coastline; procedural images for the cooperation-success and failure endings; Web build and debug APK (arm64-v8a, Android 5+, tested headless only).
 > A grok bot architecture to sensibilise about phosphorus and climate emergency by creating and imaging solutions.
@@ -181,6 +183,18 @@ What could not be done in this version because of the project's economic constra
 - immersive images in windows, pop-ups and menus;
 - multiplayer mode;
 - making the whole game more pleasant.
+
+Fixes planned for the next versions:
+
+- add the remaining languages (Chinese, Hindi, Arabic, Bengali) to reach the 10 most spoken languages, with proper fonts and right-to-left/complex script shaping;
+- translate the long texts (lessons, event descriptions, discovery notes, endings) in every language;
+- test the APK and the Web version on real phones (Xiaomi Redmi Note 9S first) and fix text overflow;
+- fill the empty map cell currently shown as sea;
+- add a project/app icon;
+- listen to and polish the generated music and selection sounds;
+- update the "Known limits" section (still partly written for v0.2);
+- balance the game (simulations still give many undecided games);
+- release builds signed for distribution instead of debug builds.
 
 Note: in-game values are **gameplay orders of magnitude**, not scientific projections. Discovery notes rely on historical milestones, some of which are still to be double-checked before wide release.
 
