@@ -1,7 +1,7 @@
 # GreenCooling
 
 **[Play in browser](https://zayangrtxu.github.io/greencooling/)** (portrait, works on phones) · **[Download the Android APK (v0.4)](https://github.com/zayangrtxu/greencooling/releases/tag/v0.4)**
-
+The game source code is truncated due to grok usage limitations. It's temporary.
 🎉 **Positive Grok for Builders offer, big projects in preparation!**
 
 **v0.3**: English in-game text; aerial map of edge-to-edge octagonal territories with 13 terrain profiles (erg, reg, wadi, oasis, sahel, coast, wetland, mountain, plain, city, valley, bocage, forest) and discreet procedural textures; imaginary place names (northern-sounding for the Septentrionaux, desert-sounding for the Tropicaux); clear land/sea contrast with a coastline; procedural images for the cooperation-success and failure endings; Web build and debug APK (arm64-v8a, Android 5+, tested headless only).
