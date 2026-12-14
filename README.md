@@ -1,5 +1,7 @@
 # GreenCooling
-
+> A grok bot architecture to sensibilise about phosphorus and climate emergency by creating and imaging solutions.
+> Please check my X account for more informations.
+> But also soon :
 > An ecological management and strategy game for **Android** (Godot 4.3, GDScript): green the Sahara through agro-ecology, close the phosphorus loop in the face of the phosphorus crisis (#phosphoruscrisis), and get two opposing factions to cooperate. The Android version is a starter for future, more immersive PC and console versions.
 
 *Version française : [README.fr.md](README.fr.md)*
