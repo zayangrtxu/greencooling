@@ -1,245 +1,184 @@
 # GreenCooling
 
-> Jeu de gestion et de stratégie écologique pour **Android** (Godot 4.3, GDScript) : reverdir le Sahara par l'agro-écologie, boucler le cycle du phosphore face à la crise du phosphore (#phosphoruscrisis) et faire coopérer deux camps que tout oppose. La version Android sert de point de départ (starter) à de futures versions PC et console, plus immersives.
+> An ecological management and strategy game for **Android** (Godot 4.3, GDScript): green the Sahara through agro-ecology, close the phosphorus loop in the face of the phosphorus crisis (#phosphoruscrisis), and get two opposing factions to cooperate. The Android version is a starter for future, more immersive PC and console versions.
 
-*Prototype v0.2, jouable de bout en bout. Les graphismes sont dessinés par le code ; les deux musiques sont générées par synthèse.*
+*Version française : [README.fr.md](README.fr.md)*
 
-## Le concept
+*Prototype v0.2, playable end to end. Graphics are drawn by code; both music tracks are generated procedurally.*
 
-**GreenCooling** s'appuie sur l'idée du « refroidissement vert » : un sol nu renvoie la lumière et entretient la sécheresse (rétroaction étudiée par Jule Charney en 1975), alors qu'un territoire reverdi relance la vapeur d'eau, la pluie et la fertilité. Le jeu place le joueur dans un futur alternatif où l'on évite les guerres de pénurie de phosphore grâce au **développement agro-écologique du Sahara** et de l'Europe.
+## Concept
 
-C'est un jeu **pédagogique** : il fait apprendre l'écologie par des mises en situation et des paramètres scientifiques simplifiés, face à des menaces climatiques, agricoles, financières et de conflit.
+**GreenCooling** builds on the "green cooling" idea: bare soil reflects sunlight and sustains drought (the albedo feedback studied by Jule Charney in 1975), while a re-greened territory restarts water vapour, rain and fertility. The player is placed in an alternative future where phosphorus-shortage wars are avoided through the **agro-ecological development of the Sahara** and of Europe.
 
-Deux camps jouables, une seule planète :
+It is an **educational** game: it teaches ecology through hands-on situations and simplified scientific parameters, facing climate, agricultural, financial and conflict threats.
 
-| Camp | Logique | Objectif |
+Two playable factions, one planet:
+
+| Faction | Logic | Goal |
 |---|---|---|
-| **Septentrionaux** (Europe) | sobriété, temps libre, souveraineté industrielle | baisser les émissions, rendre la sobriété désirable (vélomobile, culture, vrac, réparabilité) |
-| **Tropicaux** (Sahara) | croissance verte, nouveaux territoires de compensation carbone et phosphore | régénérer les terres dégradées, boucler le phosphore (toilettes sèches, compost), atteindre les stades de Charney et la pompe biotique |
+| **Septentrionaux** (Northerners, Europe) | sobriety, free time, industrial sovereignty | cut emissions, make material and energy sobriety desirable (velomobiles, culture, bulk shopping, repairability) |
+| **Tropicaux** (Tropicals, Sahara) | green growth, new carbon and phosphorus offset territories | regenerate degraded land, close the phosphorus loop (dry toilets, compost), reach Charney stages and the biotic pump |
 
-La monnaie du jeu s'appelle **Carbon-Hydrix**.
+The in-game currency is **Carbon-Hydrix**.
 
-**Le cœur du jeu est la coopération.** Beaucoup de tâches exigent un *levier* que seul le camp adverse peut fournir : sans réduction de la pêche côtière, les arganiers n'ont pas assez d'oiseaux marins pour ramener le phosphore de la mer ; sans transfert de compétences, la centrale solaire tombe en panne. On gagne quand les deux camps atteignent leurs objectifs face au climat et au camp adverse. Les cinq jauges (impôts, ordre public, rébellion, risque de guerre mondiale, capitaux) rappellent qu'une mauvaise décision peut tout faire basculer.
+**Cooperation is the core of the game.** Many tasks need a *lever* that only the opposing faction can provide: without less coastal fishing, argan trees lack the seabirds that bring phosphorus back from the sea; without a skills-transfer agreement, the solar plant breaks down. You win only when both factions reach their goals. Five gauges (taxes, public order, rebellion, world-war risk, capital) remind you that one bad decision can tip everything over.
 
-**Chaque échec enseigne.** Quand un chantier échoue, le jeu explique pourquoi (« Vos palmiers dattiers sont morts : il fallait créer un couloir de pompe biotique »). Les réussites débloquent des **notes de découverte** tirées d'une frise du climat et de l'écologie, de 1824 à 2022.
+**Every failure teaches.** When a task fails, the game explains why ("Your date palms died: you needed a biotic-pump corridor first"). Successes unlock **discovery notes** from a climate and ecology timeline, 1824 to 2022.
 
-## État actuel : la v0.2
+## Current state: v0.2
 
-### Nouveautés de la v0.2
+### New in v0.2
 
-- **Aucun personnage mis en avant.** Les 10 bots du jeu (Maître des Puits, Jardinier des Dunes, Bulldozer Doux, Chef Compost, Bâtisseur Solaire, Diplomate des Sables, Brigade Grenades Vertes, Berger des Arganiers, École du Vent, Vélomobile Factory) apparaissent à égalité dans la colonne défilante de gauche, dans les deux camps.
-- **Des moyens techniques de chantier variés.** 16 moyens sont définis dans `data/means.json`, chacun avec un stock :
-  - côté Tropicaux : foreuses, camions-citernes, engins de terrassement, équipes de chantier, pépinières, drones de semis, lanceurs de grenades de graines, ateliers de compostage ;
-  - côté Septentrionaux : engins de terrassement, équipes de chantier, robots, ateliers de réparation, camions logistiques, ateliers de vélomobiles, studios numériques, équipes culturelles.
+- **No character is highlighted.** The 10 game bots (Well Master, Dune Gardener, Gentle Bulldozer, Compost Chief, Solar Builder, Sand Diplomat, Green Seed-Ball Brigade, Argan Shepherd, Wind School, Velomobile Factory) appear equally in the scrolling left column, in both factions.
+- **A varied range of technical site means.** 16 means are defined in `data/means.json`, each with a stock:
+  - Tropicals: drills, water trucks, earthmoving machines, site crews, tree nurseries, seeding drones, aerial seed-ball launchers, composting workshops;
+  - Northerners: earthmoving machines, site crews, robots, repair workshops, logistics trucks, velomobile workshops, digital studios, cultural teams.
 
-  Une tâche ne peut démarrer que si les moyens dont elle a besoin (champ `means` de `data/tasks.json`) sont libres. Ils restent occupés tant que la tâche tourne ou reste en échec, puis sont libérés. La pelleteuse n'était qu'un exemple : le jeu montre toute la gamme des interventions de chantier.
-- **Trois niveaux de difficulté sur l'écran titre : Facile / Moyen / Difficile.** Ils règlent surtout la fréquence et la gravité des événements aléatoires :
+  A task can only start if the means it needs (`means` field in `data/tasks.json`) are free; they stay busy while the task runs or remains failed.
+- **Three difficulty levels on the title screen: Easy / Medium / Hard** (Facile / Moyen / Difficile). They mainly set how often and how hard random events hit: 22 % / 40 % / 62 % event chance per turn, severity caps 1 / 2 / 3. The Gulf Stream shutdown only happens in Hard.
+- **Options button** on the title screen and in game: save / load (one slot, JSON in `user://`), music on/off, back to main menu.
+- **Light background music** during play: **Celtic harp for the Northerners, Celtic flute for the Tropicals**, switching with the faction. Both tracks (mono 22 050 Hz, about 36 to 40 s, looped) are **procedurally synthesised** by `tools/generate_music.py` (Python + NumPy): Karplus-Strong plucked strings in D Dorian arpeggios for the harp, sine waves plus breath noise and vibrato on a 6/8 air for the flute. No recordings, no external assets, no third-party attribution needed.
+- **Settings for mid-range Android phones**, with the Xiaomi Redmi Note 9S (1080x2400, 20:9) as reference: `gl_compatibility` renderer (desktop and mobile), portrait, `canvas_items` stretch with `expand` aspect (20:9 screens get a taller play area without cut UI), large touch targets, and an `export_presets.cfg` for Android (arm64-v8a, min SDK 24, target SDK 34, Gradle build) **without any signing secret**.
 
-  | Niveau | Chance d'événement par tour | Gravité maximale |
-  |---|---|---|
-  | Facile | 22 % | 1 |
-  | Moyen | 40 % | 2 |
-  | Difficile | 62 % | 3 |
+### Inherited from v0.1
 
-  L'arrêt du Gulf Stream n'arrive qu'en Difficile.
-- **Bouton Options** sur l'écran titre et en cours de partie : Enregistrer / Charger la partie (un emplacement, fichier JSON dans `user://`), Musique activée/coupée, retour au menu principal.
-- **Musique de fond légère** pendant la partie : **harpe celtique pour les Septentrionaux, flûte celtique pour les Tropicaux**. Elle change avec le camp. Les deux morceaux (`assets/music/harpe_septentrionaux.wav`, `assets/music/flute_tropicaux.wav`, mono 22 050 Hz, environ 36 à 40 s, bouclés) sont **générés par synthèse procédurale** avec `tools/generate_music.py` (Python + NumPy) : cordes pincées Karplus-Strong en arpèges de ré dorien pour la harpe, sinusoïdes + souffle et vibrato sur un air en 6/8 pour la flûte. Aucun enregistrement ni asset externe, aucune attribution tierce.
-- **Réglages pour un téléphone d'entrée/milieu de gamme Android**, avec pour référence un Xiaomi Redmi Note 9S (écran 1080x2400 en 20:9) :
-  - rendu `gl_compatibility` (bureau et mobile), sobre en ressources ;
-  - orientation portrait, étirement `canvas_items` avec l'aspect `expand` : sur un écran 20:9, la zone de jeu s'allonge sans couper l'interface ;
-  - grandes zones tactiles ;
-  - `export_presets.cfg` : Android, arm64-v8a, min SDK 24, target SDK 34, compilation Gradle, portrait, **sans aucun secret de signature**.
+- Title screen, then choice of faction, mode (**Free**: switch faction mid-game while the other side is played automatically; **Fixed**) and beginner hints.
+- Stylised map (Sahara or Europe) with **2 × 8 octagonal territories**. Colours: **pink** = being managed, **blue** = Charney stage reached, **light/dark** tint = economy, **green/grey** = soil quality.
+- Popup per territory: Carbon-Hydrix value (Tropicals) or cultural value (Northerners), relief view, 3 task slots with progress bars, cost, technical means, duration, completion order and dependence on the other faction.
+- **Next turn** button: task progress, economy, random events (drought, El Niño, hurricane, fire, pandemic, trade conflict over fossil resources; positive: Tour of Europe by velomobile, falling CO2 emissions, generous monsoon), gauge drift.
+- **ALERTS** button: followed IPCC scenario (SSP), colour-coded alert list and alert map layer; tapping a territory shows a 3-line tip for 3 s; back to the main layer on an off-territory tap or after 5 s idle.
+- **Failure lessons** after every lost task.
+- Endings: **retirement** in the restored paradise ("You see, this used to be a desert, and look at the paradise it has become! We must protect it.") or **game over** if rebellion or world-war risk reaches 100.
 
-### Base héritée de la v0.1
+### Known limits
 
-- Écran titre, puis choix du camp, du mode (**Libre** : on peut changer de camp en cours de partie et l'autre camp est géré automatiquement ; **Fixe**) et des indices débutant.
-- Carte stylisée (Sahara ou Europe) avec **2 × 8 territoires octogonaux** (plots). Couleur : **rose** = en gestion, **bleu** = stade de Charney atteint, teinte **claire/sombre** = économie, **vert/gris** = qualité des sols.
-- Colonne défilante des 10 bots ; un appui ouvre la fiche du bot et ses leviers d'action.
-- Popup de territoire : valeur Carbon-Hydrix (Tropicaux) ou culturelle (Septentrionaux), vue du relief, 3 emplacements de tâches avec barres de progression, coût en Carbon-Hydrix, moyens techniques mobilisés, durée, ordre d'achèvement et dépendance au camp adverse.
-- Bouton **Tour suivant** : avancement des tâches, économie, événements aléatoires (sécheresse, El Niño, ouragan, incendie, pandémie, conflit sur les ressources fossiles ; positifs : tour d'Europe en vélomobile, baisse des émissions de CO2, mousson), dérive des jauges.
-- Bouton **ALERTS** : scénario GIEC suivi (SSP), liste d'alertes colorées, calque de carte en couleurs d'alerte ; un appui sur un territoire affiche un conseil de 3 lignes pendant 3 s ; retour à la carte principale en touchant hors des territoires ou après 5 s d'inactivité.
-- **Leçons d'échec** après chaque tâche perdue.
-- Fin : **retraite** au paradis retrouvé (« Vous voyez, ici avant c'était un désert… ») ou **game over** si la rébellion ou le risque de guerre atteint 100.
+- The installable APK is not built yet; the game runs in the Godot editor on desktop.
+- The UI text in the game is still in French (English translation planned).
+- Music has not been listened to on a device yet; tests are automated and headless.
+- Balancing is rough: out of 200 automated AI-vs-AI games, 67 wins, 38 losses, 95 undecided.
+- Not implemented yet: multiple-choice diplomacy, fund transfers, per-bot units, detailed photogrammetry map of a territory.
 
-### Limites connues
+## Specification summary
 
-- **L'APK installable n'est pas encore généré** : le jeu se lance dans Godot, sur ordinateur.
-- **La musique n'a pas encore été écoutée** ; les tests sont automatiques et sans interface.
-- **L'équilibrage reste approximatif.** Sur 200 parties simulées automatiquement : 67 victoires, 38 défaites, 95 parties indécises.
-- **Pas encore implémentés** : la diplomatie en questions à choix multiples, les transferts de fonds, les unités propres à chaque bot, la carte détaillée d'un territoire par photogrammétrie.
+### Intent
 
-## Synthèse du cahier des charges
+- A **simple Android game**, the starting point of a more immersive **PC and console** project, then of an **ecology-learning metaverse** set in an alternative reality: another way to approach climate, finance and agriculture management.
+- **Learn ecology** to answer planetary, agricultural, financial and conflict threats.
+- Imagine a **future without phosphorus-shortage wars**, thanks to the agro-ecological development of the Sahara and Europe, extended to the whole world in version 2.
+- The player embodies a **hero** with a job and a career up to **retirement**.
+- Engine: **Godot**. Currency: **Carbon-Hydrix**.
 
-### Intention
+### Founding principles
 
-- Un jeu **Android simple**, point de départ d'un projet **PC et console** plus immersif, puis d'un **métavers d'apprentissage de l'écologie** dans une réalité alternative : une autre façon d'aborder la gestion du climat, des finances et de l'agriculture.
-- **Apprendre l'écologie** pour répondre aux menaces planétaires, agricoles, financières et de conflit.
-- Imaginer un **futur sans guerres de pénurie de phosphore**, grâce au développement agro-écologique du Sahara et de l'Europe, étendu au monde entier dans la version 2.
-- Le joueur incarne un **héros** qui a un métier et mène une carrière jusqu'à la **retraite**.
-- Moteur : **Godot**. Monnaie : **Carbon-Hydrix**.
+- Two linked threats: desertification and the depletion of phosphate rock (a shortage projected around 2045, #phosphoruscrisis: this is a **projection**, not a historical fact).
+- Climate side: trigger the Charney effect ("Green Cooling"): plant cover lowers albedo and turns heat into evapotranspiration, which can restart rainfall.
+- Soil side: close the phosphorus and nitrogen loops in self-sufficient villages: **dry toilets**, thermophilic compost (up to 80 °C), legumes, mycorrhizae.
+- Two tracks: **emergency first** (no luxury: "taking the emergency seriously feeds hope"), then **post-crisis comfort** ("luxury feeds comfort and well-being").
+- Building with **glass bricks**, without a dedicated prototype.
+- Water: no desalination and no earth-tube condensation in the inner Sahara; boreholes, cisterns and, in the long run, biotic pumps.
+- **Pacifist** line: any military role is limited to economic emergency halt, supply logistics and public order. "**Reforestation grenades**" are **aerially dropped seed balls** and nothing else.
+- Rigour and respect: sourced facts kept apart from projections, no stereotypes of origin or religion, no colonial polemics.
 
-### Lignes fondatrices
+### Game loop
 
-- Deux menaces liées : la désertification et l'épuisement de la roche phosphatée (pénurie projetée vers 2045, #phosphoruscrisis : c'est une **projection**, pas un fait historique).
-- Côté climat, activer l'effet de Charney (« Green Cooling ») : le couvert végétal fait baisser l'albédo et transforme la chaleur en évapotranspiration, ce qui peut relancer la pluie.
-- Côté sols, boucler le phosphore et l'azote dans des villages autonomes : **toilettes sèches**, compost thermophile (monté à 80 °C), légumineuses, mycorhizes.
-- Deux trames : **urgence d'abord** (pas de luxe, « la prise en compte de l'urgence nourrit l'espoir »), puis **confort après la crise** (« le luxe nourrit le confort et le bien-être »).
-- Construction en **briques de verre**, sans prototype dédié.
-- Eau : ni désalinisation ni condensation par puits canadien au cœur du Sahara ; forage, citernes et, sur le long terme, pompes biotiques.
-- Ligne **pacifiste** : un rôle militaire limité à l'arrêt d'urgence économique, à la logistique d'approvisionnement et au maintien de l'ordre. Les « **grenades de reforestation** » sont des **boules de graines larguées par voie aérienne**, rien d'autre.
-- Rigueur et respect : faits sourcés séparés des projections, aucun stéréotype d'origine ou de religion, aucune polémique coloniale.
+One turn is one year, from 2027 to 2045 (the projected shortage date). Each turn: read the other faction's expectations, pick a territory, assign tasks in the right order, resolution (success, or explained failure), consequences (gauges, events), diplomacy and finance, next turn. You only win by cooperating.
 
-### Boucle de jeu
+### The two factions and their levers
 
-Un tour représente une année, de 2027 à 2045, l'échéance de la pénurie projetée. Chaque tour : lire les attentes du camp adverse → choisir un territoire → assigner des tâches dans le bon ordre → résolution (réussite, ou échec expliqué) → conséquences (jauges, événements) → diplomatie et finances → tour suivant. On ne gagne qu'en coopérant.
+- **Northerners** (Europe map, cultural value): cut CO2 and make material and energy sobriety desirable. Levers: fewer product references, freed working time, energy sobriety, fusion research, robots; device **modularity**; amateur **repairability**; **comfort**; **bulk** shops and reusable packaging; **transfer of non-recyclable waste to Sahara reforestation camps** (incinerator heating); **remote schooling**; **organised campsites**; **culture and talent**; **velomobile factories**; less coastal fishing (requested by the Tropicals for argan trees).
+- **Tropicals** (Sahara map, Carbon-Hydrix value): regenerate degraded land and create agro-ecological phosphorus offset areas before 2045. Levers: **water** (boreholes, cisterns, biotic pumps); **earthworks** (terraces, small dykes, catchment grids); **nurseries** (free tubes, salt-tolerant species); **compost**; **aerial seed balls**; **date palms** (including bioethanol); **argan trees** with controlled tree pasture; **cereals and legumes**; **dry toilets** to recover phosphorus.
+- Each lever has a cost, effects and an expectation in return from the other faction.
 
-### Les deux factions et leurs leviers
+### Bots as cooperation levers
 
-- **Septentrionaux** (carte Europe, valeur culturelle) : baisser le CO2 et rendre désirable la sobriété matérielle et énergétique. Leviers : moins de références produits, temps de travail libéré, sobriété énergétique, fusion, robots ; **modularité** des appareils électroniques ; **réparabilité** amateur ; **confort** ; réseau de vente en **vrac** et emballages réutilisables ; **transfert des déchets non recyclables vers les camps de reforestation** du Sahara (chauffage par incinérateur) ; **écoles à distance** ; **campings organisés** ; **culture et talents** ; **sites de production de vélomobiles** ; réduction de la pêche côtière (levier demandé par les Tropicaux pour les arganiers).
-- **Tropicaux** (carte Sahara, valeur Carbon-Hydrix) : régénérer les terres dégradées et créer des aires agro-écologiques de compensation phosphore avant 2045. Leviers : **eau** (forages, citernes, pompes biotiques) ; **terrassement** (banquettes, diguettes, mailles) ; **pépinières** (tubes libres, espèces tolérantes au sel) ; **compost** ; **boules de graines larguées par voie aérienne** ; **palmiers dattiers** (dont bioéthanol) ; **arganiers** et pâturage arboricole contrôlé ; **céréales et légumineuses** ; **toilettes sèches** pour récupérer le phosphore.
-- Chaque levier a un coût, des effets et une attente en retour de l'autre camp.
+Each bot has a tab, an icon in the scrolling left column, a central problem, levers offered to the other faction and, later, its own units. No bot is highlighted.
 
-### Les bots comme leviers de coopération
+### Territories, tasks and consequences
 
-Chaque bot a un onglet, une icône dans la colonne défilante de gauche, un problème central, des leviers offerts au camp adverse et, à terme, ses propres unités. Aucun bot n'est mis en avant.
+- The map is split into **octagonal territories**. A tap opens a **popup**: value, beginner tips and a queue of **task slots**.
+- Several tasks can run in parallel but must **finish in order** (for example borehole and grid, acacia hedge, dry toilets, then planting). Cost follows the scale of the task.
+- A task is lost if it does not deliver what the other faction expects, or if it hinders the player's own sites.
+- Consequence gauges: taxes, public order, rebellion, world-war risk, capital. If rebellion or world-war risk hits the critical threshold, both factions lose.
 
-### Territoires, tâches et conséquences
+### Map, layers and ALERTS
 
-- La carte (Sahara ou Europe) est découpée en **territoires octogonaux**. Un appui ouvre un **popup** : valeur Carbon-Hydrix ou culturelle, conseils débutant, et une file d'**emplacements de tâches**.
-- Plusieurs tâches peuvent tourner en parallèle mais doivent **finir dans l'ordre** (ex. forage et maille, haie d'acacias, toilettes sèches, puis plantation). Le coût suit l'ampleur de la tâche.
-- Une tâche est perdue si elle ne fournit pas ce qu'attend le camp adverse, ou si elle gêne les chantiers du joueur.
-- Jauges de conséquences : impôts, ordre public, rébellion, risque de guerre mondiale, capitaux. Si la rébellion, un conflit civil ou le risque de guerre mondiale atteint le seuil critique, la partie est perdue pour les deux camps.
+- Main layer: **pink** (territory being managed) and **blue** (Charney stages reached, biotic pumps, regular hydrology), with economy (light/dark) and soil (grey/green) tints.
+- **Alert layer**: same territories, coloured by unmet critical thresholds.
+- **ALERTS** button: IPCC scenario (SSP) and colour-coded climate or cultural problems. Tapping a territory shows a 3-line tip for **3 seconds**, grounded in real studies but never giving the exact answer. Back to the map on an off-territory tap or after **5 seconds** idle.
+- Planned detailed view: photogrammetric relief, wadis, water points; for the Northerners, public spaces (roads, car parks, forests, farm plots) to redevelop through multiple-choice decisions.
 
-### Carte, calques et ALERTS
+### Modes, difficulty and events
 
-- Calque principal : **rose** (territoire en gestion) et **bleu** (stades de Charney atteints, pompes biotiques, hydrologie régulière). Teintes optionnelles : économie (clair = développée, sombre = faible) et sol (gris = qualité faible, vert = élevée).
-- **Calque d'alerte** : mêmes territoires, couleurs selon les seuils critiques non atteints.
-- Bouton **ALERTS** : scénario GIEC suivi (SSP) et liste de problèmes climatiques ou culturels codés par couleur. Un appui sur un territoire affiche pendant **3 secondes** un conseil de 3 lignes, fondé sur des études réelles mais qui ne donne jamais la réponse exacte. Retour à la carte en touchant hors des territoires ou après **5 secondes** sans toucher.
-- Vue détaillée prévue : relief par photogrammétrie, oueds, points d'eau ; côté Septentrionaux, espaces publics (routes, parkings, forêts, parcelles agricoles) à réaménager par questions à choix multiples.
+- **Free** and **Fixed** modes; **Easy / Medium / Hard** difficulty setting event frequency and severity.
+- Climate events by severity: droughts, floods, fires, El Niño and La Niña, cyclic hurricanes, pandemics, trade conflicts; **Gulf Stream shutdown in Hard only**.
+- Positive events: **Tour of Europe by velomobile**, **falling CO2 emissions**, generous monsoon.
 
-### Modes, difficulté et événements
+### Diplomacy, finance, ranks
 
-- Modes **Libre** (on change de camp en cours de partie, l'autre camp est géré automatiquement) et **Fixe**.
-- Difficulté **Facile / Moyen / Difficile**, qui règle la fréquence et la gravité des événements.
-- Événements climatiques classés par gravité : sécheresses, inondations, incendies, El Niño et La Niña, ouragans cycliques, pandémies, conflits commerciaux ; **arrêt du Gulf Stream en mode difficile seulement**.
-- Événements positifs : **tour d'Europe en vélomobile**, **baisse des émissions de CO2**, mousson généreuse.
+- **Diplomacy** as multiple-choice arrangements between decision makers, following the project's rules (for example, training before skills transfer).
+- **Finance**: fund transfers sized by project earnings and estimated damage.
+- Score, **ranks**, beginner tips.
 
-### Diplomatie, finances, grades
+### Learning by failure
 
-- **Diplomatie** en questions à choix multiples : choisir le bon arrangement entre décideurs, selon les règles du projet (par exemple, la formation avant le transfert de compétences).
-- **Finances** : transferts de fonds dont le montant dépend des gains du projet et du préjudice estimé.
-- Score, **grades**, conseils débutant.
+Every failure explains afterwards what went wrong and what was needed, and unlocks a discovery note. Before acting, hints stay empirical and never give the answer. Planned: "Retry with a hint" and partial rewards.
 
-### Apprendre par l'échec
+### Hero, jobs and career
 
-Tout échec explique pourquoi, après coup : la cause et ce qu'il fallait faire, avec une note de découverte débloquée. Avant l'action, les indices restent empiriques et ne donnent jamais la réponse. Prévus : bouton « Réessayer avec un indice » et récompenses partielles.
+- On mobile: a profile (free name, faction, starting job), a badge and a level.
+- Six mobile jobs: nursery grower, hydrologist, earthworks operator, composter, solar builder, diplomat.
+- Career: apprentice, technician, team leader, site manager, retiree.
+- Retirement ending: if both factions' goals are met without rebellion or war, the grandparent and grandchildren look at the re-greened landscape. Otherwise, a game-over screen with the list of lessons.
 
-### Héros, métiers et carrière
+### Discovery notes
 
-- Sur mobile : un profil (nom libre, faction, métier choisi au départ), un badge et un niveau.
-- Six métiers mobiles : pépiniériste, hydrologue, terrassier, composteur, bâtisseur solaire, diplomate.
-- Carrière : apprenti, technicien, chef d'équipe, chef de chantier, retraité.
-- Fin à la **retraite** : si les objectifs croisés sont atteints sans rébellion ni guerre, le grand-parent et ses petits-enfants regardent le paysage reverdi : « Vous voyez, ici avant c'était un désert, et voyez le paradis que c'est devenu ! Il faut le protéger. » Sinon, écran de partie perdue avec la liste des leçons.
+Small cards unlocked by successes or explained failures, kept in a notebook, drawn from a **timeline of climate and ecology discoveries** (24 milestones, from Fourier in 1824 to Kunming-Montreal in 2022, including Cordell et al. on phosphorus in 2009). The full navigable timeline is reserved for PC and console.
 
-### Notes de découverte
+### Lightweight on Android
 
-Petites cartes débloquées par une action réussie ou un échec expliqué, rangées dans un carnet, tirées d'une **frise des découvertes du climat et de l'écologie de 1800 à 2022** (24 jalons, de Fourier en 1824 à Kunming-Montréal en 2022, dont Cordell et al. sur le phosphore en 2009). La frise navigable complète est réservée à PC et console.
+Content in JSON files, graphics drawn by code, short music loops: the game must stay light and run on common Android phones.
 
-### Légèreté sur Android
+## Run
 
-Le jeu doit rester léger et compatible avec des téléphones Android courants : contenu en fichiers JSON, graphismes dessinés par le code, musiques courtes.
-
-## Lancer le jeu
-
-1. Installer [Godot 4.3+](https://godotengine.org/download) (version standard, pas .NET).
-2. Ouvrir le dossier avec Godot (« Importer » -> `project.godot`), puis F5. Ou en ligne de commande : `godot --path .`
-3. Vérifications automatiques sans interface :
+1. Install [Godot 4.3+](https://godotengine.org/download) (standard build, not .NET).
+2. Open the folder in Godot (Import, `project.godot`) and press F5, or run `godot --path .`
+3. Headless checks:
    ```
    godot --headless --path . --import
-   godot --headless --path . --script res://tests/smoke_ui.gd   # écrans et interactions
-   godot --headless --path . --script res://tests/simulate.gd   # 200 parties simulées
+   godot --headless --path . --script res://tests/smoke_ui.gd
+   godot --headless --path . --script res://tests/simulate.gd
    ```
 
-## Exporter pour Android
+## Export for Android
 
-Le préréglage `export_presets.cfg` (Android, arm64-v8a, min SDK 24, target SDK 34, compilation Gradle, portrait) est fourni sans aucun secret de signature. Pour produire un APK :
+The provided `export_presets.cfg` targets Android (arm64-v8a, min SDK 24, target SDK 34, Gradle build, portrait) and contains no signing secret. Install JDK 17, the Android SDK and the Godot 4.3 export templates, set them in *Editor Settings > Export > Android*, create a debug keystore, then *Project > Export > Android*.
 
-1. Installer le JDK 17 et le SDK Android, puis les renseigner dans *Éditeur -> Paramètres de l'éditeur -> Export -> Android*.
-2. Installer les *modèles d'export* de Godot (*Éditeur -> Gérer les modèles d'export*).
-3. *Projet -> Exporter...* : choisir ou créer un keystore de débogage, puis exporter l'APK. L'orientation portrait (720x1280) et le mode d'étirement sont réglés dans `project.godot`.
+## Roadmap
 
-## Structure du projet
+- **v0.2 (current)**: game loop, two factions, ALERTS, failure lessons, discovery notes, three difficulty levels, technical means, save/load, generated music.
+- **v0.3 and next (Android)**: APK export and phone tests; English in-game text; map with edge-to-edge territories, imaginary place names and textures; ending images; balancing; multiple-choice diplomacy; fund transfers; per-bot units; multiple save slots; detailed photogrammetry map; ranks; light hero and jobs.
+- **Android V2**: world map, more jobs and levers.
+- **PC and console**: embodied hero, deeper career, full timeline.
+- **Immersive metaverse**: alternative reality, whole world.
 
-```
-project.godot
-scenes/main.tscn          scène unique ; les écrans sont construits en code
-scripts/
-  game_state.gd           logique pure du jeu (tâches, tour, événements, jauges, alertes)
-  data_store.gd           chargement des JSON
-  main.gd                 enchaînement des écrans
-  title_screen.gd  setup_screen.gd  game_screen.gd  end_screen.gd
-  options_panel.gd        options : sauvegarde, chargement, musique, menu
-  save_manager.gd         sauvegarde JSON dans user://
-  music.gd                musique de fond selon le camp
-  map_view.gd             carte et plots octogonaux
-  plot_popup.gd  plot_landscape.gd  modal_panel.gd  bot_icon.gd  ui.gd
-data/                     tout le contenu est ici, facile à étendre
-  bots.json  tasks.json  events.json  lessons.json  notes.json  plots.json  tips.json
-  means.json  difficulty.json
-assets/music/             musiques générées (WAV)
-tools/generate_music.py   générateur des musiques
-export_presets.cfg        préréglage d'export Android
-tests/                    simulation et test de fumée en headless
-```
+### Future updates
 
-## Étendre le jeu
+What could not be done in this version because of the project's economic constraints:
 
-Le contenu est piloté par les données : pour ajouter un bot, une tâche, un événement ou un moyen technique, il suffit d'éditer le JSON correspondant dans `data/`.
+- video;
+- graphic design;
+- small figurines and miniatures;
+- gameplay improvements;
+- testing and bug fixes;
+- balancing the response levels of the different factions;
+- refined scientific details presented in a more playful, less text-heavy way (funny animations);
+- textures;
+- immersive images in windows, pop-ups and menus;
+- multiplayer mode;
+- making the whole game more pleasant.
 
-- **Tâche** : `cost` (Carbon-Hydrix), `means` (moyens techniques mobilisés), `duration` (tours), `order` (1 à 3), `prereq` (tâche à terminer avant sur le même territoire), `requires` (levier du camp adverse), `gives` (levier fourni), `effects`, `gauges`, `lessons` (leçon affichée selon la cause de l'échec : `prereq`, `lever`, `coastal`).
-- **Événement** : `kind` (negatif / positif), `faction`, `min_level`, `hard_only`, `effects`.
-- **Moyen technique** : `id`, `name`, `pool` (camp) ; stocks dans `pools`.
+Note: in-game values are **gameplay orders of magnitude**, not scientific projections. Discovery notes rely on historical milestones, some of which are still to be double-checked before wide release.
 
-## Feuille de route
+## License
 
-- **v0.2 (actuelle)** : boucle de jeu, deux camps, ALERTS, leçons d'échec, notes de découverte, trois difficultés, moyens techniques, sauvegarde, musiques générées.
-- **v0.3 et suivantes (Android)** : export de l'APK et tests sur téléphone ; équilibrage ; diplomatie en questions à choix multiples ; transferts de fonds ; unités propres à chaque bot ; plusieurs emplacements de sauvegarde ; carte détaillée par photogrammétrie ; grades ; héros et métiers en version légère ; courtes vidéos de fin.
-- **Android V2** : carte du monde, davantage de métiers et de leviers.
-- **PC et console** : héros incarné, carrière approfondie, frise complète.
-- **Métavers immersif** : réalité alternative, monde entier.
-
-### Prochaines mises à jour
-
-Ce qui n'a pas pu être réalisé dans cette version, faute de moyens économiques pour le projet :
-
-- vidéos ;
-- design graphique ;
-- petites figurines et miniatures ;
-- améliorations du gameplay ;
-- tests et corrections de bugs ;
-- équilibrage des niveaux de réponse des différentes factions ;
-- détails scientifiques affinés, présentés de façon plus ludique et moins textuelle (animations amusantes) ;
-- textures ;
-- images immersives dans les fenêtres, pop-ups et menus ;
-- mode multijoueur ;
-- rendre l'ensemble du jeu plus agréable.
-
-Note : les valeurs du jeu sont des **ordres de grandeur de gameplay**, pas des projections scientifiques. Les notes de découverte reposent sur des jalons historiques, dont certains restent à revérifier avant diffusion publique.
-
-## Licence
-
-MIT, voir [LICENSE](LICENSE). Auteur : zayangrtxu.
-
----
-
-## English summary
-
-**GreenCooling** is a portrait Android management and strategy game built with Godot 4.3 (GDScript, no external assets), designed as a starter for future PC and console versions. It is an educational ecology game about the agro-ecological greening of the Sahara facing the phosphorus crisis (#phosphoruscrisis). Two playable factions share one planet: the **Northerners** (Europe) pursue sobriety (free time, repairable devices, bulk shopping, velomobiles, culture), while the **Tropicals** (Sahara) green the desert and close the phosphorus loop (dry toilets, compost, biotic-pump water corridors). The in-game currency is **Carbon-Hydrix**. Many tasks need a lever only the opposing faction can provide, so the game is won through cooperation, while five gauges (taxes, public order, rebellion, world-war risk, capital) can end it.
-
-**v0.2**: no character is highlighted (10 game bots shown equally); 16 technical site means with availability limits; three difficulty levels (Facile / Moyen / Difficile: 22 / 40 / 62 % event chance per turn, severity caps 1 / 2 / 3, Gulf Stream shutdown only in Difficile); Options menu with save/load and music on/off; procedurally generated Celtic harp (Northerners) and Celtic flute (Tropicals) music; lightweight settings for Android phones such as the Xiaomi Redmi Note 9S (gl_compatibility, portrait, canvas_items + expand, large touch targets, arm64-v8a, min SDK 24, target SDK 34, no secrets in the export preset). Inherited from v0.1: 2×8 octagonal plots, tasks, events, failure lessons, ALERTS overlay with IPCC scenario, retirement ending, game over.
-
-**Limits**: APK not built yet, music not listened to yet, balancing still rough, diplomacy quizzes, fund transfers, per-bot units and detailed plot map not implemented yet.
-
-**Future updates** (not done yet because of the project's economic constraints): video; graphic design; small figurines and miniatures; gameplay improvements; testing and bug fixes; balancing the response levels of the different factions; refined scientific details presented in a more playful, less text-heavy way (funny animations); textures; immersive images in windows, pop-ups and menus; multiplayer mode; making the whole game more pleasant.
-
-**Run**: open the folder with Godot 4.3+ and press F5. Licensed under MIT.
+MIT, see [LICENSE](LICENSE). Author: zayangrtxu.
