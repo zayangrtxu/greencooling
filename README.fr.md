@@ -1,5 +1,7 @@
 # GreenCooling
 
+*English version: [README.md](README.md)*
+
 > Jeu de gestion et de stratégie écologique pour **Android** (Godot 4.3, GDScript) : reverdir le Sahara par l'agro-écologie, boucler le cycle du phosphore face à la crise du phosphore (#phosphoruscrisis) et faire coopérer deux camps que tout oppose. La version Android sert de point de départ (starter) à de futures versions PC et console, plus immersives.
 
 *Prototype v0.2, jouable de bout en bout. Les graphismes sont dessinés par le code ; les deux musiques sont générées par synthèse.*
