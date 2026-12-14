@@ -208,6 +208,22 @@ Le contenu est piloté par les données : pour ajouter un bot, une tâche, un é
 - **PC et console** : héros incarné, carrière approfondie, frise complète.
 - **Métavers immersif** : réalité alternative, monde entier.
 
+### Prochaines mises à jour
+
+Ce qui n'a pas pu être réalisé dans cette version, faute de moyens économiques pour le projet :
+
+- vidéos ;
+- design graphique ;
+- petites figurines et miniatures ;
+- améliorations du gameplay ;
+- tests et corrections de bugs ;
+- équilibrage des niveaux de réponse des différentes factions ;
+- détails scientifiques affinés, présentés de façon plus ludique et moins textuelle (animations amusantes) ;
+- textures ;
+- images immersives dans les fenêtres, pop-ups et menus ;
+- mode multijoueur ;
+- rendre l'ensemble du jeu plus agréable.
+
 Note : les valeurs du jeu sont des **ordres de grandeur de gameplay**, pas des projections scientifiques. Les notes de découverte reposent sur des jalons historiques, dont certains restent à revérifier avant diffusion publique.
 
 ## Licence
@@ -223,5 +239,7 @@ MIT, voir [LICENSE](LICENSE). Auteur : zayangrtxu.
 **v0.2**: no character is highlighted (10 game bots shown equally); 16 technical site means with availability limits; three difficulty levels (Facile / Moyen / Difficile: 22 / 40 / 62 % event chance per turn, severity caps 1 / 2 / 3, Gulf Stream shutdown only in Difficile); Options menu with save/load and music on/off; procedurally generated Celtic harp (Northerners) and Celtic flute (Tropicals) music; lightweight settings for Android phones such as the Xiaomi Redmi Note 9S (gl_compatibility, portrait, canvas_items + expand, large touch targets, arm64-v8a, min SDK 24, target SDK 34, no secrets in the export preset). Inherited from v0.1: 2×8 octagonal plots, tasks, events, failure lessons, ALERTS overlay with IPCC scenario, retirement ending, game over.
 
 **Limits**: APK not built yet, music not listened to yet, balancing still rough, diplomacy quizzes, fund transfers, per-bot units and detailed plot map not implemented yet.
+
+**Future updates** (not done yet because of the project's economic constraints): video; graphic design; small figurines and miniatures; gameplay improvements; testing and bug fixes; balancing the response levels of the different factions; refined scientific details presented in a more playful, less text-heavy way (funny animations); textures; immersive images in windows, pop-ups and menus; multiplayer mode; making the whole game more pleasant.
 
 **Run**: open the folder with Godot 4.3+ and press F5. Licensed under MIT.
