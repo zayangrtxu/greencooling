@@ -21,23 +21,26 @@ func _ready() -> void:
 	inner.add_theme_constant_override("separation", 16)
 	box.add_child(Ui.margin(inner, 36))
 	if state.won:
-		inner.add_child(Ui.label("Retraite bien méritée", 56, Ui.ACCENT))
-		inner.add_child(Ui.label("« Vous voyez, ici avant c'était un désert, et voyez le paradis que c'est devenu ! Il faut le protéger. »", 32, Ui.TEXT))
+		inner.add_child(Ui.label("A well-earned retirement", 56, Ui.ACCENT))
+		inner.add_child(Ui.label("\"You see, this used to be a desert, and look at the paradise it has become! We must protect it.\"", 32, Ui.TEXT))
 	else:
 		inner.add_child(Ui.label("Game over", 64, Ui.BAD))
-		var why := "La guerre mondiale a éclaté : sécheresses et déluges à répétition en Europe, désolation totale au Sahara."
+		var why := "World war broke out: repeated droughts and floods in the north, total ecological desolation in the south."
 		if state.end_reason == "rebellion":
-			why = "La rébellion a renversé le projet : sécheresses et déluges à répétition en Europe, désolation totale au Sahara."
+			why = "Rebellion toppled the project: repeated droughts and floods in the north, total ecological desolation in the south."
 		inner.add_child(Ui.label(why, 30, Ui.TEXT))
-		inner.add_child(Ui.label("Chaque échec enseigne : relancez, et surtout coopérez avec l'autre camp.", 24, Ui.MUTED))
-	var spacer := Control.new()
-	spacer.custom_minimum_size = Vector2(0, 360)
-	inner.add_child(spacer)
-	inner.add_child(Ui.label("Score : %d · Grade : %s · Tour %d" % [state.score(), state.grade(), state.turn], 28, Ui.ACCENT))
-	var again := Ui.button("Rejouer", 36, Ui.ACCENT, Ui.BG)
+		inner.add_child(Ui.label("Every failure teaches: try again, and above all cooperate with the other faction.", 24, Ui.MUTED))
+	var pic := TextureRect.new()
+	pic.texture = load("res://assets/endings/%s.png" % ("success" if state.won else "failure"))
+	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	pic.custom_minimum_size = Vector2(0, 360)
+	inner.add_child(pic)
+	inner.add_child(Ui.label("Score: %d · Rank: %s · Turn %d" % [state.score(), state.grade(), state.turn], 28, Ui.ACCENT))
+	var again := Ui.button("Play again", 36, Ui.ACCENT, Ui.BG)
 	again.pressed.connect(func(): replay.emit())
 	inner.add_child(again)
-	var home := Ui.button("Menu principal", 28, Ui.PANEL)
+	var home := Ui.button("Main menu", 28, Ui.PANEL)
 	home.pressed.connect(func(): menu.emit())
 	inner.add_child(home)
 

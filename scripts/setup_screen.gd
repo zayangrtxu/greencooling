@@ -6,12 +6,12 @@ signal confirmed(faction: String, mode: String, beginner: bool)
 signal back
 
 const FACTION_TEXT := {
-	"tropicaux": "Croissance verte : reverdir le Sahara, boucler le phosphore, rendre les territoires autonomes en eau et en nourriture.",
-	"septentrionaux": "Sobriété : libérer du temps de travail, réparer plutôt que jeter, nourrir l'art et le vélo-tourisme.",
+	"tropicaux": "Green growth: re-green the Sahara, close the phosphorus loop, make territories self-sufficient in water and food.",
+	"septentrionaux": "Sobriety: free up working time, repair rather than throw away, nurture art and cycle tourism.",
 }
 const MODE_TEXT := {
-	"libre": "Libre : vous pouvez changer de camp en cours de partie, l'IA prend le relais de l'autre camp.",
-	"fixe": "Fixe : vous gardez votre camp jusqu'au bout.",
+	"libre": "Free: you can switch faction mid-game; the computer plays the other side.",
+	"fixe": "Fixed: you keep your faction until the end.",
 }
 
 var choice := {"faction": "tropicaux", "mode": "libre", "beginner": true}
@@ -26,20 +26,20 @@ func _ready() -> void:
 	var inner := VBoxContainer.new()
 	inner.add_theme_constant_override("separation", 14)
 	box.add_child(Ui.margin(inner, 36))
-	inner.add_child(Ui.label("Nouvelle partie", 52, Ui.ACCENT))
-	inner.add_child(Ui.label("Votre camp", 28, Ui.MUTED))
+	inner.add_child(Ui.label("New game", 52, Ui.ACCENT))
+	inner.add_child(Ui.label("Your faction", 28, Ui.MUTED))
 	inner.add_child(_toggle_row("faction", [["Tropicaux", "tropicaux"], ["Septentrionaux", "septentrionaux"]]))
-	inner.add_child(Ui.label("Mode de jeu", 28, Ui.MUTED))
-	inner.add_child(_toggle_row("mode", [["Libre", "libre"], ["Fixe", "fixe"]]))
-	inner.add_child(Ui.label("Indices débutant", 28, Ui.MUTED))
-	inner.add_child(_toggle_row("beginner", [["Oui", true], ["Non", false]]))
+	inner.add_child(Ui.label("Game mode", 28, Ui.MUTED))
+	inner.add_child(_toggle_row("mode", [["Free", "libre"], ["Fixed", "fixe"]]))
+	inner.add_child(Ui.label("Beginner hints", 28, Ui.MUTED))
+	inner.add_child(_toggle_row("beginner", [["Yes", true], ["No", false]]))
 	description = Ui.label("", 24, Ui.TEXT)
 	description.custom_minimum_size = Vector2(0, 170)
 	inner.add_child(description)
-	var go := Ui.button("Commencer", 38, Ui.ACCENT, Ui.BG)
+	var go := Ui.button("Start", 38, Ui.ACCENT, Ui.BG)
 	go.pressed.connect(func(): confirmed.emit(choice["faction"], choice["mode"], choice["beginner"]))
 	inner.add_child(go)
-	var back_button := Ui.button("Retour", 28, Ui.PANEL)
+	var back_button := Ui.button("Back", 28, Ui.PANEL)
 	back_button.pressed.connect(func(): back.emit())
 	inner.add_child(back_button)
 	_update_description()

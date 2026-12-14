@@ -1,18 +1,18 @@
 {
  "facile": {
-  "label": "Facile",
+  "label": "Easy",
   "event_chance": 0.22,
   "severity_max": 1,
   "hard_events": false
  },
  "moyen": {
-  "label": "Moyen",
+  "label": "Medium",
   "event_chance": 0.4,
   "severity_max": 2,
   "hard_events": false
  },
  "difficile": {
-  "label": "Difficile",
+  "label": "Hard",
   "event_chance": 0.62,
   "severity_max": 3,
   "hard_events": true

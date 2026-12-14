@@ -1,7 +1,7 @@
 [
  {
   "id": "forage_captage",
-  "name": "Forage et maille de captage",
+  "name": "Borehole and catchment grid",
   "bot": "AdminEau",
   "faction": "tropicaux",
   "cost": 40,
@@ -23,7 +23,7 @@
  },
  {
   "id": "pompe_biotique",
-  "name": "Couloir de pompe biotique",
+  "name": "Biotic-pump corridor",
   "bot": "AdminEau",
   "faction": "tropicaux",
   "cost": 60,
@@ -39,7 +39,6 @@
   "lessons": {
    "prereq": "pompe_prereq"
   },
-  "hint_prereq": "Un forage d'abord",
   "means": {
    "camions_citernes": 2,
    "pepinieres": 1,
@@ -48,7 +47,7 @@
  },
  {
   "id": "pepiniere_acacias",
-  "name": "Pépinière d'acacias (Faidherbia)",
+  "name": "Acacia nursery (Faidherbia)",
   "bot": "AdminHorticulture",
   "faction": "tropicaux",
   "cost": 35,
@@ -67,7 +66,7 @@
  },
  {
   "id": "palmeraie_dattiers",
-  "name": "Palmeraie de dattiers (bioéthanol)",
+  "name": "Date palm grove (bioethanol)",
   "bot": "AdminHorticulture",
   "faction": "tropicaux",
   "cost": 70,
@@ -93,7 +92,7 @@
  },
  {
   "id": "cereales_legumineuses",
-  "name": "Céréales et légumineuses",
+  "name": "Cereals and legumes",
   "bot": "AdminHorticulture",
   "faction": "tropicaux",
   "cost": 45,
@@ -115,7 +114,7 @@
  },
  {
   "id": "compost_phosphore",
-  "name": "Toilettes sèches et compost de phosphore",
+  "name": "Dry toilets and phosphorus compost",
   "bot": "AdminCompostage",
   "faction": "tropicaux",
   "cost": 30,
@@ -134,7 +133,7 @@
  },
  {
   "id": "campement_reboisement",
-  "name": "Campement de reforestation",
+  "name": "Reforestation camp",
   "bot": "AdminCompostage",
   "faction": "tropicaux",
   "cost": 45,
@@ -153,7 +152,7 @@
  },
  {
   "id": "terrasses_diguettes",
-  "name": "Terrasses et diguettes",
+  "name": "Terraces and small dykes",
   "bot": "AdminTerrassement",
   "faction": "tropicaux",
   "cost": 35,
@@ -172,14 +171,14 @@
  },
  {
   "id": "solaire_pompage",
-  "name": "Mini-centrale solaire de pompage",
+  "name": "Solar pumping mini-plant",
   "bot": "AdminSolarBuild",
   "faction": "tropicaux",
   "cost": 65,
   "duration": 3,
   "order": 2,
   "requires": "transfert_competences",
-  "requires_label": "Les Septentrionaux doivent conclure un accord de transfert de compétences.",
+  "requires_label": "The Septentrionaux must sign a skills-transfer agreement.",
   "effects": {
    "soil": 0.06,
    "econ": 0.15,
@@ -196,14 +195,14 @@
  },
  {
   "id": "grenades_vertes",
-  "name": "Grenades de graines vertes",
+  "name": "Aerial seed balls",
   "bot": "AdminMilitaire",
   "faction": "tropicaux",
   "cost": 55,
   "duration": 2,
   "order": 2,
   "requires": "modularite",
-  "requires_label": "Les Septentrionaux doivent fournir des appareils modulaires et réparables.",
+  "requires_label": "The Septentrionaux must supply modular, repairable devices.",
   "effects": {
    "soil": 0.12,
    "econ": 0,
@@ -223,7 +222,7 @@
  },
  {
   "id": "arganiers_paturage",
-  "name": "Arganiers et pâturage arboricole",
+  "name": "Argan trees and tree pasture",
   "bot": "AdminChevres",
   "faction": "tropicaux",
   "cost": 50,
@@ -231,7 +230,7 @@
   "order": 3,
   "needs_coastal": true,
   "requires": "peche_reduite",
-  "requires_label": "Zone côtière uniquement ; les Septentrionaux doivent réduire la pêche côtière.",
+  "requires_label": "Coastal territory only; the Septentrionaux must reduce coastal fishing.",
   "effects": {
    "soil": 0.16,
    "econ": 0.1,
@@ -248,7 +247,7 @@
  },
  {
   "id": "formation_locale",
-  "name": "Formation agro-écologique locale",
+  "name": "Local agro-ecology training",
   "bot": "AdminEcole",
   "faction": "tropicaux",
   "cost": 30,
@@ -269,7 +268,7 @@
  },
  {
   "id": "peche_reduite",
-  "name": "Réduire la pêche côtière",
+  "name": "Reduce coastal fishing",
   "bot": "AdminDiplomatie",
   "faction": "septentrionaux",
   "cost": 40,
@@ -290,7 +289,7 @@
  },
  {
   "id": "vrac_reutilisable",
-  "name": "Réseau de vrac et d'emballages réutilisables",
+  "name": "Bulk shops and reusable packaging",
   "bot": "AdminCompostage",
   "faction": "septentrionaux",
   "cost": 35,
@@ -309,7 +308,7 @@
  },
  {
   "id": "transfert_dechets",
-  "name": "Déchets non recyclables vers les campements du Sahara",
+  "name": "Non-recyclable waste to Sahara camps",
   "bot": "AdminCompostage",
   "faction": "septentrionaux",
   "cost": 45,
@@ -317,7 +316,7 @@
   "order": 2,
   "prereq": "vrac_reutilisable",
   "requires": "campement",
-  "requires_label": "Les Tropicaux doivent avoir installé des campements de reforestation.",
+  "requires_label": "The Tropicaux must have set up reforestation camps.",
   "effects": {
    "soil": 0.07,
    "econ": 0.03,
@@ -333,14 +332,14 @@
  },
  {
   "id": "usine_velomobile",
-  "name": "Site de production de vélomobiles",
+  "name": "Velomobile factory",
   "bot": "Velomobile",
   "faction": "septentrionaux",
   "cost": 60,
   "duration": 3,
   "order": 2,
   "requires": "solaire",
-  "requires_label": "Les Tropicaux doivent fournir de l'énergie solaire.",
+  "requires_label": "The Tropicaux must supply solar power.",
   "effects": {
    "soil": 0.1,
    "econ": 0.12,
@@ -358,7 +357,7 @@
  },
  {
   "id": "reparabilite_modularite",
-  "name": "Réparabilité et modularité des appareils",
+  "name": "Repairable and modular devices",
   "bot": "AdminSolarBuild",
   "faction": "septentrionaux",
   "cost": 50,
@@ -380,7 +379,7 @@
  },
  {
   "id": "cours_distance",
-  "name": "Réseau de cours à distance",
+  "name": "Remote schooling network",
   "bot": "AdminEcole",
   "faction": "septentrionaux",
   "cost": 35,
@@ -401,7 +400,7 @@
  },
  {
   "id": "pistes_cyclables",
-  "name": "Parkings convertis en pistes cyclables et jardins",
+  "name": "Car parks turned into cycle paths and gardens",
   "bot": "AdminTerrassement",
   "faction": "septentrionaux",
   "cost": 40,
@@ -420,7 +419,7 @@
  },
  {
   "id": "camping_bivouac",
-  "name": "Campings et aires de bivouac",
+  "name": "Campsites and bivouac areas",
   "bot": "AdminTerrassement",
   "faction": "septentrionaux",
   "cost": 45,
@@ -442,7 +441,7 @@
  },
  {
   "id": "festival_culturel",
-  "name": "Festivals et initiatives culturelles",
+  "name": "Festivals and cultural initiatives",
   "bot": "AdminEcole",
   "faction": "septentrionaux",
   "cost": 40,
@@ -463,7 +462,7 @@
  },
  {
   "id": "sobriete_fusion",
-  "name": "Sobriété énergétique et recherche sur la fusion",
+  "name": "Energy sobriety and fusion research",
   "bot": "AdminSolarBuild",
   "faction": "septentrionaux",
   "cost": 75,
@@ -488,14 +487,14 @@
  },
  {
   "id": "accord_transfert",
-  "name": "Accord de transfert de compétences",
+  "name": "Skills-transfer agreement",
   "bot": "AdminDiplomatie",
   "faction": "septentrionaux",
   "cost": 55,
   "duration": 2,
   "order": 1,
   "requires": "formation",
-  "requires_label": "Les Tropicaux doivent avoir formé des équipes locales.",
+  "requires_label": "The Tropicaux must have trained local teams.",
   "effects": {
    "soil": 0.04,
    "econ": 0.02,
@@ -511,7 +510,7 @@
  },
  {
   "id": "impot_transition",
-  "name": "Impôt de transition",
+  "name": "Transition tax",
   "bot": "AdminDiplomatie",
   "faction": "both",
   "cost": 0,
@@ -528,7 +527,7 @@
  },
  {
   "id": "maintien_ordre",
-  "name": "Maintien de l'ordre public",
+  "name": "Keep public order",
   "bot": "AdminMilitaire",
   "faction": "both",
   "cost": 20,
@@ -543,7 +542,7 @@
  },
  {
   "id": "sommet_diplomatique",
-  "name": "Sommet diplomatique",
+  "name": "Diplomatic summit",
   "bot": "AdminDiplomatie",
   "faction": "both",
   "cost": 30,

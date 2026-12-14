@@ -20,15 +20,15 @@ func _render_plot() -> void:
 	var tropic: bool = plot["faction"] == "tropicaux"
 	add_title(plot["name"])
 	content.add_child(PlotLandscape.new(plot, state.hard()))
-	content.add_child(Ui.label("%s : %d" % ["Valeur Carbon-Hydrix" if tropic else "Valeur culturelle", state.plot_value(plot)], 30))
-	content.add_child(_stat("Économie", plot["econ"], Ui.BLUE))
-	content.add_child(_stat("Sols" if tropic else "Satisfaction", plot["soil"], Ui.GOOD))
+	content.add_child(Ui.label("%s : %d" % ["Carbon-Hydrix value" if tropic else "Cultural value", state.plot_value(plot)], 30))
+	content.add_child(_stat("Economy", plot["econ"], Ui.BLUE))
+	content.add_child(_stat("Soil" if tropic else "Satisfaction", plot["soil"], Ui.GOOD))
 	if state.beginner:
-		content.add_child(Ui.label("Conseil débutant : lancez d'abord les tâches d'ordre 1, puis 2, puis 3. Terminer un chantier avant celui dont il dépend le fait échouer.", 21, Ui.MUTED))
-	content.add_child(Ui.label("Moyens techniques disponibles : " + state.means_summary(plot["faction"]), 19, Ui.MUTED))
+		content.add_child(Ui.label("Beginner tip: start order-1 tasks first, then 2, then 3. Finishing a task before the one it depends on makes it fail.", 21, Ui.MUTED))
+	content.add_child(Ui.label("Technical means available: " + state.means_summary(plot["faction"]), 19, Ui.MUTED))
 	for i in GameState.SLOTS:
 		content.add_child(_slot_row(i))
-	var close_button := Ui.button("Fermer", 28, Ui.PANEL)
+	var close_button := Ui.button("Close", 28, Ui.PANEL)
 	close_button.pressed.connect(close)
 	content.add_child(close_button)
 
@@ -53,20 +53,20 @@ func _slot_row(i: int) -> Control:
 	card.add_child(v)
 	match s["status"]:
 		"empty":
-			var b := Ui.button("+ Tâche %d : assigner" % (i + 1), 26, Ui.PANEL, Ui.MUTED)
+			var b := Ui.button("+ Task %d: assign" % (i + 1), 26, Ui.PANEL, Ui.MUTED)
 			b.pressed.connect(_render_choose.bind(i))
 			v.add_child(b)
 		"running":
 			var t: Dictionary = state.tasks[s["task"]]
 			v.add_child(Ui.label(t["name"], 24))
 			v.add_child(Ui.bar(100.0 * s["progress"] / float(t["duration"]), Ui.ACCENT, 18))
-			v.add_child(Ui.label("Tour %d/%d · %s" % [s["progress"], int(t["duration"]), state.bot_name(t["bot"])], 19, Ui.MUTED))
+			v.add_child(Ui.label("Turn %d/%d · %s" % [s["progress"], int(t["duration"]), state.bot_name(t["bot"])], 19, Ui.MUTED))
 		"done":
 			v.add_child(Ui.label(state.tasks[s["task"]]["name"], 24, Ui.GOOD))
-			v.add_child(Ui.label("Terminé", 19, Ui.MUTED))
+			v.add_child(Ui.label("Done", 19, Ui.MUTED))
 		"failed":
 			v.add_child(Ui.label(state.tasks[s["task"]]["name"], 24, Ui.BAD))
-			var b := Ui.button("Échec : toucher pour libérer l'emplacement", 20, Ui.PANEL, Ui.MUTED)
+			var b := Ui.button("Failed: tap to free the slot", 20, Ui.PANEL, Ui.MUTED)
 			b.pressed.connect(func():
 				state.clear_slot(plot, i)
 				state_changed.emit()
@@ -77,15 +77,15 @@ func _slot_row(i: int) -> Control:
 
 func _render_choose(slot_idx: int) -> void:
 	clear()
-	add_title("Choisir une tâche")
+	add_title("Choose a task")
 	for t in state.available_tasks(plot["faction"]):
 		var problem := state.assign_problem(plot, slot_idx, t["id"])
-		var text := "%s\n%s · %d CH · %d tours · ordre %d" % [t["name"], state.bot_name(t["bot"]), int(t["cost"]), int(t["duration"]), int(t["order"])]
+		var text := "%s\n%s · %d CH · %d turns · order %d" % [t["name"], state.bot_name(t["bot"]), int(t["cost"]), int(t["duration"]), int(t["order"])]
 		var means := state.means_text(t)
 		if means != "":
-			text += "\nMoyens : " + means
+			text += "\nMeans: " + means
 		if t.has("requires"):
-			text += "\nDépend du camp adverse"
+			text += "\nDepends on the other faction"
 		if problem != "":
 			text += "\n(%s)" % problem
 		var b := Ui.button(text, 21, Ui.PANEL_LIGHT)
@@ -101,10 +101,10 @@ func _render_choose(slot_idx: int) -> void:
 		if state.beginner and (t.has("prereq") or t.has("requires_label")):
 			var hint := ""
 			if t.has("prereq"):
-				hint += "Prérequis : %s. " % state.tasks[t["prereq"]]["name"]
+				hint += "Prerequisite: %s. " % state.tasks[t["prereq"]]["name"]
 			if t.has("requires_label"):
 				hint += t["requires_label"]
-			content.add_child(Ui.label("Indice : " + hint, 19, Ui.MUTED))
-	var back_button := Ui.button("Retour", 26, Ui.PANEL)
+			content.add_child(Ui.label("Hint: " + hint, 19, Ui.MUTED))
+	var back_button := Ui.button("Back", 26, Ui.PANEL)
 	back_button.pressed.connect(_render_plot)
 	content.add_child(back_button)

@@ -29,10 +29,10 @@ func _render() -> void:
 	add_title("Options")
 	status = Ui.label("", 22, Ui.MUTED)
 	if in_game:
-		var save_button := Ui.button("Enregistrer la partie", 28, Ui.PANEL_LIGHT)
+		var save_button := Ui.button("Save game", 28, Ui.PANEL_LIGHT)
 		save_button.pressed.connect(_on_save)
 		content.add_child(save_button)
-	var load_button := Ui.button("Charger la partie", 28, Ui.PANEL_LIGHT)
+	var load_button := Ui.button("Load game", 28, Ui.PANEL_LIGHT)
 	load_button.disabled = not SaveManager.has_save()
 	load_button.pressed.connect(func():
 		load_requested.emit()
@@ -46,19 +46,19 @@ func _render() -> void:
 	content.add_child(music_button)
 	content.add_child(status)
 	if in_game:
-		var quit_button := Ui.button("Retour au menu principal", 26, Ui.PANEL)
+		var quit_button := Ui.button("Back to main menu", 26, Ui.PANEL)
 		quit_button.pressed.connect(func():
 			quit_requested.emit()
 			close())
 		content.add_child(quit_button)
-	var close_button := Ui.button("Fermer", 28, Ui.ACCENT, Ui.BG)
+	var close_button := Ui.button("Close", 28, Ui.ACCENT, Ui.BG)
 	close_button.pressed.connect(close)
 	content.add_child(close_button)
 
 
 func _music_text() -> String:
-	return "Musique : activée" if music.enabled else "Musique : coupée"
+	return "Music: on" if music.enabled else "Music: off"
 
 
 func _on_save() -> void:
-	status.text = "Partie enregistrée." if SaveManager.save_game(state) else "Échec de l'enregistrement."
+	status.text = "Game saved." if SaveManager.save_game(state) else "Save failed."

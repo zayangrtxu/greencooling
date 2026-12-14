@@ -1,11 +1,11 @@
 [
  {
   "id": "secheresse",
-  "name": "Sécheresse prolongée",
+  "name": "Long drought",
   "kind": "negatif",
   "faction": "tropicaux",
   "min_level": 1,
-  "text": "Les pluies se font attendre et les jeunes plants souffrent.",
+  "text": "Rain is late and young plants suffer.",
   "effects": {
    "soil": -0.04,
    "gauges": {
@@ -20,7 +20,7 @@
   "kind": "negatif",
   "faction": "both",
   "min_level": 1,
-  "text": "Les pluies sont décalées : les récoltes sont perturbées des deux côtés.",
+  "text": "Rains shift: harvests are disrupted on both sides.",
   "effects": {
    "soil": -0.03,
    "gauges": {
@@ -30,11 +30,11 @@
  },
  {
   "id": "ouragan",
-  "name": "Ouragan cyclique",
+  "name": "Cyclic hurricane",
   "kind": "negatif",
   "faction": "both",
   "min_level": 2,
-  "text": "Un ouragan ravage les infrastructures côtières.",
+  "text": "A hurricane damages coastal infrastructure.",
   "effects": {
    "soil": -0.05,
    "econ": -0.04,
@@ -46,11 +46,11 @@
  },
  {
   "id": "incendie",
-  "name": "Incendie",
+  "name": "Wildfire",
   "kind": "negatif",
   "faction": "both",
   "min_level": 1,
-  "text": "Un feu de végétation file sur les chantiers.",
+  "text": "A vegetation fire races across the sites.",
   "effects": {
    "soil": -0.05,
    "gauges": {
@@ -60,11 +60,11 @@
  },
  {
   "id": "pandemie",
-  "name": "Pandémie",
+  "name": "Pandemic",
   "kind": "negatif",
   "faction": "both",
   "min_level": 2,
-  "text": "Une épidémie ralentit les déplacements et l'économie.",
+  "text": "An epidemic slows travel and the economy.",
   "effects": {
    "econ": -0.06,
    "gauges": {
@@ -76,11 +76,11 @@
  },
  {
   "id": "conflit_fossile",
-  "name": "Conflit commercial sur les ressources fossiles",
+  "name": "Trade conflict over fossil resources",
   "kind": "negatif",
   "faction": "septentrionaux",
   "min_level": 1,
-  "text": "Les prix de l'énergie flambent et les tensions montent.",
+  "text": "Energy prices soar and tensions rise.",
   "effects": {
    "econ": -0.05,
    "gauges": {
@@ -91,12 +91,12 @@
  },
  {
   "id": "gulf_stream",
-  "name": "Arrêt du Gulf Stream",
+  "name": "Gulf Stream shutdown",
   "kind": "negatif",
   "faction": "septentrionaux",
   "min_level": 2,
   "hard_only": true,
-  "text": "Hivers extrêmes en Europe : les récoltes chutent et la colère gronde.",
+  "text": "Extreme winters in the north: harvests fall and anger grows.",
   "effects": {
    "soil": -0.08,
    "econ": -0.05,
@@ -108,11 +108,11 @@
  },
  {
   "id": "tour_velomobile",
-  "name": "Tour d'Europe en vélomobile",
+  "name": "Tour of Europe by velomobile",
   "kind": "positif",
   "faction": "septentrionaux",
   "min_level": 1,
-  "text": "Un grand tour d'Europe en vélomobile booste la popularité du projet.",
+  "text": "A great velomobile tour boosts the project's popularity.",
   "effects": {
    "soil": 0.03,
    "econ": 0.03,
@@ -124,11 +124,11 @@
  },
  {
   "id": "baisse_co2",
-  "name": "Baisse des émissions de CO2",
+  "name": "Falling CO2 emissions",
   "kind": "positif",
   "faction": "both",
   "min_level": 1,
-  "text": "Les émissions reculent : le scénario du GIEC s'améliore.",
+  "text": "Emissions drop: the IPCC scenario improves.",
   "effects": {
    "soil": 0.02,
    "gauges": {
@@ -140,11 +140,11 @@
  },
  {
   "id": "mousson",
-  "name": "Mousson généreuse",
+  "name": "Generous monsoon",
   "kind": "positif",
   "faction": "tropicaux",
   "min_level": 1,
-  "text": "Les pluies remontent loin vers le nord : la pompe biotique tourne à plein régime.",
+  "text": "Rains reach far north: the biotic pump runs at full speed.",
   "effects": {
    "soil": 0.04,
    "gauges": {

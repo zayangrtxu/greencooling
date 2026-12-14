@@ -7,11 +7,11 @@ signal quit_to_menu
 signal load_requested
 
 const GAUGES := [
-	["impots", "Impôts", Ui.WARN],
-	["ordre", "Ordre public", Ui.BLUE],
-	["rebellion", "Rébellion", Ui.BAD],
-	["guerre", "Risque guerre", Ui.BAD],
-	["capitaux", "Capitaux", Ui.GOOD],
+	["impots", "Taxes", Ui.WARN],
+	["ordre", "Public order", Ui.BLUE],
+	["rebellion", "Rebellion", Ui.BAD],
+	["guerre", "War risk", Ui.BAD],
+	["capitaux", "Capital", Ui.GOOD],
 ]
 
 var state: GameState
@@ -125,8 +125,8 @@ func _fill_bots() -> void:
 
 func _refresh() -> void:
 	var f := state.player_faction
-	hud_title.text = "Tropicaux · Sahara" if f == "tropicaux" else "Septentrionaux · Europe"
-	hud_turn.text = "Tour %d · Niveau %d%s" % [state.turn, state.level(), " · %s" % state.difficulty_label()]
+	hud_title.text = "Tropicaux · southern lands" if f == "tropicaux" else "Septentrionaux · northern lands"
+	hud_turn.text = "Turn %d · Level %d%s" % [state.turn, state.level(), " · %s" % state.difficulty_label()]
 	hud_ch.text = "%d Carbon-Hydrix" % int(state.ch[f])
 	for k in gauge_bars:
 		gauge_bars[k].value = state.gauges[k]
@@ -146,7 +146,7 @@ func _set_bottom(node: Control) -> void:
 func _show_actions() -> void:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 8)
-	var next := Ui.button("Tour suivant", 36, Ui.ACCENT, Ui.BG)
+	var next := Ui.button("Next turn", 36, Ui.ACCENT, Ui.BG)
 	next.pressed.connect(_on_end_turn)
 	v.add_child(next)
 	var row := HBoxContainer.new()
@@ -156,7 +156,7 @@ func _show_actions() -> void:
 	notes.pressed.connect(_show_notes)
 	row.add_child(notes)
 	if state.mode == "libre":
-		var swap := Ui.button("Changer de camp", 24, Ui.PANEL_LIGHT)
+		var swap := Ui.button("Switch faction", 24, Ui.PANEL_LIGHT)
 		swap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		swap.pressed.connect(_on_switch)
 		row.add_child(swap)
@@ -170,7 +170,7 @@ func _show_actions() -> void:
 
 func _show_alerts_panel() -> void:
 	var v := VBoxContainer.new()
-	v.add_child(Ui.label("Scénario GIEC suivi : %s" % state.ssp(), 26, Ui.ACCENT))
+	v.add_child(Ui.label("IPCC scenario followed: %s" % state.ssp(), 26, Ui.ACCENT))
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -179,7 +179,7 @@ func _show_alerts_panel() -> void:
 	scroll.add_child(list)
 	var found := state.alerts(state.player_faction)
 	if found.is_empty():
-		list.add_child(Ui.label("Aucun seuil critique : continuez ainsi.", 22, Ui.GOOD))
+		list.add_child(Ui.label("No critical threshold: keep it up.", 22, Ui.GOOD))
 	for a in found:
 		var row := HBoxContainer.new()
 		var dot := ColorRect.new()
@@ -220,7 +220,7 @@ func _show_tip(plot: Dictionary) -> void:
 	_clear_tip()
 	var text: String = "\n".join(plot["tips"])
 	if plot["faction"] == "septentrionaux":
-		text += "\nRessenti des usagers : " + state.feel(plot)
+		text += "\nHow residents feel: " + state.feel(plot)
 	tip_box = PanelContainer.new()
 	tip_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tip_box.add_theme_stylebox_override("panel", Ui.box(Color(0.05, 0.1, 0.1, 0.92), 16, Ui.ACCENT, 2, 12))
@@ -261,18 +261,18 @@ func _on_background_tapped() -> void:
 func _on_bot_pressed(bot: Dictionary) -> void:
 	var m := ModalPanel.new(160, 160)
 	m.add_title(bot["name"], Color(bot["color"]).lightened(0.2))
-	m.content.add_child(Ui.label("Bot : " + bot["id"], 20, Ui.MUTED))
+	m.content.add_child(Ui.label("Bot: " + bot["id"], 20, Ui.MUTED))
 	m.content.add_child(Ui.label(bot["desc"], 26))
-	m.content.add_child(Ui.label("Leviers d'action", 26, Ui.ACCENT))
+	m.content.add_child(Ui.label("Action levers", 26, Ui.ACCENT))
 	var any := false
 	for t in state.tasks.values():
 		if t["bot"] == bot["id"]:
 			any = true
 			var camp := "" if t["faction"] == "both" else (" (Tropicaux)" if t["faction"] == "tropicaux" else " (Septentrionaux)")
-			m.content.add_child(Ui.label("• %s%s (%d CH, %d tours)" % [t["name"], camp, int(t["cost"]), int(t["duration"])], 22))
+			m.content.add_child(Ui.label("• %s%s (%d CH, %d turns)" % [t["name"], camp, int(t["cost"]), int(t["duration"])], 22))
 	if not any:
-		m.content.add_child(Ui.label("Aucun levier pour l'instant.", 22, Ui.MUTED))
-	var close_button := Ui.button("Fermer", 28, Ui.PANEL)
+		m.content.add_child(Ui.label("No lever yet.", 22, Ui.MUTED))
+	var close_button := Ui.button("Close", 28, Ui.PANEL)
 	close_button.pressed.connect(m.close)
 	m.content.add_child(close_button)
 	add_child(m)
@@ -280,14 +280,14 @@ func _on_bot_pressed(bot: Dictionary) -> void:
 
 func _show_notes() -> void:
 	var m := ModalPanel.new(130, 130)
-	m.add_title("Notes de découverte")
+	m.add_title("Discovery notes")
 	if state.unlocked_notes == 0:
-		m.content.add_child(Ui.label("Aucune note pour l'instant : réussissez des chantiers pour débloquer les grandes découvertes du climat et de l'écologie (1800-2027).", 24, Ui.MUTED))
+		m.content.add_child(Ui.label("No notes yet: complete tasks to unlock the great discoveries of climate and ecology (1800-2027).", 24, Ui.MUTED))
 	for i in state.unlocked_notes:
 		var n: Dictionary = state.notes[i]
 		m.content.add_child(Ui.label("%s · %s" % [n["year"], n["title"]], 26, Ui.BLUE))
 		m.content.add_child(Ui.label(n["text"], 22, Ui.MUTED))
-	var close_button := Ui.button("Fermer", 28, Ui.PANEL)
+	var close_button := Ui.button("Close", 28, Ui.PANEL)
 	close_button.pressed.connect(m.close)
 	m.content.add_child(close_button)
 	add_child(m)
@@ -328,19 +328,19 @@ func _next_report() -> void:
 	match r["kind"]:
 		"lesson":
 			color = Ui.BAD
-			heading = "Leçon apprise"
+			heading = "Lesson learned"
 		"event":
 			color = Ui.GOOD if r.get("positive", false) else Ui.WARN
-			heading = "Événement"
+			heading = "Event"
 		"note":
 			color = Ui.BLUE
-			heading = "Note de découverte"
+			heading = "Discovery note"
 	var m := ModalPanel.new(240, 240)
 	m.dismiss_on_outside = false
 	m.add_title(heading, color)
 	m.content.add_child(Ui.label(r["title"], 32))
 	m.content.add_child(Ui.label(r["body"], 26, Ui.MUTED))
-	var ok := Ui.button("Continuer", 30, Ui.ACCENT, Ui.BG)
+	var ok := Ui.button("Continue", 30, Ui.ACCENT, Ui.BG)
 	ok.pressed.connect(m.close)
 	m.content.add_child(ok)
 	m.closed.connect(_next_report)

@@ -1,72 +1,72 @@
 [
  {
   "id": "AdminEau",
-  "name": "Maître des Puits",
-  "glyph": "P",
+  "name": "Well Master",
+  "glyph": "W",
   "color": "#3a86c8",
-  "desc": "Forages, mailles de captage et couloirs de pompe biotique : l'eau d'abord, la forêt ensuite."
+  "desc": "Boreholes, catchment grids and biotic-pump corridors: water first, forest next."
  },
  {
   "id": "AdminHorticulture",
-  "name": "Jardinier des Dunes",
-  "glyph": "J",
+  "name": "Dune Gardener",
+  "glyph": "D",
   "color": "#4caf50",
-  "desc": "Pépinières, acacias, palmeraies de dattiers (bioéthanol), céréales et légumineuses."
+  "desc": "Nurseries, acacias, date palm groves (bioethanol), cereals and legumes."
  },
  {
   "id": "AdminTerrassement",
-  "name": "Bulldozer Doux",
+  "name": "Gentle Bulldozer",
   "glyph": "B",
   "color": "#c9892b",
-  "desc": "Terrasses, diguettes, et côté Europe : reconversion des routes et parkings en jardins, pistes cyclables et bivouacs."
+  "desc": "Terraces and small dykes; in the north, turning roads and car parks into gardens, cycle paths and bivouac areas."
  },
  {
   "id": "AdminCompostage",
-  "name": "Chef Compost",
+  "name": "Compost Chief",
   "glyph": "C",
   "color": "#8d6e3f",
-  "desc": "Toilettes sèches, compost, boucle du phosphore, campements de reforestation et vrac réutilisable."
+  "desc": "Dry toilets, compost, the phosphorus loop, reforestation camps and reusable bulk packaging."
  },
  {
   "id": "AdminSolarBuild",
-  "name": "Bâtisseur Solaire",
+  "name": "Solar Builder",
   "glyph": "S",
   "color": "#f2b84b",
-  "desc": "Énergie solaire, sobriété énergétique, appareils modulaires et réparables, recherche sur la fusion."
+  "desc": "Solar power, energy sobriety, modular and repairable devices, fusion research."
  },
  {
   "id": "AdminDiplomatie",
-  "name": "Diplomate des Sables",
-  "glyph": "D",
+  "name": "Sand Diplomat",
+  "glyph": "Di",
   "color": "#b07acc",
-  "desc": "Accords, transferts de compétences, impôts de transition et sommets pour éviter la guerre."
+  "desc": "Agreements, skills transfers, transition taxes and summits to keep the peace."
  },
  {
   "id": "AdminMilitaire",
-  "name": "Brigade Grenades Vertes",
-  "glyph": "G",
+  "name": "Green Seed-Ball Brigade",
+  "glyph": "Sb",
   "color": "#5b8c5a",
-  "desc": "Reboisement de masse par grenades de graines. Ligne pacifiste : ordre public, logistique, arrêt économique d'urgence."
+  "desc": "Mass reforestation with aerially dropped seed balls. Pacifist line: public order, logistics, economic emergency halt."
  },
  {
   "id": "AdminChevres",
-  "name": "Berger des Arganiers",
+  "name": "Argan Shepherd",
   "glyph": "A",
   "color": "#d98c5f",
-  "desc": "Arganiers et pâturage arboricole, à condition d'un littoral vivant."
+  "desc": "Argan trees and tree pasture, as long as the coast stays alive."
  },
  {
   "id": "AdminEcole",
-  "name": "École du Vent",
-  "glyph": "E",
+  "name": "Wind School",
+  "glyph": "Ws",
   "color": "#4fb3b3",
-  "desc": "Formation locale, cours à distance et festivals : le temps libre nourrit la culture."
+  "desc": "Local training, remote schooling and festivals: free time feeds culture."
  },
  {
   "id": "Velomobile",
-  "name": "Vélomobile Factory",
+  "name": "Velomobile Factory",
   "glyph": "V",
   "color": "#e0605a",
-  "desc": "Sites de production de vélomobiles et tour d'Europe : la mobilité sobre qui séduit."
+  "desc": "Velomobile factories and the Tour of Europe: sober mobility that wins hearts."
  }
 ]

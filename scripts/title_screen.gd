@@ -5,7 +5,7 @@ extends Control
 signal start_pressed(difficulty: String)
 signal options_pressed
 
-const LEVELS := [["Facile", "facile"], ["Moyen", "moyen"], ["Difficile", "difficile"]]
+const LEVELS := [["Easy", "facile"], ["Medium", "moyen"], ["Hard", "difficile"]]
 
 var difficulty := "moyen"
 
@@ -19,11 +19,11 @@ func _ready() -> void:
 	top.custom_minimum_size = Vector2(0, 170)
 	box.add_child(top)
 	box.add_child(Ui.label("GreenCooling", 88, Ui.ACCENT, HORIZONTAL_ALIGNMENT_CENTER))
-	box.add_child(Ui.label("Reverdir le Sahara, boucler le phosphore, refroidir la planète.", 30, Ui.TEXT, HORIZONTAL_ALIGNMENT_CENTER))
+	box.add_child(Ui.label("Re-green the Sahara, close the phosphorus loop, cool the planet.", 30, Ui.TEXT, HORIZONTAL_ALIGNMENT_CENTER))
 	var spacer := Control.new()
 	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	box.add_child(spacer)
-	box.add_child(Ui.label("Difficulté", 28, Ui.TEXT, HORIZONTAL_ALIGNMENT_CENTER))
+	box.add_child(Ui.label("Difficulty", 28, Ui.TEXT, HORIZONTAL_ALIGNMENT_CENTER))
 	var levels := HBoxContainer.new()
 	levels.add_theme_constant_override("separation", 12)
 	var group := ButtonGroup.new()
@@ -43,14 +43,14 @@ func _ready() -> void:
 		b.pressed.connect(func(): difficulty = id)
 		levels.add_child(b)
 	box.add_child(Ui.margin(levels, 40))
-	var play := Ui.button("Jouer", 44, Ui.ACCENT, Ui.BG)
+	var play := Ui.button("Play", 44, Ui.ACCENT, Ui.BG)
 	play.custom_minimum_size = Vector2(0, 100)
 	play.pressed.connect(func(): start_pressed.emit(difficulty))
 	box.add_child(Ui.margin(play, 70))
 	var options := Ui.button("Options", 30, Ui.PANEL)
 	options.pressed.connect(func(): options_pressed.emit())
 	box.add_child(Ui.margin(options, 140))
-	box.add_child(Ui.label("Prototype v0.2 · Godot 4", 20, Ui.MUTED, HORIZONTAL_ALIGNMENT_CENTER))
+	box.add_child(Ui.label("Prototype v0.3 · Godot 4", 20, Ui.MUTED, HORIZONTAL_ALIGNMENT_CENTER))
 	var bottom := Control.new()
 	bottom.custom_minimum_size = Vector2(0, 70)
 	box.add_child(bottom)

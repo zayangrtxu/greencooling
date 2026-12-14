@@ -32,13 +32,13 @@ static func load_game(state: GameState) -> bool:
 
 static func save_summary() -> String:
 	if not has_save():
-		return "Aucune sauvegarde"
+		return "No save"
 	var f := FileAccess.open(SAVE_PATH, FileAccess.READ)
 	var parsed: Variant = JSON.parse_string(f.get_as_text())
 	if typeof(parsed) != TYPE_DICTIONARY:
-		return "Sauvegarde illisible"
+		return "Unreadable save"
 	var camp := "Tropicaux" if parsed.get("player_faction", "") == "tropicaux" else "Septentrionaux"
-	return "Sauvegarde : %s · tour %d · %s" % [camp, int(parsed.get("turn", 1)), parsed.get("mode", "")]
+	return "Save: %s · turn %d · %s" % [camp, int(parsed.get("turn", 1)), parsed.get("mode", "")]
 
 
 static func load_settings() -> Dictionary:

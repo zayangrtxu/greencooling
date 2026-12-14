@@ -2,52 +2,52 @@
  "means": [
   {
    "id": "foreuses",
-   "name": "Foreuses",
+   "name": "Drills",
    "pool": "tropicaux"
   },
   {
    "id": "camions_citernes",
-   "name": "Camions citernes",
+   "name": "Water trucks",
    "pool": "tropicaux"
   },
   {
    "id": "engins_terrassement",
-   "name": "Engins de terrassement",
+   "name": "Earthmoving machines",
    "pool": "tropicaux"
   },
   {
    "id": "equipes_chantier",
-   "name": "Équipes de chantier",
+   "name": "Site crews",
    "pool": "tropicaux"
   },
   {
    "id": "pepinieres",
-   "name": "Pépinières",
+   "name": "Tree nurseries",
    "pool": "tropicaux"
   },
   {
    "id": "drones_semis",
-   "name": "Drones de semis",
+   "name": "Seeding drones",
    "pool": "tropicaux"
   },
   {
    "id": "lanceurs_graines",
-   "name": "Lanceurs de grenades de graines",
+   "name": "Seed-ball launchers",
    "pool": "tropicaux"
   },
   {
    "id": "ateliers_compost",
-   "name": "Ateliers de compostage",
+   "name": "Composting workshops",
    "pool": "tropicaux"
   },
   {
    "id": "engins_terrassement_s",
-   "name": "Engins de terrassement",
+   "name": "Earthmoving machines",
    "pool": "septentrionaux"
   },
   {
    "id": "equipes_chantier_s",
-   "name": "Équipes de chantier",
+   "name": "Site crews",
    "pool": "septentrionaux"
   },
   {
@@ -57,27 +57,27 @@
   },
   {
    "id": "ateliers_reparation",
-   "name": "Ateliers de réparation",
+   "name": "Repair workshops",
    "pool": "septentrionaux"
   },
   {
    "id": "camions_logistique",
-   "name": "Camions logistiques",
+   "name": "Logistics trucks",
    "pool": "septentrionaux"
   },
   {
    "id": "ateliers_velomobile",
-   "name": "Ateliers de vélomobiles",
+   "name": "Velomobile workshops",
    "pool": "septentrionaux"
   },
   {
    "id": "studios_numeriques",
-   "name": "Studios numériques",
+   "name": "Digital studios",
    "pool": "septentrionaux"
   },
   {
    "id": "equipes_culturelles",
-   "name": "Équipes culturelles",
+   "name": "Cultural teams",
    "pool": "septentrionaux"
   }
  ],
