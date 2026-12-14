@@ -187,3 +187,10 @@ Note: in-game values are **gameplay orders of magnitude**, not scientific projec
 ## License
 
 MIT, see [LICENSE](LICENSE). Author: zayangrtxu.
+
+## v0.4
+
+- Fixed: the difficulty buttons on the title screen are now one exclusive choice.
+- New: gentle procedural title music, selection beeps on every button (toggle "Sounds" in Options).
+- New: language selector (title screen and Options): English, French, Italian, Japanese, Portuguese, Spanish. Long lesson/event texts still fall back to English. Chinese, Hindi, Arabic and Bengali are planned.
+- Japanese uses a subset of Noto Sans JP (SIL Open Font License 1.1).

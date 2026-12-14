@@ -5,7 +5,6 @@ extends RefCounted
 
 const LANGS := [
 	["en", "English"], ["fr", "Français"], ["it", "Italiano"], ["ja", "日本語"], ["pt", "Português"],
-	["es", "Español"], ["zh", "中文（简体）"], ["hi", "हिन्दी"], ["ar", "العربية"], ["bn", "বাংলা"],
 ]
 
 static var current := "en"
