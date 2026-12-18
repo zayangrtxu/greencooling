@@ -43,8 +43,17 @@ var lessons: Dictionary = {}
 var notes: Array = []
 var plot_defs: Dictionary = {}
 var difficulty_defs: Dictionary = {}
+var buildings_3d: Array = []
+var buildings_3d_by_id: Dictionary = {}
 
 var player_faction := "tropicaux"
+var selected_action_3d := "" # id from buildings_3d.json currently selected for 2D/3D placement
+var player_3d := {"active": false, "faction": "tropicaux", "primary_idx": 0, "sub_idx": 0, "term_idx": 0, "x": 0.0, "z": 0.0}
+var war_active := false
+var locust_active := false
+var weather_state := "clear" # clear | charney_dust | biotic_pump_breeze | flying_river_rain | locust_swarm | war_alert
+var graphics_quality := "fluide" # fluide | optimal | realiste
+var port_manifest := {"glass_bricks": 120, "bioethanol": 80, "food": 150, "robots": 24}
 var mode := "libre"
 var difficulty := "moyen"
 var beginner := true
@@ -81,6 +90,9 @@ func _init() -> void:
 	notes = DataStore.load_json(DATA_DIR + "notes.json")
 	plot_defs = DataStore.load_json(DATA_DIR + "plots.json")
 	difficulty_defs = DataStore.load_json(DATA_DIR + "difficulty.json")
+	buildings_3d = DataStore.load_json(DATA_DIR + "buildings_3d.json")
+	for item in buildings_3d:
+		buildings_3d_by_id[item["id"]] = item
 
 
 func new_game(faction: String, game_mode: String, level_id: String, is_beginner: bool, seed_value := -1) -> void:
@@ -102,6 +114,11 @@ func new_game(faction: String, game_mode: String, level_id: String, is_beginner:
 	unlocked_notes = 0
 	done_count = 0
 	journal = []
+	selected_action_3d = ""
+	war_active = false
+	locust_active = false
+	weather_state = "clear"
+	player_3d = {"active": false, "faction": faction, "primary_idx": 0, "sub_idx": 0, "term_idx": 0, "x": 0.0, "z": 0.0}
 	currency = {"tropicaux": 180.0, "septentrionaux": 180.0}
 	gauges = {
 		"tropicaux": {"impots": 28.0, "ordre": 62.0, "rebellion": 12.0, "guerre": 8.0, "capitaux": 52.0},
@@ -161,6 +178,11 @@ func _build_primary_plot(d: Dictionary, faction: String, pi: int) -> Dictionary:
 				"hydrology": HYDROLOGIES[(pi + si + ti) % HYDROLOGIES.size()],
 				"oil_wells": well,
 				"hostile_tank": tank,
+				"deposits": _gen_deposits(faction, pi, si, ti, well > 0),
+				"dune": faction == "tropicaux" and ((pi + si + ti) % 3 == 0),
+				"wadi": (pi + si * 3 + ti) % 4 == 0,
+				"has_heating": false,
+				"placed_3d": [],
 				"strategic": loc_strat,
 				"buildings": [],
 				"slots": slots,
@@ -741,6 +763,23 @@ func _drift_tick() -> void:
 		g["ordre"] = clampf(float(g["ordre"]) - 0.15, 0.0, 100.0)
 
 
+func attractiveness_threshold(faction: String) -> float:
+	# Chronological minimal attractiveness threshold evolving over game days
+	var base := 42.0 if faction == "tropicaux" else 48.0
+	return clampf(base + float(game_day() - 1) * 0.85, 40.0, 78.0)
+
+
+func has_camp_heating(faction: String) -> bool:
+	if faction != "tropicaux":
+		return true
+	for prim in plots[faction]:
+		for sub in prim["subs"]:
+			for term in sub["terminals"]:
+				if bool(term.get("has_heating", false)):
+					return true
+	return false
+
+
 func attractiveness(faction: String) -> float:
 	var g: Dictionary = gauges[faction]
 	var eco_score := (float(g["capitaux"]) + float(g["ordre"]) + (100.0 - float(g["impots"])) + (100.0 - float(g["rebellion"])) + (100.0 - float(g["guerre"]))) / 5.0
@@ -749,7 +788,18 @@ func attractiveness(faction: String) -> float:
 	for k in keys:
 		var v := float(strategic[faction][k])
 		s_sum += (100.0 - v) if bool(STRATEGIC_META[k]["invert"]) else v
-	return (eco_score + s_sum / float(keys.size())) * 0.5
+	var base := (eco_score + s_sum / float(keys.size())) * 0.5
+	if faction == "tropicaux" and not has_camp_heating(faction):
+		base = maxf(5.0, base - 4.5) # missing plastic-waste incinerator camp heating degrades attractiveness
+	# Bonus from operative 3D placements
+	var b_bonus := 0.0
+	for prim in plots[faction]:
+		for sub in prim["subs"]:
+			for term in sub["terminals"]:
+				for p3 in term.get("placed_3d", []):
+					if bool(p3.get("operative", true)):
+						b_bonus += float(p3.get("attractiveness_delta", 0.0)) * 0.25
+	return clampf(base + clampf(b_bonus, -10.0, 18.0), 0.0, 100.0)
 
 
 func _check_migration(out: Dictionary) -> void:
@@ -879,6 +929,14 @@ func _apply_event(e: Dictionary, sev: int, out: Dictionary) -> Array:
 		var anim := String(eff.get("anim", ""))
 		if anim != "":
 			out["anims"].append({"kind": anim, "faction": f, "primary_id": prim["id"]})
+		var ev3d := String(e.get("event_3d", ""))
+		if ev3d == "war":
+			war_active = true
+			weather_state = "war_alert"
+			term["hostile_tank"] = true
+		elif ev3d == "locust":
+			locust_active = true
+			weather_state = "locust_swarm" 
 	return lines
 
 
@@ -966,3 +1024,246 @@ func from_dict(d: Dictionary) -> bool:
 	won = bool(d["won"])
 	end_reason = d["end_reason"]
 	return true
+
+
+# ---------------------------------------------------------------- 3D World, Seasons, Weather & Placement Engine
+
+func _gen_deposits(faction: String, pi: int, si: int, ti: int, has_oil_well: bool) -> Dictionary:
+	# Natural rarity distribution: coal (common ~28%), oil (moderate ~18%), lithium (rare ~9%), rare_earth (rarest ~5%)
+	var h := (pi * 31 + si * 13 + ti * 7 + (0 if faction == "tropicaux" else 53)) % 100
+	return {
+		"oil": has_oil_well or (h < 18),
+		"coal": (h >= 12 and h < 40),
+		"lithium": (h >= 40 and h < 49),
+		"rare_earth": (h >= 49 and h < 54),
+	}
+
+
+func season_index() -> int:
+	# 10 in-game days per season: 0=Spring, 1=Summer, 2=Autumn, 3=Winter
+	return int((game_day() - 1) / 10) % 4
+
+
+func season_name() -> String:
+	match season_index():
+		0: return I18n.t("Spring")
+		1: return I18n.t("Summer")
+		2: return I18n.t("Autumn")
+		_: return I18n.t("Winter")
+
+
+func temperature_c(faction := "") -> float:
+	var f := player_faction if faction == "" else faction
+	var s := season_index()
+	var base_trop: float = [29.0, 41.0, 31.0, 19.0][s]
+	var base_sept: float = [14.0, 25.0, 13.0, 3.0][s]
+	var base: float = base_trop if f == "tropicaux" else base_sept
+	# Day/night sinusoidal swing (coolest at 05:00, hottest at 15:00)
+	var hr := float(game_hour()) + float(game_minute()) / 60.0
+	var swing := (10.5 if f == "tropicaux" else 5.5) * sin((hr - 9.0) * PI / 12.0)
+	# Greening / biotic pump cooling effect
+	var green_cool := -clampf((float(strategic[f]["climat"]) - 35.0) * 0.08, -2.0, 4.5)
+	return snappedf(base + swing + green_cool, 0.5)
+
+
+func update_weather_model() -> String:
+	if war_active:
+		weather_state = "war_alert"
+		return weather_state
+	if locust_active:
+		weather_state = "locust_swarm"
+		return weather_state
+	var clim := float(strategic[player_faction]["climat"])
+	var s := season_index()
+	if player_faction == "tropicaux":
+		if clim < 38.0 and (s == 1 or s == 2):
+			weather_state = "charney_dust"
+		elif clim >= 60.0:
+			weather_state = "flying_river_rain" if (game_hour() % 6 < 2) else "biotic_pump_breeze"
+		elif clim >= 46.0:
+			weather_state = "biotic_pump_breeze"
+		else:
+			weather_state = "clear"
+	else:
+		if s == 2 or s == 3:
+			weather_state = "flying_river_rain" if (game_hour() % 5 == 0) else "biotic_pump_breeze"
+		else:
+			weather_state = "clear"
+	return weather_state
+
+
+func weather_label() -> String:
+	match weather_state:
+		"charney_dust": return I18n.t("Charney dust albedo")
+		"biotic_pump_breeze": return I18n.t("Biotic pump breeze")
+		"flying_river_rain": return I18n.t("Flying rivers rain")
+		"locust_swarm": return I18n.t("Locust swarm!")
+		"war_alert": return I18n.t("War alert!")
+		_: return I18n.t("Clear sky")
+
+
+func items_3d_for_rg(rg_id: String, faction: String) -> Array:
+	var res: Array = []
+	for item in buildings_3d:
+		var f: String = item["faction"]
+		if f != faction and f != "both":
+			continue
+		if item["rg_id"] == rg_id or item.get("rg_id_alt", "") == rg_id:
+			res.append(item)
+	return res
+
+
+func robotics_items_3d() -> Array:
+	var res: Array = []
+	for item in buildings_3d:
+		if item["category"] == "robotique":
+			res.append(item)
+	return res
+
+
+func is_zone_effective(term: Dictionary, item: Dictionary) -> bool:
+	var req: String = String(item.get("zone_req", "any"))
+	match req:
+		"any": return true
+		"oil": return bool(term.get("deposits", {}).get("oil", false)) or int(term.get("oil_wells", 0)) > 0
+		"coal": return bool(term.get("deposits", {}).get("coal", false))
+		"lithium": return bool(term.get("deposits", {}).get("lithium", false))
+		"rare_earth": return bool(term.get("deposits", {}).get("rare_earth", false))
+		"coastal": return bool(term.get("coastal", false))
+		"dune": return bool(term.get("dune", false))
+		"wadi": return bool(term.get("wadi", false))
+		_: return true
+
+
+func node_has_effective_zone(node: Dictionary, item_id: String) -> bool:
+	if not buildings_3d_by_id.has(item_id):
+		return false
+	var item: Dictionary = buildings_3d_by_id[item_id]
+	if node.has("subs"):
+		for s in node["subs"]:
+			if node_has_effective_zone(s, item_id):
+				return true
+		return false
+	if node.has("terminals"):
+		for t in node["terminals"]:
+			if is_zone_effective(t, item):
+				return true
+		return false
+	return is_zone_effective(node, item)
+
+
+func place_action_3d(term: Dictionary, item_id: String) -> Dictionary:
+	# Places an isometric 3D action on a terminal plot. Always deducts credit; marks inoperative if outside effective zone!
+	if not buildings_3d_by_id.has(item_id):
+		return {"ok": false, "reason": "Unknown item"}
+	var item: Dictionary = buildings_3d_by_id[item_id]
+	var f: String = term["faction"]
+	var cost := float(item["cost"])
+	if float(currency[f]) < cost:
+		return {"ok": false, "reason": "Not enough credit"}
+	currency[f] = float(currency[f]) - cost
+	var operative := is_zone_effective(term, item)
+	var rec := {
+		"id": item_id,
+		"name": item["name"],
+		"kind": item["kind"],
+		"mesh_type": item["mesh_type"],
+		"simulator": item["simulator"],
+		"interactive_panel": item["interactive_panel"],
+		"color": item["color"],
+		"operative": operative,
+		"converted": false,
+		"attractiveness_delta": float(item.get("attractiveness_delta", 0.0)),
+		"hp": 100.0,
+	}
+	term["placed_3d"].append(rec)
+	# Also reflect in 2D buildings list so HP bars & tidy logos stay synced
+	term["buildings"].append({
+		"task_id": item_id, "name": item["name"], "category": item["category"],
+		"hp": 100.0, "max_hp": 100.0, "operative": operative,
+	})
+	if operative:
+		if bool(item.get("heating", false)):
+			term["has_heating"] = true
+		if item["mesh_type"] == "port":
+			term["has_port"] = true
+		if item["mesh_type"] == "oil_well":
+			term["oil_wells"] = int(term.get("oil_wells", 0)) + 1
+		if item_id == "s_cned":
+			_apply_strategic(f, term, {"scolaire": 8})
+		elif item_id == "s_centre_temps_libre":
+			_apply_strategic(f, term, {"climat": 7, "equilibre_culture": 6})
+		elif item_id == "t_bourse_crv":
+			_apply_gauges(f, {"capitaux": 8})
+		_log(I18n.t("3D built: %s on %s") % [I18n.t(item["name"]), term["name"]])
+	else:
+		_log(I18n.t("Out of effective zone! %s built on %s is INOPERATIVE (credit spent)") % [I18n.t(item["name"]), term["name"]])
+	return {"ok": true, "operative": operative, "record": rec}
+
+
+func convert_solar_foundry(term: Dictionary, rec_idx: int) -> bool:
+	var arr: Array = term.get("placed_3d", [])
+	if rec_idx < 0 or rec_idx >= arr.size():
+		return false
+	var rec: Dictionary = arr[rec_idx]
+	if rec["id"] != "t_fonderie_solaire" or bool(rec.get("converted", false)):
+		return false
+	rec["converted"] = true
+	rec["name"] = "Solar power plant (converted)"
+	_apply_strategic(term["faction"], term, {"climat": 6})
+	_apply_gauges(term["faction"], {"capitaux": 4})
+	_log(I18n.t("Solar foundry converted into a solar power plant on %s") % term["name"])
+	return true
+
+
+func apply_3d_intervention(cost_ratio: float, time_ratio: float, label: String) -> void:
+	# Pro-rata 2D cost & time accounting from player's 3D intervention
+	var f := player_faction
+	var cost := clampf(cost_ratio * 10.0, 0.0, 15.0)
+	currency[f] = maxf(0.0, float(currency[f]) - cost)
+	game_seconds += clampf(time_ratio * 1800.0, 0.0, 7200.0)
+	_log(I18n.t("3D intervention (%s): -%.0f %s pro-rata") % [label, cost, currency_code(f)])
+
+
+func crv_bourse_snapshot() -> Dictionary:
+	var carbon_tons := 0.0
+	for prim in plots["tropicaux"]:
+		carbon_tons += primary_soil(prim) * 1450.0
+	var cap := float(gauges["tropicaux"]["capitaux"])
+	var div_rate := snappedf(2.2 + (carbon_tons / 4000.0) * 1.8, 0.1)
+	return {
+		"carbon_tons": int(carbon_tons),
+		"capital_liquidity": int(cap),
+		"dividend_chx": int(carbon_tons * 0.008),
+		"yield_pct": div_rate,
+	}
+
+
+func bcig_weather_windows() -> Array:
+	var s := season_name()
+	return [
+		{"season": s, "window": "06:00-10:00", "phenomenon": I18n.t("Biotic pump breeze"), "feasibility": "92%"},
+		{"season": s, "window": "13:00-17:00", "phenomenon": I18n.t("Charney dust albedo"), "feasibility": "48%"},
+		{"season": s, "window": "19:00-23:00", "phenomenon": I18n.t("Flying rivers rain"), "feasibility": "81%"},
+	]
+
+
+func trigger_war_event() -> void:
+	war_active = true
+	weather_state = "war_alert"
+	var p0: Dictionary = plots[player_faction][0]
+	p0["subs"][0]["terminals"][0]["hostile_tank"] = true
+	_log(I18n.t("Declaration of war! Armed factions active in 3D."))
+
+
+func trigger_locust_event() -> void:
+	locust_active = true
+	weather_state = "locust_swarm"
+	_log(I18n.t("Desert locust invasion! Enter 3D to monitor & protect crops."))
+
+
+func clear_hostile_at(term: Dictionary) -> void:
+	term["hostile_tank"] = false
+	war_active = false
+	_apply_gauges(player_faction, {"ordre": 6, "guerre": -8})
+	_log(I18n.t("Armed faction neutralized in 3D on %s!") % term["name"])

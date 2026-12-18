@@ -40,6 +40,8 @@ var opp_gauges_row: HBoxContainer
 var rg_scroll: ScrollContainer
 var rg_box: VBoxContainer
 var notes_btn: Button
+var hud_season_temp: Label
+var world_3d: World3DView = null
 var _report_queue: Array = []
 var _report_open := false
 var _hud_accum := 0.0
@@ -166,8 +168,14 @@ func _build_top_bar() -> Control:
 	top_strip.add_child(alerts_btn)
 	outer.add_child(top_strip)
 
-	hud_currency = Ui.raw_label("", 16, Ui.TEXT)
-	outer.add_child(hud_currency)
+	var sub_strip := HBoxContainer.new()
+	sub_strip.add_theme_constant_override("separation", 8)
+	hud_currency = Ui.raw_label("", 15, Ui.TEXT)
+	hud_currency.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sub_strip.add_child(hud_currency)
+	hud_season_temp = Ui.raw_label("", 14, Ui.SAND)
+	sub_strip.add_child(hud_season_temp)
+	outer.add_child(sub_strip)
 	return Ui.margin(outer, 5)
 
 
@@ -310,6 +318,8 @@ func _refresh() -> void:
 		extra = " · %s" % state.water_stage_label()
 	hud_currency.text = "%d %s · %s%s" % [cur_val, GameState.currency_code(f), I18n.t("Level %d · %s") % [state.level(), state.difficulty_label()], extra]
 	hud_clock.text = state.clock_text()
+	if hud_season_temp != null:
+		hud_season_temp.text = "%s · %.0f°C · %s" % [state.season_name(), state.temperature_c(), state.weather_label()]
 	hud_sun_moon.texture = Ui.tex("res://assets/icons/sun.png" if state.is_daytime() else "res://assets/icons/moon.png")
 
 	for k in strat_bars:
@@ -344,26 +354,100 @@ func _on_layer_changed(new_layer: int, title: String) -> void:
 
 
 func _on_terminal_tapped(terminal: Dictionary) -> void:
-	var popup := PlotPopup.new(state, terminal)
-	popup.state_changed.connect(_refresh)
-	popup.anim_triggered.connect(func(kind: String, pid: String): map.spawn_anim(kind, pid))
-	popup.closed.connect(_refresh)
-	add_child(popup)
+	if state.selected_action_3d != "":
+		var res := state.place_action_3d(terminal, state.selected_action_3d)
+		state.selected_action_3d = ""
+		if not bool(res.get("ok", false)):
+			state._log(I18n.t(String(res.get("reason", "Cannot place"))))
+		_refresh()
+		return
+	if map.alert_mode:
+		var popup := PlotPopup.new(state, terminal)
+		popup.state_changed.connect(_refresh)
+		popup.anim_triggered.connect(func(kind: String, pid: String): map.spawn_anim(kind, pid))
+		popup.closed.connect(_refresh)
+		add_child(popup)
+		return
+	# Touching a Level 3 plot with NO selected action projects the player instantly into 3D!
+	var idx := map.current_indices()
+	enter_3d_world(int(idx["primary_idx"]), int(idx["sub_idx"]), int(terminal.get("term_idx", 0)))
+
+
+func enter_3d_world(pi: int, si: int, ti: int) -> void:
+	if world_3d != null and is_instance_valid(world_3d):
+		world_3d.queue_free()
+	world_3d = World3DView.new(state, pi, si, ti)
+	world_3d.exit_3d_requested.connect(exit_3d_world)
+	world_3d.build_menu_requested.connect(_open_3d_build_picker)
+	world_3d.state_updated.connect(_refresh)
+	add_child(world_3d)
+
+
+func exit_3d_world() -> void:
+	if world_3d != null and is_instance_valid(world_3d):
+		world_3d.queue_free()
+		world_3d = null
+	state.player_3d["active"] = false
+	_refresh()
+
+
+func _open_3d_build_picker() -> void:
+	var rgs := state.rgs_for(state.player_faction)
+	if not rgs.is_empty():
+		_on_rg_pressed(rgs[0])
 
 
 func _on_rg_pressed(rg: Dictionary) -> void:
-	var m := ModalPanel.new(100, 100)
+	var m := ModalPanel.new(70, 70)
 	m.add_title(rg["name"], Color(rg["color"]).lightened(0.2))
-	m.content.add_child(Ui.label(rg["desc"], 20, Ui.TEXT))
-	m.content.add_child(Ui.label("Action levers", 21, Ui.ACCENT))
-	var list := state.tasks_for_rg(rg["id"])
+	m.content.add_child(Ui.label(rg["desc"], 18, Ui.TEXT))
 	var code := GameState.currency_code(rg["faction"])
-	for t in list:
-		m.content.add_child(Ui.raw_label("• %s (%d %s)" % [I18n.t(t["name"]), int(t["cost"]), code], 18, Ui.MUTED))
-	var close_btn := Ui.button("Close", 22, Ui.PANEL_LIGHT)
+
+	var items_3d := state.items_3d_for_rg(rg["id"], rg["faction"])
+	if not items_3d.is_empty():
+		m.content.add_child(Ui.label("3D Infrastructures & Vehicles", 20, Ui.ACCENT))
+		for item in items_3d:
+			var btn := Ui.button("%s (%d %s)" % [I18n.t(item["name"]), int(item["cost"]), code], 17, Ui.PANEL_LIGHT)
+			btn.pressed.connect(func():
+				m.close()
+				_select_3d_action(item["id"]))
+			m.content.add_child(btn)
+
+	m.content.add_child(Ui.label("Unified Robotics (Common)", 19, Color("#4ad6c4")))
+	for rob in state.robotics_items_3d():
+		var rbtn := Ui.button("%s (%d %s)" % [I18n.t(rob["name"]), int(rob["cost"]), code], 16, Ui.PANEL)
+		rbtn.pressed.connect(func():
+			m.close()
+			_select_3d_action(rob["id"]))
+		m.content.add_child(rbtn)
+
+	m.content.add_child(Ui.label("Action levers", 19, Ui.MUTED))
+	for t in state.tasks_for_rg(rg["id"]):
+		m.content.add_child(Ui.raw_label("• %s (%d %s)" % [I18n.t(t["name"]), int(t["cost"]), code], 16, Ui.MUTED))
+	var close_btn := Ui.button("Close", 20, Ui.PANEL_LIGHT)
 	close_btn.pressed.connect(m.close)
 	m.content.add_child(close_btn)
 	add_child(m)
+
+
+func _select_3d_action(item_id: String) -> void:
+	state.selected_action_3d = item_id
+	if world_3d != null and is_instance_valid(world_3d):
+		var res := state.place_action_3d(world_3d.current_terminal(), item_id)
+		state.selected_action_3d = ""
+		if bool(res.get("ok", false)):
+			var p3 := state.player_3d
+			enter_3d_world(int(p3["primary_idx"]), int(p3["sub_idx"]), int(p3["term_idx"]))
+		_refresh()
+		return
+	var p := ModalPanel.new(180, 180)
+	p.add_title("Intervention", Ui.ACCENT)
+	p.content.add_child(Ui.label("Select intervention zone", 22, Ui.TEXT))
+	var ok := Ui.button("OK", 22, Ui.ACCENT, Ui.BG)
+	ok.pressed.connect(p.close)
+	p.content.add_child(ok)
+	add_child(p)
+	_refresh()
 
 
 func _show_notes() -> void:
@@ -386,6 +470,9 @@ func _show_options() -> void:
 	o.load_requested.connect(func(): load_requested.emit())
 	o.quit_requested.connect(func(): quit_to_menu.emit())
 	o.language_changed.connect(func(code: String): language_changed.emit(code))
+	o.graphics_changed.connect(func(preset: String):
+		if world_3d != null and is_instance_valid(world_3d):
+			world_3d.apply_graphics_quality(preset))
 	add_child(o)
 
 

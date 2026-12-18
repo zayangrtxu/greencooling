@@ -316,6 +316,34 @@ func _draw_plot_cell(center: Vector2, radius: float, node: Dictionary, soil: flo
 	else:
 		_draw_terminal_cartography(center, radius, node, f)
 
+	# Gentle alpha-pulse highlight across Levels 1, 2 & 3 when an action is selected in left panel
+	if state.selected_action_3d != "":
+		var eff := state.node_has_effective_zone(node, state.selected_action_3d)
+		var pulse_a := 0.14 + 0.20 * (0.5 + 0.5 * sin(_pulse * 4.5))
+		var p_col := Color("#5fbf6a", pulse_a) if eff else Color("#e0524d", pulse_a * 0.55)
+		draw_colored_polygon(poly, p_col)
+		draw_polyline(poly + PackedVector2Array([poly[0]]), Color("#62c370" if eff else "#e0524d", 0.78), 3.0)
+
+	# Isometric 3D preview blocks on terminal plots with placed_3d buildings
+	if cur_layer == LAYER_TERMINAL and node.has("placed_3d"):
+		var p3_list: Array = node["placed_3d"]
+		for pi3 in mini(p3_list.size(), 4):
+			var rec: Dictionary = p3_list[pi3]
+			var ox := center.x - 24.0 + float(pi3) * 16.0
+			var oy := center.y - radius * 0.36
+			var c3 := Color(String(rec.get("color", "#62c370"))) if bool(rec.get("operative", true)) else Color("#e0524d")
+			draw_colored_polygon(PackedVector2Array([Vector2(ox, oy - 6), Vector2(ox + 7, oy - 2), Vector2(ox, oy + 2), Vector2(ox - 7, oy - 2)]), c3.lightened(0.2))
+			draw_colored_polygon(PackedVector2Array([Vector2(ox - 7, oy - 2), Vector2(ox, oy + 2), Vector2(ox, oy + 8), Vector2(ox - 7, oy + 4)]), c3.darkened(0.15))
+			draw_colored_polygon(PackedVector2Array([Vector2(ox + 7, oy - 2), Vector2(ox, oy + 2), Vector2(ox, oy + 8), Vector2(ox + 7, oy + 4)]), c3.darkened(0.35))
+			if not bool(rec.get("operative", true)):
+				draw_string(ThemeDB.fallback_font, Vector2(ox - 9, oy - 8), "!", HORIZONTAL_ALIGNMENT_CENTER, 18, 12, Ui.BAD)
+
+	# Bright blinking red dot indicating player's current 3D position across all 3 layers!
+	if _is_player_3d_here(node, cur_layer):
+		var blink := 0.35 + 0.65 * (0.5 + 0.5 * sin(_pulse * 7.5))
+		draw_circle(center + Vector2(radius * 0.38, -radius * 0.34), 9.0, Color(1.0, 0.12, 0.12, 0.35 * blink))
+		draw_circle(center + Vector2(radius * 0.38, -radius * 0.34), 5.5, Color(1.0, 0.10, 0.10, blink))
+
 	# Tidy uniform small logos row (same 20x20 size as tank icon)
 	_draw_tidy_logos(center, radius, node)
 
@@ -467,3 +495,35 @@ func _octagon(c: Vector2, r: float) -> PackedVector2Array:
 		var a := PI / 8.0 + i * PI / 4.0
 		pts.append(c + Vector2(cos(a), sin(a)) * r)
 	return pts
+
+
+func _is_player_3d_here(node: Dictionary, cur_layer: int) -> bool:
+	var p3: Dictionary = state.player_3d
+	if String(p3.get("faction", "")) != state.player_faction:
+		return false
+	var pi := int(p3.get("primary_idx", 0))
+	var si := int(p3.get("sub_idx", 0))
+	var ti := int(p3.get("term_idx", 0))
+	var plist: Array = state.plots[state.player_faction]
+	if pi < 0 or pi >= plist.size():
+		return false
+	var prim: Dictionary = plist[pi]
+	if cur_layer == LAYER_PRIMARY:
+		return node.get("id", "") == prim.get("id", "")
+	var sub: Dictionary = prim["subs"][clampi(si, 0, prim["subs"].size() - 1)]
+	if cur_layer == LAYER_SECONDARY:
+		return node.get("id", "") == sub.get("id", "")
+	var term: Dictionary = sub["terminals"][clampi(ti, 0, sub["terminals"].size() - 1)]
+	return node.get("id", "") == term.get("id", "")
+
+
+func current_indices() -> Dictionary:
+	var pi := 0
+	var plist: Array = state.plots[state.player_faction]
+	var pid := String(selected_primary.get("id", ""))
+	for i in plist.size():
+		if String(plist[i].get("id", "")) == pid:
+			pi = i
+			break
+	var si := int(selected_secondary.get("sub_idx", 0))
+	return {"primary_idx": pi, "sub_idx": si}

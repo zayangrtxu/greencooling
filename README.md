@@ -1,3 +1,16 @@
+# GreenCooling 3D (`v0.1-3d` — Branch `3d`)
+
+> **Download Android 10+ APK (`arm64-v8a`, GL Compatibility):**  
+> [GreenCooling 3D `v0.1-3d` APK](https://github.com/zayangrtxu/greencooling/releases/tag/v0.1-3d) (`greencooling-3d-v0.1-debug.apk`, tested for Redmi Note 9S / Android 10)
+
+## What's New in GreenCooling 3D (`v0.1-3d`)
+
+- **2D ↔ 3D Bridge & Zone-Effectiveness Placement:** Keep the 2D financial/management map as the gateway. Selecting an infrastructure, vehicle or unified robotics action from the left panel displays *"Sélectionner la zone d'intervention"* and highlights eligible plots across Levels 1, 2 and 3 with a gentle opacity pulse. Tapping a Level 3 plot with a selected action places an isometric 3D preview (deducting credit and marking the building **inoperative** if placed outside its effective deposit/zone); tapping a Level 3 plot without a selected action projects you instantaneously into the 3D world. A **bright blinking red dot** tracks your 3D position on the 2D map, and the `←` arrow exits 3D and steps back up through all plot levels.
+- **Traversable Low-Poly 3D Territory (Android 10 Fluid):** Seamless low-poly 3D terrain matching the 2D plots with relief, pedology, shallow streams/ponds traversable without bridges, natural mineral/oil deposits proportional to rarity, animated NPCs, migrating citizens, driving logistics trucks, flying aircraft, autonomous solar 3D sand-sintering printers, and argan pastures with perched goats.
+- **Vehicles, Buildings & One Active Simulator at a Time:** Tap any vehicle to pilot it (excavator, supercar, velomobile cockpit & *Tour d'Europe en vélomobile*, logistics truck, defense tank with rotating turret & cannon, ambulance helicopter, fighter jet, airliner, bicycle, skis) or tap any building to visit its interior (CRV Stock Exchange live carbon/dividends, Maritime Port manifest, convertible Solar Foundry, BCIG seasonal weather windows, CNED, Work-Sharing Center, plastic-waste incinerator camp heating, urban gardens, rural farms).
+- **Mobile Twin-Stick Controls + Gamepad/Keyboard:** Bottom-right virtual joystick for variable-speed movement, bottom-left virtual pad for turret aim/fire, altitude, pitch and tools, plus Gamepad & Keyboard/Mouse support, health/stamina bars, 3 graphics quality presets (**Fluide**, **Optimal**, **Réaliste**), seasons & day/night temperature, starry night sky, weather transitions (Charney effect, biotic pumps, flying rivers), war & desert locust events, 3D spatialized audio, and a shared 4-station FM radio.
+
+---
 # GreenCooling
 
 **[Play in browser](https://zayangrtxu.github.io/greencooling/)** (portrait, works on phones) · **[Download the Android APK (v0.6)](https://github.com/zayangrtxu/greencooling/releases/tag/v0.6)**

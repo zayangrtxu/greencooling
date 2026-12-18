@@ -293,5 +293,52 @@
   "damage_kind": "none",
   "damage_power": 0.0,
   "damage_range": 0
+ },
+ {
+  "id": "guerre_declaree",
+  "name": "Declaration of war",
+  "kind": "negatif",
+  "faction": "both",
+  "min_level": 1,
+  "text": "Armed hostilities break out on a contested sector! Enter 3D to pilot vehicles or fire the tank cannon.",
+  "effects": {
+   "econ": -0.05,
+   "gauges": {
+    "ordre": -10,
+    "guerre": 18,
+    "capitaux": -6
+   },
+   "strategic": {
+    "climat": -3,
+    "mal_loges": 5
+   }
+  },
+  "damage_kind": "military",
+  "damage_power": 34.0,
+  "damage_range": 2,
+  "event_3d": "war"
+ },
+ {
+  "id": "criquets_pelerins",
+  "name": "Desert locust invasion",
+  "kind": "negatif",
+  "faction": "tropicaux",
+  "min_level": 1,
+  "text": "Warm humid wadi rains trigger a desert locust swarm threatening crops until biodiversity & aerial response act.",
+  "effects": {
+   "soil": -0.05,
+   "gauges": {
+    "capitaux": -5,
+    "rebellion": 4
+   },
+   "strategic": {
+    "agri_experience": -5,
+    "eau_autonomie": -3
+   }
+  },
+  "damage_kind": "civil",
+  "damage_power": 12.0,
+  "damage_range": 2,
+  "event_3d": "locust"
  }
 ]
