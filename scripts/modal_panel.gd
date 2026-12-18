@@ -99,5 +99,7 @@ func close() -> void:
 
 
 func _on_dim_input(event: InputEvent) -> void:
-	if dismiss_on_outside and event is InputEventMouseButton and event.pressed:
+	if not dismiss_on_outside:
+		return
+	if (event is InputEventMouseButton and event.pressed) or (event is InputEventScreenTouch and event.pressed):
 		close()

@@ -6,6 +6,7 @@ config_version=5
 config/name="GreenCooling"
 config/description="Jeu de gestion écologique : reverdir le Sahara, boucler le phosphore, coopérer entre factions."
 run/main_scene="res://scenes/main.tscn"
+config/quit_on_go_back=false
 config/features=PackedStringArray("4.3", "GL Compatibility")
 
 [display]

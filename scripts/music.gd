@@ -73,3 +73,11 @@ func set_enabled(on: bool) -> void:
 func set_sounds(on: bool) -> void:
 	sounds = on
 	_save("sounds", on)
+
+
+func _exit_tree() -> void:
+	stop()
+	stream = null
+	if _sfx != null:
+		_sfx.stop()
+		_sfx.stream = null

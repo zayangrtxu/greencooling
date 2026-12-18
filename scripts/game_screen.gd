@@ -45,6 +45,7 @@ var _report_open := false
 var _hud_accum := 0.0
 var _rg_dragging := false
 var _rg_last_y := 0.0
+var _built_faction := ""
 
 
 func _init(game: GameState, player: Music = null) -> void:
@@ -159,8 +160,8 @@ func _build_top_bar() -> Control:
 	clock_row.add_child(hud_clock)
 	top_strip.add_child(clock_row)
 
-	alerts_btn = Ui.button("ALERTS", 16, Ui.BAD.darkened(0.22))
-	alerts_btn.custom_minimum_size = Vector2(106, 36)
+	alerts_btn = Ui.button("ALERTS", 18, Ui.BAD.darkened(0.22))
+	alerts_btn.custom_minimum_size = Vector2(126, 54)
 	alerts_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	alerts_btn.pressed.connect(_toggle_alerts)
 	top_strip.add_child(alerts_btn)
@@ -183,8 +184,11 @@ func _build_player_10_gauges() -> Control:
 	for g in ECO_GAUGES:
 		var v := VBoxContainer.new()
 		v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		v.add_child(Ui.label(g[1], 12, Ui.MUTED))
-		var bar := Ui.bar(50.0, g[2], 9)
+		var gl := Ui.label(g[1], 14, Ui.MUTED)
+		gl.autowrap_mode = TextServer.AUTOWRAP_OFF
+		gl.clip_text = true
+		v.add_child(gl)
+		var bar := Ui.bar(50.0, g[2], 10)
 		v.add_child(bar)
 		eco_bars[g[0]] = bar
 		eco_row.add_child(v)
@@ -210,8 +214,8 @@ func _build_layer_bar() -> Control:
 	row.add_theme_constant_override("separation", 8)
 	layer_label = Ui.label("Region Map", 16, Ui.SAND)
 	layer_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	up_btn = Ui.button("↑ Up a layer", 15, Ui.PANEL_LIGHT)
-	up_btn.custom_minimum_size = Vector2(142, 34)
+	up_btn = Ui.button("↑ Up a layer", 17, Ui.PANEL_LIGHT)
+	up_btn.custom_minimum_size = Vector2(168, 52)
 	up_btn.visible = false
 	up_btn.pressed.connect(func(): map.go_up_layer())
 	row.add_child(layer_label)
@@ -237,20 +241,20 @@ func _build_bottom_panel() -> Control:
 
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 8)
-	notes_btn = Ui.button("", 19, Ui.PANEL_LIGHT)
+	notes_btn = Ui.button("", 20, Ui.PANEL_LIGHT)
 	notes_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	notes_btn.custom_minimum_size = Vector2(0, 44)
+	notes_btn.custom_minimum_size = Vector2(0, 60)
 	notes_btn.pressed.connect(_show_notes)
 	row.add_child(notes_btn)
 	if state.mode == "libre":
-		var swap := Ui.button("Switch faction", 19, Ui.PANEL_LIGHT)
+		var swap := Ui.button("Switch faction", 20, Ui.PANEL_LIGHT)
 		swap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		swap.custom_minimum_size = Vector2(0, 44)
+		swap.custom_minimum_size = Vector2(0, 60)
 		swap.pressed.connect(_on_switch)
 		row.add_child(swap)
-	var options := Ui.button("Options", 19, Ui.PANEL_LIGHT)
+	var options := Ui.button("Options", 20, Ui.PANEL_LIGHT)
 	options.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	options.custom_minimum_size = Vector2(0, 44)
+	options.custom_minimum_size = Vector2(0, 60)
 	options.pressed.connect(_show_options)
 	row.add_child(options)
 	outer.add_child(row)
@@ -259,6 +263,7 @@ func _build_bottom_panel() -> Control:
 
 func _rebuild_faction_widgets() -> void:
 	var f := state.player_faction
+	_built_faction = f
 	var opp := GameState.opposite(f)
 
 	for c in strat_row.get_children():
@@ -269,8 +274,11 @@ func _rebuild_faction_widgets() -> void:
 		var meta: Dictionary = GameState.STRATEGIC_META[k]
 		var v := VBoxContainer.new()
 		v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		v.add_child(Ui.label(meta["label"], 12, Ui.ACCENT))
-		var bar := Ui.bar(float(state.strategic[f][k]), Color(meta["color"]), 9)
+		var sl := Ui.label(meta["label"], 14, Ui.ACCENT)
+		sl.autowrap_mode = TextServer.AUTOWRAP_OFF
+		sl.clip_text = true
+		v.add_child(sl)
+		var bar := Ui.bar(float(state.strategic[f][k]), Color(meta["color"]), 10)
 		v.add_child(bar)
 		strat_bars[k] = bar
 		strat_row.add_child(v)
@@ -285,8 +293,11 @@ func _rebuild_faction_widgets() -> void:
 		var meta: Dictionary = GameState.STRATEGIC_META[k]
 		var v := VBoxContainer.new()
 		v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		v.add_child(Ui.label(meta["label"], 11, Color("#ffe3e3")))
-		var bar := Ui.bar(float(state.strategic[opp][k]), Color(meta["color"]), 9)
+		var ol := Ui.label(meta["label"], 14, Color("#ffe3e3"))
+		ol.autowrap_mode = TextServer.AUTOWRAP_OFF
+		ol.clip_text = true
+		v.add_child(ol)
+		var bar := Ui.bar(float(state.strategic[opp][k]), Color(meta["color"]), 10)
 		v.add_child(bar)
 		opp_bars[k] = bar
 		opp_gauges_row.add_child(v)
@@ -302,6 +313,8 @@ func _rebuild_faction_widgets() -> void:
 
 func _refresh() -> void:
 	var f := state.player_faction
+	if _built_faction != f:
+		_rebuild_faction_widgets()
 	var opp := GameState.opposite(f)
 	hud_title.text = I18n.t("Tropicaux · southern lands") if f == "tropicaux" else I18n.t("Septentrionaux · northern lands")
 	var cur_val := int(state.currency[f])
