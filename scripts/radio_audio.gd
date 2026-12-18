@@ -65,8 +65,20 @@ func toggle_radio() -> bool:
 	return enabled
 
 
+func _exit_tree() -> void:
+	stop_all()
+
+
 func stop_all() -> void:
-	_radio_player.stop()
+	if _radio_player != null:
+		_radio_player.stop()
+		_radio_player.stream = null
+	if _jingle_player != null:
+		_jingle_player.stop()
+		_jingle_player.stream = null
+	if _sfx_player != null:
+		_sfx_player.stop()
+		_sfx_player.stream = null
 
 
 func play_sfx(name: String) -> void:

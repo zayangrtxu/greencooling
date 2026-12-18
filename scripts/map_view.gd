@@ -139,7 +139,7 @@ func spawn_migration(from_f: String, to_f: String, count: int, cause := "", cons
 
 func _process(delta: float) -> void:
 	var dirty := false
-	if alert_mode:
+	if alert_mode or state.selected_action_3d != "" or String(state.player_3d.get("faction", "")) == state.player_faction:
 		_pulse += delta * 3.5
 		dirty = true
 	if not _entities.is_empty():

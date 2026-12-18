@@ -55,6 +55,8 @@ var _pro_rata_accum := 0.0
 var _tour_stage := 1
 var _tour_progress := 0.0
 var _interior_modal: ModalPanel = null
+var _spatial_players: Array[AudioStreamPlayer3D] = []
+var _hud_accum := 0.25
 
 
 func _init(game: GameState, p_idx: int, s_idx: int, t_idx: int) -> void:
@@ -98,6 +100,11 @@ func _exit_tree() -> void:
 	state.player_3d["active"] = false
 	if radio != null:
 		radio.stop_all()
+	for p in _spatial_players:
+		if is_instance_valid(p):
+			p.stop()
+			p.stream = null
+	_spatial_players.clear()
 
 
 func current_terminal() -> Dictionary:
@@ -316,7 +323,9 @@ func _spawn_building_node(tile: Node3D, cx: float, local_pos: Vector3, rec: Dict
 	tile.add_child(node)
 	# Attach 3D spatialized sound to street musicians & active hubs
 	if String(rec.get("mesh_type", "")) == "street_musicians":
-		node.add_child(RadioAudio.make_spatial_loop("res://assets/audio3d/radio_88_5.wav", 28.0, -14.0))
+		var sp_r := RadioAudio.make_spatial_loop("res://assets/audio3d/radio_88_5.wav", 28.0, -14.0)
+		node.add_child(sp_r)
+		_spatial_players.append(sp_r)
 	buildings.append({
 		"node": node, "rec": rec, "term": term, "rec_idx": rec_idx,
 		"pos": Vector3(cx + local_pos.x, 0.0, local_pos.z),
@@ -347,7 +356,9 @@ func _spawn_playable_vehicles() -> void:
 		var node := Meshes3D.build_vehicle(v[0], v[3])
 		node.position = v[2]
 		world_root.add_child(node)
-		node.add_child(RadioAudio.make_spatial_loop("res://assets/audio3d/ambient_engine.wav", 20.0, -24.0))
+		var sp_e := RadioAudio.make_spatial_loop("res://assets/audio3d/ambient_engine.wav", 20.0, -24.0)
+		node.add_child(sp_e)
+		_spatial_players.append(sp_e)
 		vehicles.append({"node": node, "sim_type": v[0], "name": v[1], "pos": v[2], "color": v[3]})
 
 
@@ -410,6 +421,7 @@ func _setup_ambient_audio_and_radio() -> void:
 			hud.set_radio_text("%s · %s — %s" % [freq, title, host_line]))
 	var amb := RadioAudio.make_spatial_loop("res://assets/audio3d/ambient_desert.wav", 80.0, -18.0)
 	world_root.add_child(amb)
+	_spatial_players.append(amb)
 
 
 func _setup_hud() -> void:
@@ -435,6 +447,7 @@ func enter_vehicle_sim(v_idx: int) -> bool:
 	player_pos = vehicles[v_idx]["node"].position
 	player_node.visible = false
 	state._log(I18n.t("Entered simulator: %s") % I18n.t(vehicles[v_idx]["name"]))
+	_refresh_hud()
 	return true
 
 
@@ -461,6 +474,7 @@ func exit_simulator() -> void:
 	if _interior_modal != null and is_instance_valid(_interior_modal):
 		_interior_modal.close()
 		_interior_modal = null
+	_refresh_hud()
 
 
 func select_printer_and_build(p_idx: int, target_pos: Vector3) -> bool:
@@ -544,11 +558,14 @@ func _open_building_interior_modal(rec: Dictionary, term: Dictionary, rec_idx: i
 # ---------------------------------------------------------------- Real-Time Loop & Physics
 
 func _process(delta: float) -> void:
-	_update_sky_and_weather()
 	_step_player_and_simulator(delta)
 	_step_world_animations(delta)
 	_update_camera(delta)
-	_refresh_hud()
+	_hud_accum += delta
+	if _hud_accum >= 0.20:
+		_hud_accum = 0.0
+		_update_sky_and_weather()
+		_refresh_hud()
 
 
 func _step_player_and_simulator(delta: float) -> void:
@@ -598,9 +615,10 @@ func _step_player_and_simulator(delta: float) -> void:
 		player_alt = 0.5
 
 	player_pos.y = player_alt
-	# Clamp to traversable 5-plot corridor
-	var max_x := PLOT_SIZE * 2.4
-	player_pos.x = clampf(player_pos.x, -max_x, max_x)
+	# Clamp to traversable 5-plot corridor matching actual tile positions
+	var min_x := float(-term_idx) * PLOT_SIZE - PLOT_SIZE * 0.48
+	var max_x := float(4 - term_idx) * PLOT_SIZE + PLOT_SIZE * 0.48
+	player_pos.x = clampf(player_pos.x, min_x, max_x)
 	player_pos.z = clampf(player_pos.z, -PLOT_SIZE * 0.48, PLOT_SIZE * 0.48)
 
 	# Update 2D blinking red dot position live!
@@ -764,5 +782,5 @@ func _refresh_hud() -> void:
 	var sim_name := I18n.t(active_sim.capitalize())
 	if active_sim == "velomobile":
 		sim_name = "%s (Stage %d/5)" % [I18n.t("Velomobile"), _tour_stage]
-	var act_lbl := "FIRE" if (active_sim == "tank" or equipped_gear == "weapon") else ("DIG" if active_sim == "excavator" else "USE / ENTER")
+	var act_lbl := I18n.t("FIRE") if (active_sim == "tank" or equipped_gear == "weapon") else (I18n.t("DIG") if active_sim == "excavator" else I18n.t("USE / ENTER"))
 	hud.set_status(info, sim_name, active_sim != "pedestrian", player_hp, player_stamina, act_lbl)

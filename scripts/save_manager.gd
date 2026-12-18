@@ -38,7 +38,13 @@ static func save_summary() -> String:
 	if typeof(parsed) != TYPE_DICTIONARY:
 		return "Unreadable save"
 	var camp := "Tropicaux" if parsed.get("player_faction", "") == "tropicaux" else "Septentrionaux"
-	return I18n.t("Save: %s · turn %d · %s") % [camp, int(parsed.get("turn", 1)), parsed.get("mode", "")]
+	var secs := float(parsed.get("game_seconds", 28800.0))
+	var day := 1 + int(secs / 86400.0)
+	var rem := fmod(secs, 86400.0)
+	var hh := int(rem / 3600.0)
+	var mm := int(fmod(rem, 3600.0) / 60.0)
+	var clock := I18n.t("Day %d · %02d:%02d") % [day, hh, mm]
+	return "%s · %s · %s" % [camp, clock, String(parsed.get("mode", ""))]
 
 
 static func load_settings() -> Dictionary:

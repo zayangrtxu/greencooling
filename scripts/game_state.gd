@@ -1000,6 +1000,7 @@ func to_dict() -> Dictionary:
 		"plots": plots, "currency": currency, "gauges": gauges, "strategic": strategic,
 		"levers": levers, "completed_tasks": completed_tasks, "unlocked_notes": unlocked_notes,
 		"done_count": done_count, "journal": journal, "finished": finished, "won": won, "end_reason": end_reason,
+		"war_active": war_active, "locust_active": locust_active, "weather_state": weather_state, "port_manifest": port_manifest,
 	}
 
 
@@ -1023,6 +1024,11 @@ func from_dict(d: Dictionary) -> bool:
 	finished = bool(d["finished"])
 	won = bool(d["won"])
 	end_reason = d["end_reason"]
+	war_active = bool(d.get("war_active", false))
+	locust_active = bool(d.get("locust_active", false))
+	weather_state = String(d.get("weather_state", "clear"))
+	if d.has("port_manifest") and typeof(d["port_manifest"]) == TYPE_DICTIONARY:
+		port_manifest = d["port_manifest"]
 	return true
 
 
