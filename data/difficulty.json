@@ -1,20 +1,26 @@
 {
- "facile": {
-  "label": "Easy",
-  "event_chance": 0.22,
-  "severity_max": 1,
-  "hard_events": false
- },
- "moyen": {
-  "label": "Medium",
-  "event_chance": 0.4,
-  "severity_max": 2,
-  "hard_events": false
- },
- "difficile": {
-  "label": "Hard",
-  "event_chance": 0.62,
-  "severity_max": 3,
-  "hard_events": true
- }
+  "facile": {
+    "label": "Easy",
+    "event_chance": 0.18,
+    "severity_max": 1,
+    "hard_events": false,
+    "ai_interval": 22.0,
+    "ai_error": 0.48
+  },
+  "moyen": {
+    "label": "Medium",
+    "event_chance": 0.32,
+    "severity_max": 2,
+    "hard_events": false,
+    "ai_interval": 14.0,
+    "ai_error": 0.25
+  },
+  "difficile": {
+    "label": "Hard",
+    "event_chance": 0.48,
+    "severity_max": 3,
+    "hard_events": true,
+    "ai_interval": 9.0,
+    "ai_error": 0.08
+  }
 }

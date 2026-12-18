@@ -1,198 +1,326 @@
 {
- "tropicaux": [
-  {
-   "id": "talmessa",
-   "name": "Talmessa Coast",
-   "x": 0,
-   "y": 1,
-   "theme": "coast",
-   "profile": "coast",
-   "coastal": true,
-   "value": 46,
-   "econ": 0.45,
-   "soil": 0.35
-  },
-  {
-   "id": "nessaria",
-   "name": "Nessaria Lagoon",
-   "x": 0,
-   "y": 2,
-   "theme": "wetland",
-   "profile": "wetland",
-   "coastal": true,
-   "value": 44,
-   "econ": 0.4,
-   "soil": 0.32
-  },
-  {
-   "id": "tiravel",
-   "name": "Mount Tiravel",
-   "x": 1,
-   "y": 0,
-   "theme": "mountain",
-   "profile": "mountain",
-   "coastal": false,
-   "value": 40,
-   "econ": 0.25,
-   "soil": 0.3
-  },
-  {
-   "id": "amessar",
-   "name": "Erg Amessar",
-   "x": 2,
-   "y": 0,
-   "theme": "erg",
-   "profile": "erg",
-   "coastal": false,
-   "value": 32,
-   "econ": 0.28,
-   "soil": 0.18
-  },
-  {
-   "id": "selmara",
-   "name": "Wadi Selmara",
-   "x": 1,
-   "y": 1,
-   "theme": "wadi",
-   "profile": "wadi",
-   "coastal": false,
-   "value": 38,
-   "econ": 0.35,
-   "soil": 0.28
-  },
-  {
-   "id": "tazouli",
-   "name": "Reg Tazouli",
-   "x": 2,
-   "y": 1,
-   "theme": "reg",
-   "profile": "reg",
-   "coastal": false,
-   "value": 34,
-   "econ": 0.3,
-   "soil": 0.22
-  },
-  {
-   "id": "imerane",
-   "name": "Imerane Oasis",
-   "x": 1,
-   "y": 2,
-   "theme": "oasis",
-   "profile": "oasis",
-   "coastal": false,
-   "value": 42,
-   "econ": 0.38,
-   "soil": 0.34
-  },
-  {
-   "id": "baroun",
-   "name": "Baroun Sahel",
-   "x": 2,
-   "y": 2,
-   "theme": "sahel",
-   "profile": "sahel",
-   "coastal": false,
-   "value": 36,
-   "econ": 0.3,
-   "soil": 0.2
-  }
- ],
- "septentrionaux": [
-  {
-   "id": "halvsund",
-   "name": "Halvsund Coast",
-   "x": 0,
-   "y": 0,
-   "theme": "coast",
-   "profile": "coast",
-   "coastal": false,
-   "value": 40,
-   "econ": 0.55,
-   "soil": 0.4
-  },
-  {
-   "id": "skarnfjell",
-   "name": "Skarnfjell Heights",
-   "x": 1,
-   "y": 0,
-   "theme": "mountain",
-   "profile": "mountain",
-   "coastal": false,
-   "value": 36,
-   "econ": 0.5,
-   "soil": 0.5
-  },
-  {
-   "id": "ardwyn",
-   "name": "Ardwyn Bocage",
-   "x": 2,
-   "y": 0,
-   "theme": "bocage",
-   "profile": "bocage",
-   "coastal": false,
-   "value": 40,
-   "econ": 0.6,
-   "soil": 0.46
-  },
-  {
-   "id": "vellmark",
-   "name": "Vellmark Plain",
-   "x": 0,
-   "y": 1,
-   "theme": "plain",
-   "profile": "plain",
-   "coastal": false,
-   "value": 38,
-   "econ": 0.55,
-   "soil": 0.38
-  },
-  {
-   "id": "lindgarde",
-   "name": "Lindgarde City",
-   "x": 1,
-   "y": 1,
-   "theme": "city",
-   "profile": "city",
-   "coastal": false,
-   "value": 50,
-   "econ": 0.75,
-   "soil": 0.3
-  },
-  {
-   "id": "fenrholm",
-   "name": "Fenrholm Marshes",
-   "x": 2,
-   "y": 1,
-   "theme": "wetland",
-   "profile": "wetland",
-   "coastal": false,
-   "value": 42,
-   "econ": 0.62,
-   "soil": 0.42
-  },
-  {
-   "id": "ostervale",
-   "name": "Ostervale Valley",
-   "x": 0,
-   "y": 2,
-   "theme": "valley",
-   "profile": "valley",
-   "coastal": false,
-   "value": 44,
-   "econ": 0.65,
-   "soil": 0.35
-  },
-  {
-   "id": "brennwald",
-   "name": "Brennwald Forest",
-   "x": 1,
-   "y": 2,
-   "theme": "forest",
-   "profile": "forest",
-   "coastal": false,
-   "value": 46,
-   "econ": 0.7,
-   "soil": 0.34
-  }
- ]
+  "tropicaux": [
+    {
+      "id": "talmessa",
+      "name": "Talmessa Coast",
+      "x": 0,
+      "y": 0,
+      "theme": "coast",
+      "profile": "coast",
+      "coastal": true,
+      "value": 46,
+      "econ": 0.45,
+      "soil": 0.35,
+      "oil_wells": 1,
+      "subs": [
+        "Cape Talmessa",
+        "Salt Lagoon",
+        "Windward Dunes",
+        "Kelp Bay",
+        "Red Cliffs"
+      ]
+    },
+    {
+      "id": "amessar",
+      "name": "Erg Amessar",
+      "x": 1,
+      "y": 0,
+      "theme": "erg",
+      "profile": "erg",
+      "coastal": false,
+      "value": 42,
+      "econ": 0.38,
+      "soil": 0.24,
+      "oil_wells": 1,
+      "subs": [
+        "North Crest",
+        "Singing Sand",
+        "Sunken Wadi",
+        "Star Dune",
+        "Dry Oasis"
+      ]
+    },
+    {
+      "id": "tassilok",
+      "name": "Tassilok Plateau",
+      "x": 2,
+      "y": 0,
+      "theme": "plateau",
+      "profile": "plateau",
+      "coastal": false,
+      "value": 44,
+      "econ": 0.4,
+      "soil": 0.3,
+      "oil_wells": 0,
+      "subs": [
+        "Basalt Rim",
+        "Stone Arch",
+        "High Steppe",
+        "Cistern Ridge",
+        "Wind Mesa"
+      ]
+    },
+    {
+      "id": "qadira",
+      "name": "Qadira Delta",
+      "x": 3,
+      "y": 0,
+      "theme": "coast",
+      "profile": "coast",
+      "coastal": true,
+      "value": 48,
+      "econ": 0.5,
+      "soil": 0.38,
+      "oil_wells": 1,
+      "subs": [
+        "Estuary Mouth",
+        "Date Marsh",
+        "Solar Port",
+        "Brackish Flats",
+        "Reef Spit"
+      ]
+    },
+    {
+      "id": "zelgour",
+      "name": "Zelgour Basin",
+      "x": 0,
+      "y": 1,
+      "theme": "wadi",
+      "profile": "wadi",
+      "coastal": false,
+      "value": 45,
+      "econ": 0.42,
+      "soil": 0.32,
+      "oil_wells": 0,
+      "subs": [
+        "Upper Wadi",
+        "Clay Pan",
+        "Acacia Bend",
+        "Old Well",
+        "Alluvial Fan"
+      ]
+    },
+    {
+      "id": "khemar",
+      "name": "Khemar Steppe",
+      "x": 1,
+      "y": 1,
+      "theme": "steppe",
+      "profile": "steppe",
+      "coastal": false,
+      "value": 43,
+      "econ": 0.41,
+      "soil": 0.28,
+      "oil_wells": 1,
+      "subs": [
+        "Thorn Plain",
+        "Nomad Crossing",
+        "Loam Hollow",
+        "Dust Flats",
+        "Spring Mound"
+      ]
+    },
+    {
+      "id": "marzoukia",
+      "name": "Marzoukia Oasis",
+      "x": 2,
+      "y": 1,
+      "theme": "oasis",
+      "profile": "oasis",
+      "coastal": false,
+      "value": 50,
+      "econ": 0.48,
+      "soil": 0.42,
+      "oil_wells": 0,
+      "subs": [
+        "Palm Heart",
+        "Aquifer Eye",
+        "Terrace Gardens",
+        "Shaded Souk",
+        "Outer Rim"
+      ]
+    },
+    {
+      "id": "siroka",
+      "name": "Siroka Ridge",
+      "x": 3,
+      "y": 1,
+      "theme": "erg",
+      "profile": "erg",
+      "coastal": true,
+      "value": 44,
+      "econ": 0.39,
+      "soil": 0.26,
+      "oil_wells": 1,
+      "subs": [
+        "Fog Escarpment",
+        "Amber Dunes",
+        "Dry Canyon",
+        "Salt Basin",
+        "South Headland"
+      ]
+    }
+  ],
+  "septentrionaux": [
+    {
+      "id": "halvsund",
+      "name": "Halvsund Coast",
+      "x": 0,
+      "y": 0,
+      "theme": "coast",
+      "profile": "coast",
+      "coastal": true,
+      "value": 48,
+      "econ": 0.56,
+      "soil": 0.42,
+      "oil_wells": 1,
+      "subs": [
+        "North Harbor",
+        "Tidal Marsh",
+        "Chalk Cliffs",
+        "Wind Pier",
+        "Estuary Town"
+      ]
+    },
+    {
+      "id": "vellmark",
+      "name": "Vellmark Plain",
+      "x": 1,
+      "y": 0,
+      "theme": "plain",
+      "profile": "plain",
+      "coastal": false,
+      "value": 50,
+      "econ": 0.6,
+      "soil": 0.44,
+      "oil_wells": 1,
+      "subs": [
+        "Grain Belt",
+        "Old Mill",
+        "Canal Grid",
+        "Orchard Hamlet",
+        "Market Cross"
+      ]
+    },
+    {
+      "id": "brenwald",
+      "name": "Brenwald Hills",
+      "x": 2,
+      "y": 0,
+      "theme": "forest",
+      "profile": "forest",
+      "coastal": false,
+      "value": 46,
+      "econ": 0.52,
+      "soil": 0.48,
+      "oil_wells": 0,
+      "subs": [
+        "Beech Crest",
+        "Timber Valley",
+        "Moss Spring",
+        "Craft Village",
+        "High Pasture"
+      ]
+    },
+    {
+      "id": "osthaven",
+      "name": "Osthaven Bay",
+      "x": 3,
+      "y": 0,
+      "theme": "coast",
+      "profile": "coast",
+      "coastal": true,
+      "value": 47,
+      "econ": 0.58,
+      "soil": 0.4,
+      "oil_wells": 1,
+      "subs": [
+        "Bulk Docks",
+        "Reed Lagoon",
+        "Rail Depot",
+        "Salt Meadow",
+        "Lighthouse Point"
+      ]
+    },
+    {
+      "id": "solberg",
+      "name": "Solberg Valley",
+      "x": 0,
+      "y": 1,
+      "theme": "valley",
+      "profile": "valley",
+      "coastal": false,
+      "value": 49,
+      "econ": 0.54,
+      "soil": 0.46,
+      "oil_wells": 0,
+      "subs": [
+        "River Bend",
+        "Terrace Vines",
+        "Stone Bridge",
+        "Green Suburb",
+        "Flood Meadow"
+      ]
+    },
+    {
+      "id": "kaldora",
+      "name": "Kaldora Basin",
+      "x": 1,
+      "y": 1,
+      "theme": "urban",
+      "profile": "urban",
+      "coastal": false,
+      "value": 52,
+      "econ": 0.64,
+      "soil": 0.36,
+      "oil_wells": 1,
+      "subs": [
+        "Central Ring",
+        "Modular Quarter",
+        "Old Factory",
+        "Civic Park",
+        "Transit Hub"
+      ]
+    },
+    {
+      "id": "lindenau",
+      "name": "Lindenau Terraces",
+      "x": 2,
+      "y": 1,
+      "theme": "plain",
+      "profile": "plain",
+      "coastal": false,
+      "value": 45,
+      "econ": 0.5,
+      "soil": 0.45,
+      "oil_wells": 0,
+      "subs": [
+        "Lime Slope",
+        "Seed Commons",
+        "Brook Hamlet",
+        "Hedgerow Fields",
+        "South Woods"
+      ]
+    },
+    {
+      "id": "vermontia",
+      "name": "Vermontia Foothills",
+      "x": 3,
+      "y": 1,
+      "theme": "forest",
+      "profile": "forest",
+      "coastal": false,
+      "value": 46,
+      "econ": 0.49,
+      "soil": 0.47,
+      "oil_wells": 0,
+      "subs": [
+        "Pine Ridge",
+        "Glacier Stream",
+        "Alpine Commons",
+        "Woodcraft Mill",
+        "Pass Watch"
+      ]
+    }
+  ]
 }

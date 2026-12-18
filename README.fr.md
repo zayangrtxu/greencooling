@@ -2,6 +2,12 @@
 
 *English version: [README.md](README.md)*
 
+**[Jouer dans le navigateur](https://zayangrtxu.github.io/greencooling/)** · **[Télécharger l'APK Android (v0.5)](https://github.com/zayangrtxu/greencooling/releases/tag/v0.5)**
+
+**v0.5** : Moteur temps réel continu (10 min réelles = 1 jour en jeu, horloge discrète soleil/lune en haut à droite, bouton « Tour suivant » supprimé, IA temps réel avec délai et coefficient d'erreur) ; 10 jauges par camp (5 stratégiques + 5 économiques/sociales) et panneau adverse rouge affichant les 5 marqueurs stratégiques du camp opposé ; cartes imbriquées en 3 couches (8 octogones primaires → 5 secondaires → 5 terminaux avec topographie, agronomie, pédologie, biotope, hydrologie, puits de pétrole et chars hostiles) + calque ALERTES de 5 s sur les 3 couches ; 10 personnages RG (RoleGame) distincts par camp avec ascenseur fonctionnel ; 100 tâches en 10 catégories texturées (ski sur dune, puits de pétrole, tâches non-écologiques rentables, camions militaires et avions de chasse, échanges CHX ↔ Consumerix CSX) ; file d'attente défilante avec confirmation rouge/verte, dissolution et réutilisation permanente des tâches ; animations migratoires avec transfert de capitaux ; info-bulle singe en mode Facile ; illustrations des deux territoires et radiance solaire à l'écran titre ; traductions françaises complètes sans résidus ; APK signé (arm64-v8a) et version Web.
+
+
+
 > Jeu de gestion et de stratégie écologique pour **Android** (Godot 4.3, GDScript) : reverdir le Sahara par l'agro-écologie, boucler le cycle du phosphore face à la crise du phosphore (#phosphoruscrisis) et faire coopérer deux camps que tout oppose. La version Android sert de point de départ (starter) à de futures versions PC et console, plus immersives.
 
 *Prototype v0.2, jouable de bout en bout. Les graphismes sont dessinés par le code ; les deux musiques sont générées par synthèse.*

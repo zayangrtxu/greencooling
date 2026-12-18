@@ -1,155 +1,255 @@
 [
- {
-  "id": "secheresse",
-  "name": "Long drought",
-  "kind": "negatif",
-  "faction": "tropicaux",
-  "min_level": 1,
-  "text": "Rain is late and young plants suffer.",
-  "effects": {
-   "soil": -0.04,
-   "gauges": {
-    "rebellion": 2,
-    "capitaux": -2
-   }
+  {
+    "id": "secheresse",
+    "name": "Long drought",
+    "kind": "negatif",
+    "faction": "tropicaux",
+    "min_level": 1,
+    "text": "Rains are delayed and young plantations dry out.",
+    "effects": {
+      "soil": -0.04,
+      "gauges": {
+        "rebellion": 3,
+        "capitaux": -3
+      },
+      "strategic": {
+        "eau_autonomie": -6,
+        "climat": -4
+      }
+    }
+  },
+  {
+    "id": "el_nino",
+    "name": "El Niño shift",
+    "kind": "negatif",
+    "faction": "both",
+    "min_level": 1,
+    "text": "Ocean currents shift rainfall patterns on both hemispheres.",
+    "effects": {
+      "soil": -0.03,
+      "gauges": {
+        "rebellion": 2
+      },
+      "strategic": {
+        "climat": -5
+      }
+    }
+  },
+  {
+    "id": "ouragan",
+    "name": "Cyclic hurricane",
+    "kind": "negatif",
+    "faction": "both",
+    "min_level": 2,
+    "text": "A coastal hurricane damages ports and housing.",
+    "effects": {
+      "soil": -0.04,
+      "econ": -0.04,
+      "gauges": {
+        "ordre": -5,
+        "capitaux": -5
+      },
+      "strategic": {
+        "climat": -4,
+        "mal_loges": 6
+      }
+    }
+  },
+  {
+    "id": "manif_nord",
+    "name": "Social & tax protests",
+    "kind": "negatif",
+    "faction": "septentrionaux",
+    "min_level": 1,
+    "text": "Demonstrations erupt over purchasing power and transition speed.",
+    "effects": {
+      "gauges": {
+        "ordre": -7,
+        "rebellion": 7
+      },
+      "strategic": {
+        "equilibre_culture": -4
+      },
+      "anim": "plane"
+    }
+  },
+  {
+    "id": "rebellion_climatosceptique",
+    "name": "Climate-skeptic unrest",
+    "kind": "negatif",
+    "faction": "septentrionaux",
+    "min_level": 1,
+    "text": "Anti-transition groups block modular plants and bulk hubs.",
+    "effects": {
+      "econ": -0.03,
+      "gauges": {
+        "ordre": -6,
+        "rebellion": 6
+      },
+      "strategic": {
+        "climat": -4,
+        "dechets": -4
+      },
+      "anim": "plane"
+    }
+  },
+  {
+    "id": "rebellion_ecologiste",
+    "name": "Radical ecological protest",
+    "kind": "negatif",
+    "faction": "septentrionaux",
+    "min_level": 1,
+    "text": "Citizens protest slow climate action and oil extraction.",
+    "effects": {
+      "gauges": {
+        "ordre": -5,
+        "rebellion": 6
+      },
+      "strategic": {
+        "equilibre_culture": -3
+      },
+      "anim": "plane"
+    }
+  },
+  {
+    "id": "faction_armee",
+    "name": "Armed faction incursion",
+    "kind": "negatif",
+    "faction": "both",
+    "min_level": 1,
+    "text": "A hostile armed group occupies a remote sector and threatens order.",
+    "effects": {
+      "gauges": {
+        "ordre": -8,
+        "guerre": 7,
+        "rebellion": 5
+      },
+      "spawn_tank": true,
+      "anim": "plane"
+    }
+  },
+  {
+    "id": "guerre_ressources",
+    "name": "Commercial resource dispute",
+    "kind": "negatif",
+    "faction": "both",
+    "min_level": 2,
+    "text": "Trade frictions over phosphorus and fuel spike tensions.",
+    "effects": {
+      "econ": -0.04,
+      "gauges": {
+        "guerre": 9,
+        "capitaux": -6
+      },
+      "strategic": {
+        "phosphore_perte": 5
+      },
+      "anim": "plane"
+    }
+  },
+  {
+    "id": "crise_diplomatique",
+    "name": "Diplomatic rift",
+    "kind": "negatif",
+    "faction": "both",
+    "min_level": 2,
+    "text": "Border talks stall and regional rivalry intensifies.",
+    "effects": {
+      "gauges": {
+        "guerre": 8,
+        "ordre": -4
+      },
+      "anim": "plane"
+    }
+  },
+  {
+    "id": "penurie_phosphore",
+    "name": "Phosphorus supply crunch",
+    "kind": "negatif",
+    "faction": "septentrionaux",
+    "min_level": 1,
+    "text": "Mineral fertilizer reserves tighten; dry toilets and compost become vital.",
+    "effects": {
+      "soil": -0.03,
+      "gauges": {
+        "capitaux": -4
+      },
+      "strategic": {
+        "phosphore_perte": 8
+      }
+    }
+  },
+  {
+    "id": "mousson_benie",
+    "name": "Beneficial monsoon rains",
+    "kind": "positif",
+    "faction": "tropicaux",
+    "min_level": 1,
+    "text": "Humid winds bring gentle rains across newly planted corridors.",
+    "effects": {
+      "soil": 0.05,
+      "gauges": {
+        "rebellion": -4
+      },
+      "strategic": {
+        "eau_autonomie": 7,
+        "climat": 5
+      }
+    }
+  },
+  {
+    "id": "elan_culturel",
+    "name": "Local cultural renaissance",
+    "kind": "positif",
+    "faction": "septentrionaux",
+    "min_level": 1,
+    "text": "Neighborhood arts, crafts and bulk co-ops thrive across towns.",
+    "effects": {
+      "econ": 0.03,
+      "gauges": {
+        "ordre": 5,
+        "rebellion": -5
+      },
+      "strategic": {
+        "equilibre_culture": 8,
+        "dechets": 5
+      }
+    }
+  },
+  {
+    "id": "transfert_bioethanol",
+    "name": "Bioethanol harvest surplus",
+    "kind": "positif",
+    "faction": "tropicaux",
+    "min_level": 1,
+    "text": "Date-palm groves yield an unexpected surplus for northern convoys.",
+    "effects": {
+      "econ": 0.04,
+      "gauges": {
+        "capitaux": 6
+      },
+      "strategic": {
+        "agri_experience": 5
+      },
+      "anim": "truck"
+    }
+  },
+  {
+    "id": "canicule_nord",
+    "name": "Northern heat dome",
+    "kind": "negatif",
+    "faction": "septentrionaux",
+    "min_level": 2,
+    "text": "A summer heatwave stresses rivers, crops and urban comfort.",
+    "effects": {
+      "soil": -0.04,
+      "gauges": {
+        "ordre": -4,
+        "rebellion": 4
+      },
+      "strategic": {
+        "climat": -6
+      }
+    }
   }
- },
- {
-  "id": "el_nino",
-  "name": "El Niño",
-  "kind": "negatif",
-  "faction": "both",
-  "min_level": 1,
-  "text": "Rains shift: harvests are disrupted on both sides.",
-  "effects": {
-   "soil": -0.03,
-   "gauges": {
-    "rebellion": 2
-   }
-  }
- },
- {
-  "id": "ouragan",
-  "name": "Cyclic hurricane",
-  "kind": "negatif",
-  "faction": "both",
-  "min_level": 2,
-  "text": "A hurricane damages coastal infrastructure.",
-  "effects": {
-   "soil": -0.05,
-   "econ": -0.04,
-   "gauges": {
-    "ordre": -4,
-    "capitaux": -3
-   }
-  }
- },
- {
-  "id": "incendie",
-  "name": "Wildfire",
-  "kind": "negatif",
-  "faction": "both",
-  "min_level": 1,
-  "text": "A vegetation fire races across the sites.",
-  "effects": {
-   "soil": -0.05,
-   "gauges": {
-    "ordre": -3
-   }
-  }
- },
- {
-  "id": "pandemie",
-  "name": "Pandemic",
-  "kind": "negatif",
-  "faction": "both",
-  "min_level": 2,
-  "text": "An epidemic slows travel and the economy.",
-  "effects": {
-   "econ": -0.06,
-   "gauges": {
-    "ordre": -5,
-    "capitaux": -5,
-    "rebellion": 3
-   }
-  }
- },
- {
-  "id": "conflit_fossile",
-  "name": "Trade conflict over fossil resources",
-  "kind": "negatif",
-  "faction": "septentrionaux",
-  "min_level": 1,
-  "text": "Energy prices soar and tensions rise.",
-  "effects": {
-   "econ": -0.05,
-   "gauges": {
-    "guerre": 3,
-    "capitaux": -4
-   }
-  }
- },
- {
-  "id": "gulf_stream",
-  "name": "Gulf Stream shutdown",
-  "kind": "negatif",
-  "faction": "septentrionaux",
-  "min_level": 2,
-  "hard_only": true,
-  "text": "Extreme winters in the north: harvests fall and anger grows.",
-  "effects": {
-   "soil": -0.08,
-   "econ": -0.05,
-   "gauges": {
-    "guerre": 4,
-    "rebellion": 5
-   }
-  }
- },
- {
-  "id": "tour_velomobile",
-  "name": "Tour of Europe by velomobile",
-  "kind": "positif",
-  "faction": "septentrionaux",
-  "min_level": 1,
-  "text": "A great velomobile tour boosts the project's popularity.",
-  "effects": {
-   "soil": 0.03,
-   "econ": 0.03,
-   "gauges": {
-    "capitaux": 6,
-    "rebellion": -4
-   }
-  }
- },
- {
-  "id": "baisse_co2",
-  "name": "Falling CO2 emissions",
-  "kind": "positif",
-  "faction": "both",
-  "min_level": 1,
-  "text": "Emissions drop: the IPCC scenario improves.",
-  "effects": {
-   "soil": 0.02,
-   "gauges": {
-    "guerre": -4,
-    "rebellion": -3,
-    "capitaux": 3
-   }
-  }
- },
- {
-  "id": "mousson",
-  "name": "Generous monsoon",
-  "kind": "positif",
-  "faction": "tropicaux",
-  "min_level": 1,
-  "text": "Rains reach far north: the biotic pump runs at full speed.",
-  "effects": {
-   "soil": 0.04,
-   "gauges": {
-    "capitaux": 2
-   }
-  }
- }
 ]

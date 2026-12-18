@@ -1,22 +1,26 @@
 class_name BotIcon
 extends Button
-## Pastille ronde d'un bot (colonne de gauche), dessinée sans image.
+## Scroll-friendly RG (RoleGame) character icon button for the left column.
 
-var bot: Dictionary
+var rg_data: Dictionary
 
 
-func _init(b: Dictionary) -> void:
-	bot = b
-	flat = true
+func _init(rg: Dictionary) -> void:
+	rg_data = rg
 	focus_mode = Control.FOCUS_NONE
-	custom_minimum_size = Vector2(96, 124)
-	tooltip_text = b["name"]
-
-
-func _draw() -> void:
-	var font := get_theme_default_font()
-	var center := Vector2(size.x / 2.0, 38)
-	draw_circle(center, 31, Color(bot["color"]))
-	draw_arc(center, 31, 0.0, TAU, 32, Ui.TEXT, 2.5)
-	draw_string(font, Vector2(0, 50), bot["glyph"], HORIZONTAL_ALIGNMENT_CENTER, size.x, 34, Color.WHITE)
-	draw_multiline_string(font, Vector2(2, 92), I18n.t(bot["name"]), HORIZONTAL_ALIGNMENT_CENTER, size.x - 4, 15, 3, Ui.TEXT)
+	mouse_filter = Control.MOUSE_FILTER_PASS
+	custom_minimum_size = Vector2(78, 78)
+	var col := Color(rg.get("color", "#215a4f"))
+	add_theme_stylebox_override("normal", Ui.box(col.darkened(0.25), 16, col.lightened(0.25), 2, 4))
+	add_theme_stylebox_override("hover", Ui.box(col, 16, Ui.ACCENT, 2, 4))
+	add_theme_stylebox_override("pressed", Ui.box(col.darkened(0.4), 16, Ui.ACCENT, 3, 4))
+	var icon_tex := Ui.tex(String(rg.get("icon", "")))
+	if icon_tex != null:
+		icon = icon_tex
+		expand_icon = true
+		icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	else:
+		text = String(rg.get("glyph", "RG"))
+		add_theme_font_size_override("font_size", 28)
+		add_theme_color_override("font_color", Ui.TEXT)
+	tooltip_text = I18n.t(String(rg.get("name", "RG")))

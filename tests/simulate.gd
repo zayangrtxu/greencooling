@@ -1,28 +1,20 @@
 extends SceneTree
-## Simulation headless : des parties jouées par l'IA des deux côtés, pour vérifier
-## que la logique tourne sans erreur et que l'équilibrage reste plausible.
-## Lancement : godot --headless --path . --script res://tests/simulate.gd
+## Headless balance simulation for GreenCooling v0.5 real-time engine.
 
 func _init() -> void:
-	var wins := 0
-	var losses := 0
-	var timeouts := 0
-	var turns_total := 0
-	var n := 200
-	for i in n:
+	for diff in ["facile", "moyen", "difficile"]:
 		var g := GameState.new()
-		g.new_game("tropicaux" if i % 2 == 0 else "septentrionaux", "libre", ["facile", "moyen", "difficile"][i % 3], false, i)
-		var guard := 0
-		while not g.finished and guard < 150:
-			g.ai_play(g.player_faction, 2)
-			g.end_turn()
-			guard += 1
-		turns_total += g.turn
-		if g.finished and g.won:
-			wins += 1
-		elif g.finished:
-			losses += 1
-		else:
-			timeouts += 1
-	print("Parties : %d | victoires : %d | défaites : %d | sans issue : %d | tours moyens : %.1f" % [n, wins, losses, timeouts, turns_total / float(n)])
+		g.new_game("tropicaux", "fixe", diff, false, 123)
+		var completed := 0
+		var migrations := 0
+		for _s in 300:
+			var ev := g.tick(2.0)
+			completed += ev["completed"].size()
+			migrations += ev["migrations"].size()
+			for c in ev["completed"]:
+				g.finish_dissolve(c["terminal"], c["slot_idx"])
+		print("Sim [%s]: %s | CHX=%.0f CSX=%.0f | AI completed=%d migrations=%d | Att T=%.1f S=%.1f" % [
+			diff, g.clock_text(), g.currency["tropicaux"], g.currency["septentrionaux"],
+			completed, migrations, g.attractiveness("tropicaux"), g.attractiveness("septentrionaux")
+		])
 	quit()

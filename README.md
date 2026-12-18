@@ -1,8 +1,10 @@
 # GreenCooling
 
-**[Play in browser](https://zayangrtxu.github.io/greencooling/)** (portrait, works on phones) · **[Download the Android APK (v0.4)](https://github.com/zayangrtxu/greencooling/releases/tag/v0.4)**
+**[Play in browser](https://zayangrtxu.github.io/greencooling/)** (portrait, works on phones) · **[Download the Android APK (v0.5)](https://github.com/zayangrtxu/greencooling/releases/tag/v0.5)**
 The game source code is truncated due to grok usage limitations. It's temporary.
 🎉 **Positive Grok for Builders offer, big projects in preparation!**
+
+**v0.5**: Full real-time engine (10 real minutes = 1 in-game day, discreet top-right clock with sun/moon icon, human-like AI opponent, Next Turn button removed); 10 gauges per faction (5 strategic + 5 economic/social) plus red Opponent Camp panel displaying the opposing faction's 5 strategic markers; 3-layer nested cartographic maps (8 primary octagons → 5 secondary → 5 terminal plots with topography, agronomy, pedology, biotope, hydrology, oil wells, and hostile tanks) with 5-second ALERTS strategic overlay on all 3 layers; 10 distinct RG (RoleGame) characters per faction in a scrollable left column; 100 tasks across 10 textured categories (including dune skiing, oil wells, cheap/high-profit non-ecological tasks, military trucks & fighter planes, and CHX ↔ Consumerix CSX exchange); scrollable queue with Red Cancel / Green Launch confirmations, dissolution animation, slot regeneration, and permanently reusable tasks; citizen migration & capital-shift animations; Easy-mode monkey helper tooltips; title-screen territory art & solar radiance glow on the selected difficulty; complete translations (en/fr/it/ja/pt/es); signed debug APK (arm64-v8a) and Web build.
 
 **v0.3**: English in-game text; aerial map of edge-to-edge octagonal territories with 13 terrain profiles (erg, reg, wadi, oasis, sahel, coast, wetland, mountain, plain, city, valley, bocage, forest) and discreet procedural textures; imaginary place names (northern-sounding for the Septentrionaux, desert-sounding for the Tropicaux); clear land/sea contrast with a coastline; procedural images for the cooperation-success and failure endings; Web build and debug APK (arm64-v8a, Android 5+, tested headless only).
 > A grok bot architecture to sensibilise about phosphorus and climate emergency by creating and imaging solutions.
