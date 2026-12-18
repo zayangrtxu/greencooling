@@ -1,182 +1,182 @@
 [
-  {
-    "id": "rg_t_eau",
-    "faction": "tropicaux",
-    "name": "Hydro-Corridor RG",
-    "glyph": "H",
-    "color": "#2980b9",
-    "icon": "res://assets/icons/rg_t_eau.png",
-    "desc": "Boreholes, Charney corridors, biotic pumps, flying rivers, aquifer renewal and desalination."
-  },
-  {
-    "id": "rg_t_agri",
-    "faction": "tropicaux",
-    "name": "Oasis Agronomist RG",
-    "glyph": "A",
-    "color": "#2e9b4e",
-    "icon": "res://assets/icons/rg_t_agri.png",
-    "desc": "Nurseries, date palm bioethanol groves, seed-ball reforestation and urban permaculture transfer."
-  },
-  {
-    "id": "rg_t_compost",
-    "faction": "tropicaux",
-    "name": "Nutrient Loop RG",
-    "glyph": "N",
-    "color": "#7a5c38",
-    "icon": "res://assets/icons/rg_t_compost.png",
-    "desc": "Dry toilets, organic composting and phosphorus soil recovery."
-  },
-  {
-    "id": "rg_t_habitat",
-    "faction": "tropicaux",
-    "name": "Solar Habitat RG",
-    "glyph": "S",
-    "color": "#d49b3b",
-    "icon": "res://assets/icons/rg_t_habitat.png",
-    "desc": "Solar glass-brick homes, nomad eco-camps and reducing inadequate housing."
-  },
-  {
-    "id": "rg_t_edu",
-    "faction": "tropicaux",
-    "name": "Desert Academy RG",
-    "glyph": "E",
-    "color": "#2f7c8a",
-    "icon": "res://assets/icons/rg_t_edu.png",
-    "desc": "Training workers, technicians and engineers across southern territories."
-  },
-  {
-    "id": "rg_t_loisirs",
-    "faction": "tropicaux",
-    "name": "Dune Culture RG",
-    "glyph": "L",
-    "color": "#d97a29",
-    "icon": "res://assets/icons/rg_t_loisirs.png",
-    "desc": "Dune skiing, desert festivals, craft bazaars and oasis recreation."
-  },
-  {
-    "id": "rg_t_militaire",
-    "faction": "tropicaux",
-    "name": "Desert Logistics RG",
-    "glyph": "M",
-    "color": "#943535",
-    "icon": "res://assets/icons/rg_t_militaire.png",
-    "desc": "Logistics truck convoys, bioethanol transport and air interventions against hostile tanks."
-  },
-  {
-    "id": "rg_t_diplo",
-    "faction": "tropicaux",
-    "name": "Southern Envoy RG",
-    "glyph": "D",
-    "color": "#3e5fa3",
-    "icon": "res://assets/icons/rg_t_diplo.png",
-    "desc": "Water treaties, peace summits and North-South climate accords."
-  },
-  {
-    "id": "rg_t_finance",
-    "faction": "tropicaux",
-    "name": "CHX Treasury RG",
-    "glyph": "F",
-    "color": "#a88220",
-    "icon": "res://assets/icons/rg_t_finance.png",
-    "desc": "Carbon-Hydrix (CHX) reserves, CHX-Consumerix exchange and territorial financing."
-  },
-  {
-    "id": "rg_t_industrie",
-    "faction": "tropicaux",
-    "name": "Solar & Energy RG",
-    "glyph": "I",
-    "color": "#5b6973",
-    "icon": "res://assets/icons/rg_t_industrie.png",
-    "desc": "Solar furnaces, refineries, oil wells and commercial production hubs."
-  },
-  {
-    "id": "rg_s_eau",
-    "faction": "septentrionaux",
-    "name": "Watershed RG",
-    "glyph": "W",
-    "color": "#2471a3",
-    "icon": "res://assets/icons/rg_s_eau.png",
-    "desc": "River basin protection, wetland recharge and urban rainwater loops."
-  },
-  {
-    "id": "rg_s_permaculture",
-    "faction": "septentrionaux",
-    "name": "Permaculture RG",
-    "glyph": "P",
-    "color": "#388e3c",
-    "icon": "res://assets/icons/rg_s_permaculture.png",
-    "desc": "Permaculture transition, edible cities and skill transfer to the Tropicaux."
-  },
-  {
-    "id": "rg_s_phosphore",
-    "faction": "septentrionaux",
-    "name": "Phosphorus & Bulk RG",
-    "glyph": "B",
-    "color": "#6d597a",
-    "icon": "res://assets/icons/rg_s_phosphore.png",
-    "desc": "Dry toilets, phosphorus retention, bulk retail and waste transfer compensation."
-  },
-  {
-    "id": "rg_s_infra",
-    "faction": "septentrionaux",
-    "name": "Infrastructure RG",
-    "glyph": "R",
-    "color": "#457b9d",
-    "icon": "res://assets/icons/rg_s_infra.png",
-    "desc": "Velomobiles, modular repairable goods and low-carbon transport reconfiguration."
-  },
-  {
-    "id": "rg_s_culture",
-    "faction": "septentrionaux",
-    "name": "Arts & Culture RG",
-    "glyph": "C",
-    "color": "#b55d86",
-    "icon": "res://assets/icons/rg_s_culture.png",
-    "desc": "Artistic, cultural and craft transition rebalancing consumerism vs local living time."
-  },
-  {
-    "id": "rg_s_edu",
-    "faction": "septentrionaux",
-    "name": "Open School RG",
-    "glyph": "O",
-    "color": "#2a7886",
-    "icon": "res://assets/icons/rg_s_edu.png",
-    "desc": "Distance schooling, craft apprenticeships and ecological literacy."
-  },
-  {
-    "id": "rg_s_social",
-    "faction": "septentrionaux",
-    "name": "Social Policy RG",
-    "glyph": "S",
-    "color": "#4a8c6f",
-    "icon": "res://assets/icons/rg_s_social.png",
-    "desc": "Social policy reconfiguration, civic cohesion and solidarity funds."
-  },
-  {
-    "id": "rg_s_militaire",
-    "faction": "septentrionaux",
-    "name": "Civic Defense RG",
-    "glyph": "V",
-    "color": "#8a3232",
-    "icon": "res://assets/icons/rg_s_militaire.png",
-    "desc": "Bioethanol import truck convoys and air interventions against unrest or armed threats."
-  },
-  {
-    "id": "rg_s_finance",
-    "faction": "septentrionaux",
-    "name": "Consumerix RG",
-    "glyph": "X",
-    "color": "#9a7b24",
-    "icon": "res://assets/icons/rg_s_finance.png",
-    "desc": "Consumerix (CSX) monetary policy and financial reconfiguration with CHX."
-  },
-  {
-    "id": "rg_s_industrie",
-    "faction": "septentrionaux",
-    "name": "Northern Industry RG",
-    "glyph": "K",
-    "color": "#4f5d6b",
-    "icon": "res://assets/icons/rg_s_industrie.png",
-    "desc": "Decarbonized plants, oil wells, modular manufacturing and commercial logistics."
-  }
+ {
+  "id": "rg_t_eau",
+  "faction": "tropicaux",
+  "name": "Hydro-Corridor",
+  "glyph": "H",
+  "color": "#2980b9",
+  "icon": "res://assets/icons/rg_t_eau.png",
+  "desc": "Boreholes, Charney corridors, biotic pumps, flying rivers, aquifer renewal and desalination."
+ },
+ {
+  "id": "rg_t_agri",
+  "faction": "tropicaux",
+  "name": "Oasis Agronomist",
+  "glyph": "A",
+  "color": "#2e9b4e",
+  "icon": "res://assets/icons/rg_t_agri.png",
+  "desc": "Nurseries, date palm bioethanol groves, seed-ball reforestation and urban permaculture transfer."
+ },
+ {
+  "id": "rg_t_compost",
+  "faction": "tropicaux",
+  "name": "Nutrient Loop",
+  "glyph": "N",
+  "color": "#7a5c38",
+  "icon": "res://assets/icons/rg_t_compost.png",
+  "desc": "Dry toilets, organic composting and phosphorus soil recovery."
+ },
+ {
+  "id": "rg_t_habitat",
+  "faction": "tropicaux",
+  "name": "Solar Habitat",
+  "glyph": "S",
+  "color": "#d49b3b",
+  "icon": "res://assets/icons/rg_t_habitat.png",
+  "desc": "Solar glass-brick homes, nomad eco-camps and reducing inadequate housing."
+ },
+ {
+  "id": "rg_t_edu",
+  "faction": "tropicaux",
+  "name": "Desert Academy",
+  "glyph": "E",
+  "color": "#2f7c8a",
+  "icon": "res://assets/icons/rg_t_edu.png",
+  "desc": "Training workers, technicians and engineers across southern territories."
+ },
+ {
+  "id": "rg_t_loisirs",
+  "faction": "tropicaux",
+  "name": "Dune Culture",
+  "glyph": "L",
+  "color": "#d97a29",
+  "icon": "res://assets/icons/rg_t_loisirs.png",
+  "desc": "Dune skiing, desert festivals, craft bazaars and oasis recreation."
+ },
+ {
+  "id": "rg_t_militaire",
+  "faction": "tropicaux",
+  "name": "Desert Logistics",
+  "glyph": "M",
+  "color": "#943535",
+  "icon": "res://assets/icons/rg_t_militaire.png",
+  "desc": "Logistics truck convoys, bioethanol transport and air interventions against hostile tanks."
+ },
+ {
+  "id": "rg_t_diplo",
+  "faction": "tropicaux",
+  "name": "Southern Envoy",
+  "glyph": "D",
+  "color": "#3e5fa3",
+  "icon": "res://assets/icons/rg_t_diplo.png",
+  "desc": "Water treaties, peace summits and North-South climate accords."
+ },
+ {
+  "id": "rg_t_finance",
+  "faction": "tropicaux",
+  "name": "CHX Treasury",
+  "glyph": "F",
+  "color": "#a88220",
+  "icon": "res://assets/icons/rg_t_finance.png",
+  "desc": "Carbon-Hydrix (CHX) reserves, CHX-Consumerix exchange and territorial financing."
+ },
+ {
+  "id": "rg_t_industrie",
+  "faction": "tropicaux",
+  "name": "Solar & Energy",
+  "glyph": "I",
+  "color": "#5b6973",
+  "icon": "res://assets/icons/rg_t_industrie.png",
+  "desc": "Solar furnaces, refineries, oil wells and commercial production hubs."
+ },
+ {
+  "id": "rg_s_eau",
+  "faction": "septentrionaux",
+  "name": "Watershed",
+  "glyph": "W",
+  "color": "#2471a3",
+  "icon": "res://assets/icons/rg_s_eau.png",
+  "desc": "River basin protection, wetland recharge and urban rainwater loops."
+ },
+ {
+  "id": "rg_s_permaculture",
+  "faction": "septentrionaux",
+  "name": "Permaculture",
+  "glyph": "P",
+  "color": "#388e3c",
+  "icon": "res://assets/icons/rg_s_permaculture.png",
+  "desc": "Permaculture transition, edible cities and skill transfer to the Tropicaux."
+ },
+ {
+  "id": "rg_s_phosphore",
+  "faction": "septentrionaux",
+  "name": "Phosphorus & Bulk",
+  "glyph": "B",
+  "color": "#6d597a",
+  "icon": "res://assets/icons/rg_s_phosphore.png",
+  "desc": "Dry toilets, phosphorus retention, bulk retail and waste transfer compensation."
+ },
+ {
+  "id": "rg_s_infra",
+  "faction": "septentrionaux",
+  "name": "Infrastructure",
+  "glyph": "R",
+  "color": "#457b9d",
+  "icon": "res://assets/icons/rg_s_infra.png",
+  "desc": "Velomobiles, modular repairable goods and low-carbon transport reconfiguration."
+ },
+ {
+  "id": "rg_s_culture",
+  "faction": "septentrionaux",
+  "name": "Arts & Culture",
+  "glyph": "C",
+  "color": "#b55d86",
+  "icon": "res://assets/icons/rg_s_culture.png",
+  "desc": "Artistic, cultural and craft transition rebalancing consumerism vs local living time."
+ },
+ {
+  "id": "rg_s_edu",
+  "faction": "septentrionaux",
+  "name": "Open School",
+  "glyph": "O",
+  "color": "#2a7886",
+  "icon": "res://assets/icons/rg_s_edu.png",
+  "desc": "Distance schooling, craft apprenticeships and ecological literacy."
+ },
+ {
+  "id": "rg_s_social",
+  "faction": "septentrionaux",
+  "name": "Social Policy",
+  "glyph": "S",
+  "color": "#4a8c6f",
+  "icon": "res://assets/icons/rg_s_social.png",
+  "desc": "Social policy reconfiguration, civic cohesion and solidarity funds."
+ },
+ {
+  "id": "rg_s_militaire",
+  "faction": "septentrionaux",
+  "name": "Civic Defense",
+  "glyph": "V",
+  "color": "#8a3232",
+  "icon": "res://assets/icons/rg_s_militaire.png",
+  "desc": "Bioethanol import truck convoys and air interventions against unrest or armed threats."
+ },
+ {
+  "id": "rg_s_finance",
+  "faction": "septentrionaux",
+  "name": "Consumerix",
+  "glyph": "X",
+  "color": "#9a7b24",
+  "icon": "res://assets/icons/rg_s_finance.png",
+  "desc": "Consumerix (CSX) monetary policy and financial reconfiguration with CHX."
+ },
+ {
+  "id": "rg_s_industrie",
+  "faction": "septentrionaux",
+  "name": "Northern Industry",
+  "glyph": "K",
+  "color": "#4f5d6b",
+  "icon": "res://assets/icons/rg_s_industrie.png",
+  "desc": "Decarbonized plants, oil wells, modular manufacturing and commercial logistics."
+ }
 ]

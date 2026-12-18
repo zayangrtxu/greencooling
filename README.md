@@ -1,6 +1,6 @@
 # GreenCooling
 
-**[Play in browser](https://zayangrtxu.github.io/greencooling/)** (portrait, works on phones) · **[Download the Android APK (v0.5)](https://github.com/zayangrtxu/greencooling/releases/tag/v0.5)**
+**[Play in browser](https://zayangrtxu.github.io/greencooling/)** (portrait, works on phones) · **[Download the Android APK (v0.6)](https://github.com/zayangrtxu/greencooling/releases/tag/v0.6)**
 The game source code is truncated due to grok usage limitations. It's temporary.
 🎉 **Positive Grok for Builders offer, big projects in preparation!**
 

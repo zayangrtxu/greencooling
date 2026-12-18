@@ -1,2451 +1,3039 @@
 [
-  {
-    "id": "t_forage_charney",
-    "name": "Charney catchment grid",
-    "rg": "rg_t_eau",
-    "faction": "tropicaux",
-    "category": "eau",
-    "cost": 35,
-    "duration_hours": 2.0,
-    "order": 1,
-    "effects": {
-      "soil": 0.08,
-      "econ": 0.03,
-      "value": 4
-    },
-    "gauges": {},
-    "strategic": {
-      "eau_autonomie": 8,
-      "climat": 4
-    },
-    "opp_strategic": {},
-    "reward": 0,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": "Great first step to lift water autonomy and soil moisture."
-  },
-  {
-    "id": "t_pompe_biotique",
-    "name": "Biotic-pump forest corridor",
-    "rg": "rg_t_eau",
-    "faction": "tropicaux",
-    "category": "eau",
-    "cost": 55,
-    "duration_hours": 3.5,
-    "order": 2,
-    "effects": {
-      "soil": 0.14,
-      "econ": 0.04,
-      "value": 6
-    },
-    "gauges": {},
-    "strategic": {
-      "eau_autonomie": 12,
-      "climat": 8
-    },
-    "opp_strategic": {},
-    "reward": 0,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": "Draws coastal moisture inland and cools the region.",
-    "gives": "pompe"
-  },
-  {
-    "id": "t_rivieres_volantes",
-    "name": "Flying rivers condensation belt",
-    "rg": "rg_t_eau",
-    "faction": "tropicaux",
-    "category": "eau",
-    "cost": 75,
-    "duration_hours": 4.5,
-    "order": 3,
-    "effects": {
-      "soil": 0.16,
-      "value": 8
-    },
-    "gauges": {},
-    "strategic": {
-      "eau_autonomie": 15,
-      "climat": 10
-    },
-    "opp_strategic": {},
-    "reward": 0,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "t_aquiferes",
-    "name": "Deep aquifer recharge basins",
-    "rg": "rg_t_eau",
-    "faction": "tropicaux",
-    "category": "eau",
-    "cost": 50,
-    "duration_hours": 3.0,
-    "order": 2,
-    "effects": {
-      "soil": 0.1,
-      "value": 5
-    },
-    "gauges": {},
-    "strategic": {
-      "eau_autonomie": 11,
-      "agri_experience": 4
-    },
-    "opp_strategic": {},
-    "reward": 0,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "t_dessalement",
-    "name": "Solar seawater desalination",
-    "rg": "rg_t_eau",
-    "faction": "tropicaux",
-    "category": "eau",
-    "cost": 85,
-    "duration_hours": 5.0,
-    "order": 4,
-    "effects": {
-      "soil": 0.12,
-      "econ": 0.08,
-      "value": 9
-    },
-    "gauges": {},
-    "strategic": {
-      "eau_autonomie": 18,
-      "mal_loges": -4
-    },
-    "opp_strategic": {},
-    "reward": 0,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "t_rd_mycorhizes",
-    "name": "Desert mycorrhizae lab",
-    "rg": "rg_t_agri",
-    "faction": "tropicaux",
-    "category": "rd",
-    "cost": 40,
-    "duration_hours": 2.5,
-    "order": 1,
-    "effects": {
-      "soil": 0.1,
-      "value": 5
-    },
-    "gauges": {},
-    "strategic": {
-      "agri_experience": 9,
-      "climat": 4
-    },
-    "opp_strategic": {},
-    "reward": 0,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "t_rd_briques_verre",
-    "name": "Solar glass-brick R&D",
-    "rg": "rg_t_habitat",
-    "faction": "tropicaux",
-    "category": "rd",
-    "cost": 45,
-    "duration_hours": 3.0,
-    "order": 2,
-    "effects": {
-      "econ": 0.06,
-      "value": 6
-    },
-    "gauges": {},
-    "strategic": {
-      "mal_loges": -7,
-      "scolaire": 4
-    },
-    "opp_strategic": {},
-    "reward": 0,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "t_rd_phosphore",
-    "name": "Dry-toilet phosphorus reactor",
-    "rg": "rg_t_compost",
-    "faction": "tropicaux",
-    "category": "rd",
-    "cost": 42,
-    "duration_hours": 2.5,
-    "order": 2,
-    "effects": {
-      "soil": 0.11,
-      "value": 5
-    },
-    "gauges": {},
-    "strategic": {
-      "climat": 5,
-      "agri_experience": 6
-    },
-    "opp_strategic": {
-      "phosphore_perte": -5
-    },
-    "reward": 0,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": "Closes the nutrient loop with dry toilets."
-  },
-  {
-    "id": "t_rd_bioethanol",
-    "name": "Date-palm bioethanol catalysis",
-    "rg": "rg_t_industrie",
-    "faction": "tropicaux",
-    "category": "rd",
-    "cost": 55,
-    "duration_hours": 3.0,
-    "order": 3,
-    "effects": {
-      "econ": 0.08,
-      "value": 7
-    },
-    "gauges": {},
-    "strategic": {
-      "climat": 6,
-      "scolaire": 5
-    },
-    "opp_strategic": {},
-    "reward": 0,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": "",
-    "gives": "bioethanol_rd"
-  },
-  {
-    "id": "t_rd_eau_air",
-    "name": "Atmospheric fog harvesters",
-    "rg": "rg_t_eau",
-    "faction": "tropicaux",
-    "category": "rd",
-    "cost": 38,
-    "duration_hours": 2.0,
-    "order": 1,
-    "effects": {
-      "soil": 0.07,
-      "value": 4
-    },
-    "gauges": {},
-    "strategic": {
-      "eau_autonomie": 9
-    },
-    "opp_strategic": {},
-    "reward": 0,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "t_pepinieres",
-    "name": "Acacia & date-palm nurseries",
-    "rg": "rg_t_agri",
-    "faction": "tropicaux",
-    "category": "agriculture",
-    "cost": 32,
-    "duration_hours": 2.0,
-    "order": 1,
-    "effects": {
-      "soil": 0.1,
-      "econ": 0.04,
-      "value": 5
-    },
-    "gauges": {},
-    "strategic": {
-      "agri_experience": 8,
-      "climat": 6
-    },
-    "opp_strategic": {},
-    "reward": 0,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": "Affordable way to green arid soils quickly."
-  },
-  {
-    "id": "t_boules_graines",
-    "name": "Seed-ball drone reforestation",
-    "rg": "rg_t_agri",
-    "faction": "tropicaux",
-    "category": "agriculture",
-    "cost": 45,
-    "duration_hours": 2.5,
-    "order": 2,
-    "effects": {
-      "soil": 0.14,
-      "value": 6
-    },
-    "gauges": {},
-    "strategic": {
-      "climat": 9,
-      "eau_autonomie": 5
-    },
-    "opp_strategic": {},
-    "reward": 0,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "t_compost_toilettes",
-    "name": "Dry-toilet compost spreading",
-    "rg": "rg_t_compost",
-    "faction": "tropicaux",
-    "category": "agriculture",
-    "cost": 28,
-    "duration_hours": 1.8,
-    "order": 1,
-    "effects": {
-      "soil": 0.12,
-      "value": 4
-    },
-    "gauges": {},
-    "strategic": {
-      "agri_experience": 7,
-      "climat": 4
-    },
-    "opp_strategic": {},
-    "reward": 0,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": "Low cost and boosts soil fertility immediately."
-  },
-  {
-    "id": "t_agroforesterie",
-    "name": "Oasis agroforestry terraces",
-    "rg": "rg_t_agri",
-    "faction": "tropicaux",
-    "category": "agriculture",
-    "cost": 52,
-    "duration_hours": 3.2,
-    "order": 2,
-    "effects": {
-      "soil": 0.15,
-      "econ": 0.06,
-      "value": 7
-    },
-    "gauges": {},
-    "strategic": {
-      "agri_experience": 11,
-      "climat": 7
-    },
-    "opp_strategic": {},
-    "reward": 0,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "t_transfert_perma",
-    "name": "Urban permaculture transfer",
-    "rg": "rg_t_agri",
-    "faction": "tropicaux",
-    "category": "agriculture",
-    "cost": 38,
-    "duration_hours": 2.5,
-    "order": 2,
-    "effects": {
-      "soil": 0.09,
-      "econ": 0.05,
-      "value": 5
-    },
-    "gauges": {},
-    "strategic": {
-      "agri_experience": 14,
-      "scolaire": 4
-    },
-    "opp_strategic": {},
-    "reward": 0,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "t_edu_ouvriers",
-    "name": "Field worker trade guilds",
-    "rg": "rg_t_edu",
-    "faction": "tropicaux",
-    "category": "education",
-    "cost": 30,
-    "duration_hours": 2.0,
-    "order": 1,
-    "effects": {
-      "econ": 0.05,
-      "value": 4
-    },
-    "gauges": {
-      "ordre": 3
-    },
-    "strategic": {
-      "scolaire": 9
-    },
-    "opp_strategic": {},
-    "reward": 0,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "t_edu_techniciens",
-    "name": "Hydro & solar technician school",
-    "rg": "rg_t_edu",
-    "faction": "tropicaux",
-    "category": "education",
-    "cost": 48,
-    "duration_hours": 3.0,
-    "order": 2,
-    "effects": {
-      "econ": 0.07,
-      "value": 6
-    },
-    "gauges": {},
-    "strategic": {
-      "scolaire": 12,
-      "eau_autonomie": 4
-    },
-    "opp_strategic": {},
-    "reward": 0,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "t_edu_ingenieurs",
-    "name": "Desert engineering institute",
-    "rg": "rg_t_edu",
-    "faction": "tropicaux",
-    "category": "education",
-    "cost": 68,
-    "duration_hours": 4.0,
-    "order": 3,
-    "effects": {
-      "econ": 0.1,
-      "value": 8
-    },
-    "gauges": {},
-    "strategic": {
-      "scolaire": 16,
-      "climat": 5
-    },
-    "opp_strategic": {},
-    "reward": 0,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "t_edu_caravanes",
-    "name": "Nomad literacy caravans",
-    "rg": "rg_t_edu",
-    "faction": "tropicaux",
-    "category": "education",
-    "cost": 25,
-    "duration_hours": 1.8,
-    "order": 1,
-    "effects": {
-      "value": 3
-    },
-    "gauges": {
-      "rebellion": -4,
-      "ordre": 4
-    },
-    "strategic": {
-      "scolaire": 7,
-      "mal_loges": -3
-    },
-    "opp_strategic": {},
-    "reward": 0,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "t_edu_agro",
-    "name": "Soil & water field academy",
-    "rg": "rg_t_edu",
-    "faction": "tropicaux",
-    "category": "education",
-    "cost": 36,
-    "duration_hours": 2.2,
-    "order": 2,
-    "effects": {
-      "soil": 0.06,
-      "value": 5
-    },
-    "gauges": {},
-    "strategic": {
-      "scolaire": 8,
-      "agri_experience": 10
-    },
-    "opp_strategic": {},
-    "reward": 0,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "t_ski_dune",
-    "name": "Dune skiing resort",
-    "rg": "rg_t_loisirs",
-    "faction": "tropicaux",
-    "category": "loisirs",
-    "cost": 42,
-    "duration_hours": 2.2,
-    "order": 1,
-    "effects": {
-      "econ": 0.09,
-      "value": 7
-    },
-    "gauges": {
-      "rebellion": -6,
-      "ordre": 5,
-      "capitaux": 6
-    },
-    "strategic": {},
-    "opp_strategic": {},
-    "reward": 35,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": "Boosts morale, reduces rebellion and earns CHX!"
-  },
-  {
-    "id": "t_festival_oasis",
-    "name": "Oasis music & arts festival",
-    "rg": "rg_t_loisirs",
-    "faction": "tropicaux",
-    "category": "loisirs",
-    "cost": 26,
-    "duration_hours": 1.5,
-    "order": 1,
-    "effects": {
-      "econ": 0.04,
-      "value": 4
-    },
-    "gauges": {
-      "rebellion": -7,
-      "ordre": 6
-    },
-    "strategic": {},
-    "opp_strategic": {},
-    "reward": 0,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "t_camp_etoiles",
-    "name": "Desert stargazing eco-camp",
-    "rg": "rg_t_loisirs",
-    "faction": "tropicaux",
-    "category": "loisirs",
-    "cost": 34,
-    "duration_hours": 2.0,
-    "order": 2,
-    "effects": {
-      "econ": 0.06,
-      "value": 5
-    },
-    "gauges": {
-      "capitaux": 4,
-      "rebellion": -4
-    },
-    "strategic": {},
-    "opp_strategic": {},
-    "reward": 22,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "t_bazar_artisanat",
-    "name": "Artisan craft promenade",
-    "rg": "rg_t_loisirs",
-    "faction": "tropicaux",
-    "category": "loisirs",
-    "cost": 30,
-    "duration_hours": 1.8,
-    "order": 1,
-    "effects": {
-      "econ": 0.05,
-      "value": 4
-    },
-    "gauges": {
-      "ordre": 4,
-      "rebellion": -3
-    },
-    "strategic": {
-      "mal_loges": -3
-    },
-    "opp_strategic": {},
-    "reward": 0,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "t_jardin_botanique",
-    "name": "Shaded botanical gardens",
-    "rg": "rg_t_loisirs",
-    "faction": "tropicaux",
-    "category": "loisirs",
-    "cost": 38,
-    "duration_hours": 2.5,
-    "order": 2,
-    "effects": {
-      "soil": 0.07,
-      "value": 5
-    },
-    "gauges": {
-      "rebellion": -5
-    },
-    "strategic": {
-      "climat": 5
-    },
-    "opp_strategic": {},
-    "reward": 0,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "t_mil_logistique",
-    "name": "Logistics truck support",
-    "rg": "rg_t_militaire",
-    "faction": "tropicaux",
-    "category": "militaire",
-    "cost": 36,
-    "duration_hours": 1.8,
-    "order": 1,
-    "effects": {
-      "econ": 0.05,
-      "value": 4
-    },
-    "gauges": {
-      "ordre": 7,
-      "rebellion": -4
-    },
-    "strategic": {
-      "mal_loges": -5
-    },
-    "opp_strategic": {},
-    "reward": 0,
-    "anim": "truck",
-    "non_eco": false,
-    "easy_tip": "Sends military trucks to improve local attractiveness and order."
-  },
-  {
-    "id": "t_mil_bioethanol",
-    "name": "Bioethanol surplus truck convoy",
-    "rg": "rg_t_militaire",
-    "faction": "tropicaux",
-    "category": "militaire",
-    "cost": 40,
-    "duration_hours": 2.2,
-    "order": 2,
-    "effects": {
-      "econ": 0.06,
-      "value": 5
-    },
-    "gauges": {
-      "capitaux": 6,
-      "guerre": -4
-    },
-    "strategic": {
-      "climat": 4
-    },
-    "opp_strategic": {
-      "climat": 10
-    },
-    "reward": 35,
-    "anim": "truck",
-    "non_eco": false,
-    "easy_tip": "Delivers bioethanol north by truck, improving northern climate and earning CHX."
-  },
-  {
-    "id": "t_mil_frappe",
-    "name": "Air strike & order restoration",
-    "rg": "rg_t_militaire",
-    "faction": "tropicaux",
-    "category": "militaire",
-    "cost": 48,
-    "duration_hours": 1.5,
-    "order": 2,
-    "effects": {
-      "clear_tank": true,
-      "value": 2
-    },
-    "gauges": {
-      "ordre": 14,
-      "rebellion": -10,
-      "guerre": 5
-    },
-    "strategic": {},
-    "opp_strategic": {},
-    "reward": 0,
-    "anim": "plane",
-    "non_eco": false,
-    "easy_tip": "Sends fighter planes to neutralize hostile tanks and restore order."
-  },
-  {
-    "id": "t_mil_patrouille",
-    "name": "Border peacekeeping patrol",
-    "rg": "rg_t_militaire",
-    "faction": "tropicaux",
-    "category": "militaire",
-    "cost": 32,
-    "duration_hours": 2.0,
-    "order": 1,
-    "effects": {
-      "clear_tank": true
-    },
-    "gauges": {
-      "ordre": 8,
-      "guerre": -3
-    },
-    "strategic": {},
-    "opp_strategic": {},
-    "reward": 0,
-    "anim": "truck",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "t_mil_secours",
-    "name": "Emergency airlift relief",
-    "rg": "rg_t_militaire",
-    "faction": "tropicaux",
-    "category": "militaire",
-    "cost": 44,
-    "duration_hours": 1.8,
-    "order": 2,
-    "effects": {},
-    "gauges": {
-      "ordre": 6,
-      "rebellion": -8
-    },
-    "strategic": {
-      "mal_loges": -6
-    },
-    "opp_strategic": {},
-    "reward": 0,
-    "anim": "plane",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "t_diplo_eau",
-    "name": "Trans-Saharan water treaty",
-    "rg": "rg_t_diplo",
-    "faction": "tropicaux",
-    "category": "diplomatique",
-    "cost": 35,
-    "duration_hours": 2.5,
-    "order": 1,
-    "effects": {},
-    "gauges": {
-      "guerre": -10,
-      "ordre": 5
-    },
-    "strategic": {
-      "eau_autonomie": 6
-    },
-    "opp_strategic": {},
-    "reward": 0,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "t_diplo_paix",
-    "name": "Regional peace summit",
-    "rg": "rg_t_diplo",
-    "faction": "tropicaux",
-    "category": "diplomatique",
-    "cost": 30,
-    "duration_hours": 2.0,
-    "order": 1,
-    "effects": {},
-    "gauges": {
-      "guerre": -14,
-      "rebellion": -5
-    },
-    "strategic": {},
-    "opp_strategic": {},
-    "reward": 0,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": "Best answer when war risk climbs."
-  },
-  {
-    "id": "t_diplo_dechets",
-    "name": "Nomad incinerator waste accord",
-    "rg": "rg_t_diplo",
-    "faction": "tropicaux",
-    "category": "diplomatique",
-    "cost": 28,
-    "duration_hours": 2.0,
-    "order": 2,
-    "effects": {},
-    "gauges": {
-      "capitaux": 5
-    },
-    "strategic": {},
-    "opp_strategic": {
-      "dechets": 10
-    },
-    "reward": 30,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "t_diplo_climat",
-    "name": "North-South climate charter",
-    "rg": "rg_t_diplo",
-    "faction": "tropicaux",
-    "category": "diplomatique",
-    "cost": 42,
-    "duration_hours": 3.0,
-    "order": 2,
-    "effects": {},
-    "gauges": {
-      "guerre": -8,
-      "ordre": 4
-    },
-    "strategic": {
-      "climat": 6
-    },
-    "opp_strategic": {
-      "climat": 6
-    },
-    "reward": 0,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "t_diplo_perma",
-    "name": "Permaculture exchange treaty",
-    "rg": "rg_t_diplo",
-    "faction": "tropicaux",
-    "category": "diplomatique",
-    "cost": 32,
-    "duration_hours": 2.2,
-    "order": 2,
-    "effects": {},
-    "gauges": {
-      "guerre": -5
-    },
-    "strategic": {
-      "agri_experience": 9
-    },
-    "opp_strategic": {
-      "equilibre_culture": 5
-    },
-    "reward": 0,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "t_fin_chx_csx",
-    "name": "CHX ↔ Consumerix clearing",
-    "rg": "rg_t_finance",
-    "faction": "tropicaux",
-    "category": "financier",
-    "cost": 30,
-    "duration_hours": 2.0,
-    "order": 1,
-    "effects": {
-      "econ": 0.06,
-      "value": 4
-    },
-    "gauges": {
-      "capitaux": 8,
-      "guerre": -4
-    },
-    "strategic": {},
-    "opp_strategic": {},
-    "reward": 45,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": "Stabilizes CHX-CSX financial flows and brings CHX income."
-  },
-  {
-    "id": "t_fin_obligations",
-    "name": "Green oasis CHX bonds",
-    "rg": "rg_t_finance",
-    "faction": "tropicaux",
-    "category": "financier",
-    "cost": 25,
-    "duration_hours": 2.5,
-    "order": 1,
-    "effects": {},
-    "gauges": {
-      "capitaux": 10,
-      "impots": -3
-    },
-    "strategic": {},
-    "opp_strategic": {},
-    "reward": 55,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "t_fin_microcredit",
-    "name": "Cooperative micro-credit",
-    "rg": "rg_t_finance",
-    "faction": "tropicaux",
-    "category": "financier",
-    "cost": 28,
-    "duration_hours": 2.0,
-    "order": 2,
-    "effects": {
-      "econ": 0.07,
-      "value": 5
-    },
-    "gauges": {},
-    "strategic": {
-      "mal_loges": -6,
-      "agri_experience": 4
-    },
-    "opp_strategic": {},
-    "reward": 0,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "t_fin_speculation",
-    "name": "Fast speculative levy (non-eco)",
-    "rg": "rg_t_finance",
-    "faction": "tropicaux",
-    "category": "financier",
-    "cost": 12,
-    "duration_hours": 1.2,
-    "order": 1,
-    "effects": {},
-    "gauges": {
-      "capitaux": 15,
-      "impots": 6,
-      "rebellion": 5
-    },
-    "strategic": {
-      "climat": -5,
-      "mal_loges": 4
-    },
-    "opp_strategic": {},
-    "reward": 75,
-    "anim": "",
-    "non_eco": true,
-    "easy_tip": ""
-  },
-  {
-    "id": "t_fin_habitat",
-    "name": "Solar housing fund",
-    "rg": "rg_t_habitat",
-    "faction": "tropicaux",
-    "category": "financier",
-    "cost": 38,
-    "duration_hours": 2.5,
-    "order": 2,
-    "effects": {
-      "econ": 0.05,
-      "value": 5
-    },
-    "gauges": {},
-    "strategic": {
-      "mal_loges": -12
-    },
-    "opp_strategic": {},
-    "reward": 0,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "t_ind_puit_petrole",
-    "name": "Create oil well",
-    "rg": "rg_t_industrie",
-    "faction": "tropicaux",
-    "category": "industriel",
-    "cost": 24,
-    "duration_hours": 2.0,
-    "order": 1,
-    "effects": {
-      "oil_well": 1,
-      "econ": 0.09,
-      "soil": -0.06,
-      "value": 5
-    },
-    "gauges": {
-      "capitaux": 16
-    },
-    "strategic": {
-      "climat": -10
-    },
-    "opp_strategic": {},
-    "reward": 90,
-    "anim": "",
-    "non_eco": true,
-    "easy_tip": ""
-  },
-  {
-    "id": "t_ind_four_solaire",
-    "name": "Solar glass-brick kiln",
-    "rg": "rg_t_habitat",
-    "faction": "tropicaux",
-    "category": "industriel",
-    "cost": 48,
-    "duration_hours": 3.0,
-    "order": 2,
-    "effects": {
-      "econ": 0.08,
-      "value": 7
-    },
-    "gauges": {},
-    "strategic": {
-      "mal_loges": -10,
-      "climat": 5
-    },
-    "opp_strategic": {},
-    "reward": 30,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "t_ind_carriere",
-    "name": "Low-cost quarry (non-eco)",
-    "rg": "rg_t_industrie",
-    "faction": "tropicaux",
-    "category": "industriel",
-    "cost": 14,
-    "duration_hours": 1.5,
-    "order": 1,
-    "effects": {
-      "econ": 0.07,
-      "soil": -0.05,
-      "value": 3
-    },
-    "gauges": {
-      "capitaux": 10
-    },
-    "strategic": {
-      "climat": -6
-    },
-    "opp_strategic": {},
-    "reward": 55,
-    "anim": "",
-    "non_eco": true,
-    "easy_tip": ""
-  },
-  {
-    "id": "t_ind_raffinerie_bio",
-    "name": "Bioethanol refinery",
-    "rg": "rg_t_industrie",
-    "faction": "tropicaux",
-    "category": "industriel",
-    "cost": 58,
-    "duration_hours": 3.5,
-    "order": 3,
-    "effects": {
-      "econ": 0.1,
-      "value": 8
-    },
-    "gauges": {
-      "capitaux": 8
-    },
-    "strategic": {
-      "climat": 6
-    },
-    "opp_strategic": {},
-    "reward": 45,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "t_ind_habitat_mod",
-    "name": "Modular shade-home factory",
-    "rg": "rg_t_habitat",
-    "faction": "tropicaux",
-    "category": "industriel",
-    "cost": 46,
-    "duration_hours": 3.0,
-    "order": 2,
-    "effects": {
-      "econ": 0.06,
-      "value": 6
-    },
-    "gauges": {},
-    "strategic": {
-      "mal_loges": -14
-    },
-    "opp_strategic": {},
-    "reward": 0,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "t_com_vrac",
-    "name": "Oasis bulk food market",
-    "rg": "rg_t_compost",
-    "faction": "tropicaux",
-    "category": "commercial",
-    "cost": 26,
-    "duration_hours": 1.8,
-    "order": 1,
-    "effects": {
-      "econ": 0.06,
-      "value": 4
-    },
-    "gauges": {
-      "ordre": 4,
-      "capitaux": 5
-    },
-    "strategic": {},
-    "opp_strategic": {},
-    "reward": 30,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "t_com_bioethanol",
-    "name": "Bioethanol export corridor",
-    "rg": "rg_t_industrie",
-    "faction": "tropicaux",
-    "category": "commercial",
-    "cost": 40,
-    "duration_hours": 2.5,
-    "order": 2,
-    "effects": {
-      "econ": 0.08,
-      "value": 6
-    },
-    "gauges": {
-      "capitaux": 9
-    },
-    "strategic": {},
-    "opp_strategic": {
-      "climat": 5
-    },
-    "reward": 55,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "t_com_verre",
-    "name": "Solar-glass export hub",
-    "rg": "rg_t_habitat",
-    "faction": "tropicaux",
-    "category": "commercial",
-    "cost": 42,
-    "duration_hours": 2.5,
-    "order": 2,
-    "effects": {
-      "econ": 0.09,
-      "value": 6
-    },
-    "gauges": {
-      "capitaux": 8
-    },
-    "strategic": {},
-    "opp_strategic": {},
-    "reward": 50,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "t_com_import_masse",
-    "name": "Cheap mass-import bazaar (non-eco)",
-    "rg": "rg_t_finance",
-    "faction": "tropicaux",
-    "category": "commercial",
-    "cost": 15,
-    "duration_hours": 1.2,
-    "order": 1,
-    "effects": {
-      "econ": 0.05,
-      "soil": -0.03
-    },
-    "gauges": {
-      "capitaux": 12,
-      "rebellion": -2
-    },
-    "strategic": {
-      "climat": -5
-    },
-    "opp_strategic": {},
-    "reward": 60,
-    "anim": "",
-    "non_eco": true,
-    "easy_tip": ""
-  },
-  {
-    "id": "t_com_equitable",
-    "name": "Fair-trade artisan network",
-    "rg": "rg_t_loisirs",
-    "faction": "tropicaux",
-    "category": "commercial",
-    "cost": 30,
-    "duration_hours": 2.0,
-    "order": 2,
-    "effects": {
-      "econ": 0.06,
-      "value": 5
-    },
-    "gauges": {
-      "capitaux": 5,
-      "rebellion": -4
-    },
-    "strategic": {
-      "mal_loges": -4
-    },
-    "opp_strategic": {},
-    "reward": 32,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "s_eau_zones_humides",
-    "name": "Wetland sponge restoration",
-    "rg": "rg_s_eau",
-    "faction": "septentrionaux",
-    "category": "eau",
-    "cost": 38,
-    "duration_hours": 2.2,
-    "order": 1,
-    "effects": {
-      "soil": 0.11,
-      "value": 5
-    },
-    "gauges": {},
-    "strategic": {
-      "climat": 8
-    },
-    "opp_strategic": {},
-    "reward": 0,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": "Buffers droughts and floods while improving northern climate."
-  },
-  {
-    "id": "s_eau_bassin",
-    "name": "River basin recharge",
-    "rg": "rg_s_eau",
-    "faction": "septentrionaux",
-    "category": "eau",
-    "cost": 45,
-    "duration_hours": 2.8,
-    "order": 2,
-    "effects": {
-      "soil": 0.13,
-      "econ": 0.03,
-      "value": 6
-    },
-    "gauges": {},
-    "strategic": {
-      "climat": 9
-    },
-    "opp_strategic": {},
-    "reward": 0,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "s_eau_pluie",
-    "name": "Urban rainwater recovery",
-    "rg": "rg_s_eau",
-    "faction": "septentrionaux",
-    "category": "eau",
-    "cost": 32,
-    "duration_hours": 2.0,
-    "order": 1,
-    "effects": {
-      "soil": 0.08,
-      "value": 4
-    },
-    "gauges": {},
-    "strategic": {
-      "climat": 5,
-      "dechets": 4
-    },
-    "opp_strategic": {},
-    "reward": 0,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "s_eau_crues",
-    "name": "Natural floodplain meadows",
-    "rg": "rg_s_eau",
-    "faction": "septentrionaux",
-    "category": "eau",
-    "cost": 40,
-    "duration_hours": 2.5,
-    "order": 2,
-    "effects": {
-      "soil": 0.1,
-      "value": 5
-    },
-    "gauges": {
-      "ordre": 3
-    },
-    "strategic": {
-      "climat": 7
-    },
-    "opp_strategic": {},
-    "reward": 0,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "s_eau_boucle",
-    "name": "Closed-loop industrial water",
-    "rg": "rg_s_eau",
-    "faction": "septentrionaux",
-    "category": "eau",
-    "cost": 50,
-    "duration_hours": 3.0,
-    "order": 3,
-    "effects": {
-      "soil": 0.09,
-      "econ": 0.06,
-      "value": 6
-    },
-    "gauges": {},
-    "strategic": {
-      "climat": 6,
-      "dechets": 6
-    },
-    "opp_strategic": {},
-    "reward": 0,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "s_rd_modularite",
-    "name": "Modular repairability lab",
-    "rg": "rg_s_infra",
-    "faction": "septentrionaux",
-    "category": "rd",
-    "cost": 44,
-    "duration_hours": 2.8,
-    "order": 1,
-    "effects": {
-      "econ": 0.06,
-      "value": 6
-    },
-    "gauges": {},
-    "strategic": {
-      "dechets": 10,
-      "equilibre_culture": 5
-    },
-    "opp_strategic": {},
-    "reward": 0,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "s_rd_phosphore",
-    "name": "Dry-toilet phosphorus capture R&D",
-    "rg": "rg_s_phosphore",
-    "faction": "septentrionaux",
-    "category": "rd",
-    "cost": 40,
-    "duration_hours": 2.5,
-    "order": 1,
-    "effects": {
-      "soil": 0.1,
-      "value": 5
-    },
-    "gauges": {},
-    "strategic": {
-      "phosphore_perte": -12,
-      "climat": 4
-    },
-    "opp_strategic": {},
-    "reward": 0,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": "Sharply reduces phosphorus loss using dry toilets."
-  },
-  {
-    "id": "s_rd_velomobile",
-    "name": "Low-tech velomobile engineering",
-    "rg": "rg_s_infra",
-    "faction": "septentrionaux",
-    "category": "rd",
-    "cost": 46,
-    "duration_hours": 2.8,
-    "order": 2,
-    "effects": {
-      "econ": 0.07,
-      "value": 6
-    },
-    "gauges": {},
-    "strategic": {
-      "climat": 8,
-      "equilibre_culture": 4
-    },
-    "opp_strategic": {},
-    "reward": 0,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "s_rd_perma",
-    "name": "Cold-climate permaculture lab",
-    "rg": "rg_s_permaculture",
-    "faction": "septentrionaux",
-    "category": "rd",
-    "cost": 38,
-    "duration_hours": 2.2,
-    "order": 2,
-    "effects": {
-      "soil": 0.11,
-      "value": 5
-    },
-    "gauges": {},
-    "strategic": {
-      "phosphore_perte": -6,
-      "climat": 5
-    },
-    "opp_strategic": {
-      "agri_experience": 5
-    },
-    "reward": 0,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "s_rd_recyclage",
-    "name": "Zero-waste circular materials",
-    "rg": "rg_s_phosphore",
-    "faction": "septentrionaux",
-    "category": "rd",
-    "cost": 48,
-    "duration_hours": 3.0,
-    "order": 3,
-    "effects": {
-      "econ": 0.05,
-      "value": 6
-    },
-    "gauges": {},
-    "strategic": {
-      "dechets": 12,
-      "climat": 5
-    },
-    "opp_strategic": {},
-    "reward": 0,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "s_agri_permaculture",
-    "name": "Urban permaculture transition",
-    "rg": "rg_s_permaculture",
-    "faction": "septentrionaux",
-    "category": "agriculture",
-    "cost": 34,
-    "duration_hours": 2.2,
-    "order": 1,
-    "effects": {
-      "soil": 0.13,
-      "econ": 0.04,
-      "value": 5
-    },
-    "gauges": {},
-    "strategic": {
-      "climat": 7,
-      "phosphore_perte": -8
-    },
-    "opp_strategic": {
-      "agri_experience": 6
-    },
-    "reward": 0,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": "Core permaculture transition that also helps Tropicaux!"
-  },
-  {
-    "id": "s_agri_toilettes_seches",
-    "name": "Dry-toilet phosphorus loop",
-    "rg": "rg_s_phosphore",
-    "faction": "septentrionaux",
-    "category": "agriculture",
-    "cost": 28,
-    "duration_hours": 1.8,
-    "order": 1,
-    "effects": {
-      "soil": 0.12,
-      "value": 4
-    },
-    "gauges": {},
-    "strategic": {
-      "phosphore_perte": -14,
-      "dechets": 6
-    },
-    "opp_strategic": {},
-    "reward": 0,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": "Low-cost dry-toilet network that stops phosphorus loss."
-  },
-  {
-    "id": "s_agri_vergers",
-    "name": "Edible city orchard belts",
-    "rg": "rg_s_permaculture",
-    "faction": "septentrionaux",
-    "category": "agriculture",
-    "cost": 36,
-    "duration_hours": 2.5,
-    "order": 2,
-    "effects": {
-      "soil": 0.11,
-      "value": 5
-    },
-    "gauges": {},
-    "strategic": {
-      "equilibre_culture": 6,
-      "climat": 6
-    },
-    "opp_strategic": {},
-    "reward": 0,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "s_agri_rotation",
-    "name": "Agroecological cereal rotation",
-    "rg": "rg_s_permaculture",
-    "faction": "septentrionaux",
-    "category": "agriculture",
-    "cost": 40,
-    "duration_hours": 2.5,
-    "order": 2,
-    "effects": {
-      "soil": 0.12,
-      "econ": 0.05,
-      "value": 6
-    },
-    "gauges": {},
-    "strategic": {
-      "phosphore_perte": -9,
-      "climat": 5
-    },
-    "opp_strategic": {},
-    "reward": 0,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "s_agri_semences",
-    "name": "Local peasant seed banks",
-    "rg": "rg_s_permaculture",
-    "faction": "septentrionaux",
-    "category": "agriculture",
-    "cost": 26,
-    "duration_hours": 1.8,
-    "order": 1,
-    "effects": {
-      "soil": 0.08,
-      "value": 4
-    },
-    "gauges": {},
-    "strategic": {
-      "phosphore_perte": -5,
-      "equilibre_culture": 4
-    },
-    "opp_strategic": {},
-    "reward": 0,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "s_edu_distance",
-    "name": "Distance schooling network",
-    "rg": "rg_s_edu",
-    "faction": "septentrionaux",
-    "category": "education",
-    "cost": 34,
-    "duration_hours": 2.2,
-    "order": 1,
-    "effects": {
-      "econ": 0.05,
-      "value": 5
-    },
-    "gauges": {},
-    "strategic": {
-      "scolaire": 11,
-      "climat": 4
-    },
-    "opp_strategic": {},
-    "reward": 0,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": "Raises school level while cutting daily commuting emissions."
-  },
-  {
-    "id": "s_edu_artisanat",
-    "name": "Craft & repair apprenticeships",
-    "rg": "rg_s_edu",
-    "faction": "septentrionaux",
-    "category": "education",
-    "cost": 32,
-    "duration_hours": 2.0,
-    "order": 1,
-    "effects": {
-      "econ": 0.05,
-      "value": 5
-    },
-    "gauges": {},
-    "strategic": {
-      "scolaire": 9,
-      "equilibre_culture": 6,
-      "dechets": 5
-    },
-    "opp_strategic": {},
-    "reward": 0,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "s_edu_ecologie",
-    "name": "Ecological literacy curriculum",
-    "rg": "rg_s_edu",
-    "faction": "septentrionaux",
-    "category": "education",
-    "cost": 30,
-    "duration_hours": 2.0,
-    "order": 1,
-    "effects": {
-      "soil": 0.05,
-      "value": 4
-    },
-    "gauges": {},
-    "strategic": {
-      "scolaire": 10,
-      "phosphore_perte": -4
-    },
-    "opp_strategic": {},
-    "reward": 0,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "s_edu_universite",
-    "name": "Open civic university",
-    "rg": "rg_s_edu",
-    "faction": "septentrionaux",
-    "category": "education",
-    "cost": 54,
-    "duration_hours": 3.2,
-    "order": 2,
-    "effects": {
-      "econ": 0.08,
-      "value": 7
-    },
-    "gauges": {},
-    "strategic": {
-      "scolaire": 15,
-      "equilibre_culture": 5
-    },
-    "opp_strategic": {},
-    "reward": 0,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "s_edu_mentors",
-    "name": "North-South permaculture mentors",
-    "rg": "rg_s_permaculture",
-    "faction": "septentrionaux",
-    "category": "education",
-    "cost": 36,
-    "duration_hours": 2.5,
-    "order": 2,
-    "effects": {
-      "value": 5
-    },
-    "gauges": {},
-    "strategic": {
-      "scolaire": 7
-    },
-    "opp_strategic": {
-      "agri_experience": 10,
-      "scolaire": 5
-    },
-    "reward": 0,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "s_loi_culture",
-    "name": "Arts, crafts & living-time transition",
-    "rg": "rg_s_culture",
-    "faction": "septentrionaux",
-    "category": "loisirs",
-    "cost": 34,
-    "duration_hours": 2.2,
-    "order": 1,
-    "effects": {
-      "value": 5
-    },
-    "gauges": {
-      "rebellion": -7,
-      "ordre": 5
-    },
-    "strategic": {
-      "equilibre_culture": 14
-    },
-    "opp_strategic": {},
-    "reward": 0,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": "Rebalances consumerism toward local cultural life."
-  },
-  {
-    "id": "s_loi_ateliers",
-    "name": "Neighborhood craft workshops",
-    "rg": "rg_s_culture",
-    "faction": "septentrionaux",
-    "category": "loisirs",
-    "cost": 28,
-    "duration_hours": 1.8,
-    "order": 1,
-    "effects": {
-      "econ": 0.04,
-      "value": 4
-    },
-    "gauges": {
-      "rebellion": -5
-    },
-    "strategic": {
-      "equilibre_culture": 10,
-      "dechets": 5
-    },
-    "opp_strategic": {},
-    "reward": 0,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "s_loi_veloroute",
-    "name": "Velomobile greenway trails",
-    "rg": "rg_s_infra",
-    "faction": "septentrionaux",
-    "category": "loisirs",
-    "cost": 36,
-    "duration_hours": 2.2,
-    "order": 2,
-    "effects": {
-      "econ": 0.05,
-      "value": 5
-    },
-    "gauges": {
-      "rebellion": -4
-    },
-    "strategic": {
-      "equilibre_culture": 8,
-      "climat": 6
-    },
-    "opp_strategic": {},
-    "reward": 0,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "s_loi_theatre",
-    "name": "Local theater & music halls",
-    "rg": "rg_s_culture",
-    "faction": "septentrionaux",
-    "category": "loisirs",
-    "cost": 30,
-    "duration_hours": 2.0,
-    "order": 1,
-    "effects": {
-      "value": 4
-    },
-    "gauges": {
-      "rebellion": -6,
-      "ordre": 4
-    },
-    "strategic": {
-      "equilibre_culture": 11
-    },
-    "opp_strategic": {},
-    "reward": 0,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "s_loi_fete",
-    "name": "Zero-waste seasonal festival",
-    "rg": "rg_s_culture",
-    "faction": "septentrionaux",
-    "category": "loisirs",
-    "cost": 24,
-    "duration_hours": 1.5,
-    "order": 1,
-    "effects": {
-      "value": 3
-    },
-    "gauges": {
-      "rebellion": -6,
-      "ordre": 5
-    },
-    "strategic": {
-      "equilibre_culture": 8,
-      "dechets": 4
-    },
-    "opp_strategic": {},
-    "reward": 0,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "s_mil_bioethanol",
-    "name": "Bioethanol import truck convoy",
-    "rg": "rg_s_militaire",
-    "faction": "septentrionaux",
-    "category": "militaire",
-    "cost": 38,
-    "duration_hours": 2.0,
-    "order": 1,
-    "effects": {
-      "econ": 0.05,
-      "value": 4
-    },
-    "gauges": {
-      "ordre": 4
-    },
-    "strategic": {
-      "climat": 11
-    },
-    "opp_strategic": {
-      "climat": 3
-    },
-    "reward": 0,
-    "anim": "truck",
-    "non_eco": false,
-    "easy_tip": "Brings southern bioethanol by military truck to improve climate!"
-  },
-  {
-    "id": "s_mil_frappe",
-    "name": "Air intervention on unrest/threats",
-    "rg": "rg_s_militaire",
-    "faction": "septentrionaux",
-    "category": "militaire",
-    "cost": 46,
-    "duration_hours": 1.5,
-    "order": 2,
-    "effects": {
-      "clear_tank": true,
-      "value": 2
-    },
-    "gauges": {
-      "ordre": 14,
-      "rebellion": -10,
-      "guerre": 5
-    },
-    "strategic": {},
-    "opp_strategic": {},
-    "reward": 0,
-    "anim": "plane",
-    "non_eco": false,
-    "easy_tip": "Sends fighter planes to neutralize armed threats and restore order."
-  },
-  {
-    "id": "s_mil_logistique",
-    "name": "Civic logistics truck support",
-    "rg": "rg_s_militaire",
-    "faction": "septentrionaux",
-    "category": "militaire",
-    "cost": 34,
-    "duration_hours": 1.8,
-    "order": 1,
-    "effects": {
-      "econ": 0.04,
-      "value": 4
-    },
-    "gauges": {
-      "ordre": 8,
-      "rebellion": -5
-    },
-    "strategic": {},
-    "opp_strategic": {},
-    "reward": 0,
-    "anim": "truck",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "s_mil_protection",
-    "name": "Strategic infrastructure guard",
-    "rg": "rg_s_militaire",
-    "faction": "septentrionaux",
-    "category": "militaire",
-    "cost": 32,
-    "duration_hours": 1.8,
-    "order": 1,
-    "effects": {
-      "clear_tank": true
-    },
-    "gauges": {
-      "ordre": 9,
-      "guerre": -2
-    },
-    "strategic": {},
-    "opp_strategic": {},
-    "reward": 0,
-    "anim": "truck",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "s_mil_secours",
-    "name": "Air crisis mediation & relief",
-    "rg": "rg_s_militaire",
-    "faction": "septentrionaux",
-    "category": "militaire",
-    "cost": 42,
-    "duration_hours": 1.8,
-    "order": 2,
-    "effects": {},
-    "gauges": {
-      "ordre": 7,
-      "rebellion": -8,
-      "guerre": -3
-    },
-    "strategic": {},
-    "opp_strategic": {},
-    "reward": 0,
-    "anim": "plane",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "s_diplo_paix",
-    "name": "Diplomatic de-escalation summit",
-    "rg": "rg_s_social",
-    "faction": "septentrionaux",
-    "category": "diplomatique",
-    "cost": 32,
-    "duration_hours": 2.0,
-    "order": 1,
-    "effects": {},
-    "gauges": {
-      "guerre": -14,
-      "rebellion": -4
-    },
-    "strategic": {},
-    "opp_strategic": {},
-    "reward": 0,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": "Cuts war risk and cools international tensions."
-  },
-  {
-    "id": "s_diplo_dechets",
-    "name": "Nomad camp incinerator compensation",
-    "rg": "rg_s_phosphore",
-    "faction": "septentrionaux",
-    "category": "diplomatique",
-    "cost": 36,
-    "duration_hours": 2.2,
-    "order": 1,
-    "effects": {},
-    "gauges": {
-      "guerre": -4
-    },
-    "strategic": {
-      "dechets": 13
-    },
-    "opp_strategic": {
-      "mal_loges": -3
-    },
-    "reward": 0,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "s_diplo_commerce",
-    "name": "Resource trade-war mediation",
-    "rg": "rg_s_finance",
-    "faction": "septentrionaux",
-    "category": "diplomatique",
-    "cost": 34,
-    "duration_hours": 2.2,
-    "order": 2,
-    "effects": {},
-    "gauges": {
-      "guerre": -10,
-      "capitaux": 6
-    },
-    "strategic": {},
-    "opp_strategic": {},
-    "reward": 25,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "s_diplo_climat",
-    "name": "Joint hemispheric climate pact",
-    "rg": "rg_s_social",
-    "faction": "septentrionaux",
-    "category": "diplomatique",
-    "cost": 44,
-    "duration_hours": 2.8,
-    "order": 2,
-    "effects": {},
-    "gauges": {
-      "guerre": -8,
-      "ordre": 5
-    },
-    "strategic": {
-      "climat": 7
-    },
-    "opp_strategic": {
-      "climat": 7
-    },
-    "reward": 0,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "s_diplo_social",
-    "name": "Social policy cohesion pact",
-    "rg": "rg_s_social",
-    "faction": "septentrionaux",
-    "category": "diplomatique",
-    "cost": 32,
-    "duration_hours": 2.0,
-    "order": 1,
-    "effects": {},
-    "gauges": {
-      "rebellion": -9,
-      "ordre": 8,
-      "impots": -3
-    },
-    "strategic": {
-      "equilibre_culture": 6
-    },
-    "opp_strategic": {},
-    "reward": 0,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "s_fin_csx_chx",
-    "name": "Consumerix ↔ CHX reconfiguration",
-    "rg": "rg_s_finance",
-    "faction": "septentrionaux",
-    "category": "financier",
-    "cost": 32,
-    "duration_hours": 2.2,
-    "order": 1,
-    "effects": {
-      "econ": 0.06,
-      "value": 5
-    },
-    "gauges": {
-      "capitaux": 9,
-      "guerre": -5
-    },
-    "strategic": {},
-    "opp_strategic": {},
-    "reward": 48,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": "Rebalances Consumerix (CSX) and CHX financial ties while earning CSX."
-  },
-  {
-    "id": "s_fin_fiscalite",
-    "name": "Ecological tax reform",
-    "rg": "rg_s_finance",
-    "faction": "septentrionaux",
-    "category": "financier",
-    "cost": 28,
-    "duration_hours": 2.0,
-    "order": 1,
-    "effects": {},
-    "gauges": {
-      "impots": -8,
-      "capitaux": 6,
-      "rebellion": -4
-    },
-    "strategic": {
-      "climat": 5,
-      "dechets": 5
-    },
-    "opp_strategic": {},
-    "reward": 35,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "s_fin_social",
-    "name": "Social transition solidarity fund",
-    "rg": "rg_s_social",
-    "faction": "septentrionaux",
-    "category": "financier",
-    "cost": 34,
-    "duration_hours": 2.2,
-    "order": 2,
-    "effects": {},
-    "gauges": {
-      "rebellion": -10,
-      "ordre": 7
-    },
-    "strategic": {
-      "equilibre_culture": 7,
-      "scolaire": 4
-    },
-    "opp_strategic": {},
-    "reward": 0,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "s_fin_speculation",
-    "name": "Fast speculative bond (non-eco)",
-    "rg": "rg_s_finance",
-    "faction": "septentrionaux",
-    "category": "financier",
-    "cost": 12,
-    "duration_hours": 1.2,
-    "order": 1,
-    "effects": {},
-    "gauges": {
-      "capitaux": 16,
-      "impots": 5,
-      "rebellion": 5
-    },
-    "strategic": {
-      "climat": -6,
-      "equilibre_culture": -6
-    },
-    "opp_strategic": {},
-    "reward": 80,
-    "anim": "",
-    "non_eco": true,
-    "easy_tip": ""
-  },
-  {
-    "id": "s_fin_vrac",
-    "name": "Bulk-retail credit facility",
-    "rg": "rg_s_phosphore",
-    "faction": "septentrionaux",
-    "category": "financier",
-    "cost": 26,
-    "duration_hours": 2.0,
-    "order": 2,
-    "effects": {
-      "econ": 0.05,
-      "value": 4
-    },
-    "gauges": {},
-    "strategic": {
-      "dechets": 10
-    },
-    "opp_strategic": {},
-    "reward": 30,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "s_ind_puit_petrole",
-    "name": "Create oil well",
-    "rg": "rg_s_industrie",
-    "faction": "septentrionaux",
-    "category": "industriel",
-    "cost": 24,
-    "duration_hours": 2.0,
-    "order": 1,
-    "effects": {
-      "oil_well": 1,
-      "econ": 0.09,
-      "soil": -0.06,
-      "value": 5
-    },
-    "gauges": {
-      "capitaux": 16
-    },
-    "strategic": {
-      "climat": -10
-    },
-    "opp_strategic": {},
-    "reward": 90,
-    "anim": "",
-    "non_eco": true,
-    "easy_tip": ""
-  },
-  {
-    "id": "s_ind_modulaire",
-    "name": "Modular repairable goods plant",
-    "rg": "rg_s_infra",
-    "faction": "septentrionaux",
-    "category": "industriel",
-    "cost": 48,
-    "duration_hours": 3.0,
-    "order": 2,
-    "effects": {
-      "econ": 0.08,
-      "value": 7
-    },
-    "gauges": {},
-    "strategic": {
-      "dechets": 12,
-      "equilibre_culture": 6
-    },
-    "opp_strategic": {},
-    "reward": 32,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "s_ind_velomobile",
-    "name": "Velomobile & rail reconfiguration",
-    "rg": "rg_s_infra",
-    "faction": "septentrionaux",
-    "category": "industriel",
-    "cost": 52,
-    "duration_hours": 3.2,
-    "order": 2,
-    "effects": {
-      "econ": 0.08,
-      "value": 7
-    },
-    "gauges": {},
-    "strategic": {
-      "climat": 10,
-      "equilibre_culture": 4
-    },
-    "opp_strategic": {},
-    "reward": 30,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "s_ind_consum",
-    "name": "Cheap fast-consumer line (non-eco)",
-    "rg": "rg_s_industrie",
-    "faction": "septentrionaux",
-    "category": "industriel",
-    "cost": 14,
-    "duration_hours": 1.4,
-    "order": 1,
-    "effects": {
-      "econ": 0.08,
-      "soil": -0.04,
-      "value": 3
-    },
-    "gauges": {
-      "capitaux": 13
-    },
-    "strategic": {
-      "climat": -6,
-      "dechets": -8,
-      "equilibre_culture": -8
-    },
-    "opp_strategic": {},
-    "reward": 68,
-    "anim": "",
-    "non_eco": true,
-    "easy_tip": ""
-  },
-  {
-    "id": "s_ind_vrac_hub",
-    "name": "Zero-waste bulk packaging hub",
-    "rg": "rg_s_phosphore",
-    "faction": "septentrionaux",
-    "category": "industriel",
-    "cost": 38,
-    "duration_hours": 2.5,
-    "order": 2,
-    "effects": {
-      "econ": 0.06,
-      "value": 5
-    },
-    "gauges": {},
-    "strategic": {
-      "dechets": 13,
-      "phosphore_perte": -4
-    },
-    "opp_strategic": {},
-    "reward": 28,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "s_com_vrac",
-    "name": "Bulk retail store network",
-    "rg": "rg_s_phosphore",
-    "faction": "septentrionaux",
-    "category": "commercial",
-    "cost": 28,
-    "duration_hours": 1.8,
-    "order": 1,
-    "effects": {
-      "econ": 0.06,
-      "value": 5
-    },
-    "gauges": {
-      "capitaux": 6
-    },
-    "strategic": {
-      "dechets": 14
-    },
-    "opp_strategic": {},
-    "reward": 35,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": "Cuts waste sharply and earns steady CSX."
-  },
-  {
-    "id": "s_com_reparation",
-    "name": "Repair & second-hand markets",
-    "rg": "rg_s_infra",
-    "faction": "septentrionaux",
-    "category": "commercial",
-    "cost": 26,
-    "duration_hours": 1.8,
-    "order": 1,
-    "effects": {
-      "econ": 0.05,
-      "value": 4
-    },
-    "gauges": {
-      "capitaux": 5,
-      "rebellion": -3
-    },
-    "strategic": {
-      "dechets": 9,
-      "equilibre_culture": 6
-    },
-    "opp_strategic": {},
-    "reward": 28,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "s_com_artisanat",
-    "name": "Local craft cooperatives",
-    "rg": "rg_s_culture",
-    "faction": "septentrionaux",
-    "category": "commercial",
-    "cost": 30,
-    "duration_hours": 2.0,
-    "order": 2,
-    "effects": {
-      "econ": 0.06,
-      "value": 5
-    },
-    "gauges": {},
-    "strategic": {
-      "equilibre_culture": 10
-    },
-    "opp_strategic": {},
-    "reward": 32,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  },
-  {
-    "id": "s_com_soldes",
-    "name": "Cheap mass-consumption clearance (non-eco)",
-    "rg": "rg_s_industrie",
-    "faction": "septentrionaux",
-    "category": "commercial",
-    "cost": 14,
-    "duration_hours": 1.2,
-    "order": 1,
-    "effects": {
-      "econ": 0.06
-    },
-    "gauges": {
-      "capitaux": 14,
-      "rebellion": -2
-    },
-    "strategic": {
-      "equilibre_culture": -10,
-      "dechets": -7,
-      "climat": -4
-    },
-    "opp_strategic": {},
-    "reward": 65,
-    "anim": "",
-    "non_eco": true,
-    "easy_tip": ""
-  },
-  {
-    "id": "s_com_equitable",
-    "name": "CSX-CHX fair trade hub",
-    "rg": "rg_s_finance",
-    "faction": "septentrionaux",
-    "category": "commercial",
-    "cost": 38,
-    "duration_hours": 2.4,
-    "order": 2,
-    "effects": {
-      "econ": 0.07,
-      "value": 6
-    },
-    "gauges": {
-      "capitaux": 8,
-      "guerre": -4
-    },
-    "strategic": {},
-    "opp_strategic": {},
-    "reward": 48,
-    "anim": "",
-    "non_eco": false,
-    "easy_tip": ""
-  }
+ {
+  "id": "t_eco_camp_chantier",
+  "name": "Site Eco-Camp",
+  "rg": "rg_t_habitat",
+  "faction": "tropicaux",
+  "category": "eau",
+  "cost": 24,
+  "duration_hours": 1.5,
+  "order": 0,
+  "effects": {
+   "soil": 0.04,
+   "econ": 0.04,
+   "value": 4
+  },
+  "gauges": {
+   "ordre": 3,
+   "rebellion": -2
+  },
+  "strategic": {
+   "mal_loges": -6,
+   "eau_autonomie": 4
+  },
+  "opp_strategic": {},
+  "reward": 0,
+  "anim": "truck",
+  "non_eco": false,
+  "gives": "eco_camp",
+  "easy_tip": "Essential first base camp to launch any desert works.",
+  "prereqs": [],
+  "stage": 1,
+  "logo": "camp"
+ },
+ {
+  "id": "t_forage_charney",
+  "name": "Charney catchment grid",
+  "rg": "rg_t_eau",
+  "faction": "tropicaux",
+  "category": "eau",
+  "cost": 35,
+  "duration_hours": 2.0,
+  "order": 1,
+  "effects": {
+   "soil": 0.08,
+   "econ": 0.03,
+   "value": 4
+  },
+  "gauges": {},
+  "strategic": {
+   "eau_autonomie": 8,
+   "climat": 4
+  },
+  "opp_strategic": {},
+  "reward": 0,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "Great first step to lift water autonomy and soil moisture.",
+  "prereqs": [],
+  "stage": 1,
+  "logo": "eau"
+ },
+ {
+  "id": "t_pompe_biotique",
+  "name": "Biotic-pump forest corridor",
+  "rg": "rg_t_eau",
+  "faction": "tropicaux",
+  "category": "eau",
+  "cost": 55,
+  "duration_hours": 3.5,
+  "order": 2,
+  "effects": {
+   "soil": 0.14,
+   "econ": 0.04,
+   "value": 6
+  },
+  "gauges": {},
+  "strategic": {
+   "eau_autonomie": 12,
+   "climat": 8
+  },
+  "opp_strategic": {},
+  "reward": 0,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "Draws coastal moisture inland and cools the region.",
+  "gives": "pompe",
+  "prereqs": [
+   "t_forage_charney",
+   "t_pepinieres"
+  ],
+  "stage": 3,
+  "logo": "eau"
+ },
+ {
+  "id": "t_rivieres_volantes",
+  "name": "Flying rivers condensation belt",
+  "rg": "rg_t_eau",
+  "faction": "tropicaux",
+  "category": "eau",
+  "cost": 75,
+  "duration_hours": 4.5,
+  "order": 3,
+  "effects": {
+   "soil": 0.16,
+   "value": 8
+  },
+  "gauges": {},
+  "strategic": {
+   "eau_autonomie": 15,
+   "climat": 10
+  },
+  "opp_strategic": {},
+  "reward": 0,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [
+   "t_pompe_biotique"
+  ],
+  "stage": 4,
+  "logo": "eau"
+ },
+ {
+  "id": "t_aquiferes",
+  "name": "Deep aquifer recharge basins",
+  "rg": "rg_t_eau",
+  "faction": "tropicaux",
+  "category": "eau",
+  "cost": 50,
+  "duration_hours": 3.0,
+  "order": 2,
+  "effects": {
+   "soil": 0.1,
+   "value": 5
+  },
+  "gauges": {},
+  "strategic": {
+   "eau_autonomie": 11,
+   "agri_experience": 4
+  },
+  "opp_strategic": {},
+  "reward": 0,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [
+   "t_forage_charney"
+  ],
+  "stage": 2,
+  "logo": "eau"
+ },
+ {
+  "id": "t_dessalement",
+  "name": "Solar seawater desalination",
+  "rg": "rg_t_eau",
+  "faction": "tropicaux",
+  "category": "eau",
+  "cost": 85,
+  "duration_hours": 5.0,
+  "order": 4,
+  "effects": {
+   "soil": 0.12,
+   "econ": 0.08,
+   "value": 9
+  },
+  "gauges": {},
+  "strategic": {
+   "eau_autonomie": 18,
+   "mal_loges": -4
+  },
+  "opp_strategic": {},
+  "reward": 0,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [
+   "t_aquiferes",
+   "t_com_port"
+  ],
+  "stage": 4,
+  "logo": "eau"
+ },
+ {
+  "id": "t_rd_mycorhizes",
+  "name": "Desert mycorrhizae lab",
+  "rg": "rg_t_agri",
+  "faction": "tropicaux",
+  "category": "rd",
+  "cost": 40,
+  "duration_hours": 2.5,
+  "order": 1,
+  "effects": {
+   "soil": 0.1,
+   "value": 5
+  },
+  "gauges": {},
+  "strategic": {
+   "agri_experience": 9,
+   "climat": 4
+  },
+  "opp_strategic": {},
+  "reward": 0,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [
+   "t_pepinieres"
+  ],
+  "stage": 2,
+  "logo": "rd"
+ },
+ {
+  "id": "t_rd_briques_verre",
+  "name": "Solar glass-brick R&D",
+  "rg": "rg_t_habitat",
+  "faction": "tropicaux",
+  "category": "rd",
+  "cost": 45,
+  "duration_hours": 3.0,
+  "order": 2,
+  "effects": {
+   "econ": 0.06,
+   "value": 6
+  },
+  "gauges": {},
+  "strategic": {
+   "mal_loges": -7,
+   "scolaire": 4
+  },
+  "opp_strategic": {},
+  "reward": 0,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [
+   "t_eco_camp_chantier",
+   "t_edu_ouvriers"
+  ],
+  "stage": 3,
+  "logo": "rd"
+ },
+ {
+  "id": "t_rd_phosphore",
+  "name": "Dry-toilet phosphorus reactor",
+  "rg": "rg_t_compost",
+  "faction": "tropicaux",
+  "category": "rd",
+  "cost": 42,
+  "duration_hours": 2.5,
+  "order": 2,
+  "effects": {
+   "soil": 0.11,
+   "value": 5
+  },
+  "gauges": {},
+  "strategic": {
+   "climat": 5,
+   "agri_experience": 6
+  },
+  "opp_strategic": {
+   "phosphore_perte": -5
+  },
+  "reward": 0,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "Closes the nutrient loop with dry toilets.",
+  "prereqs": [
+   "t_compost_toilettes"
+  ],
+  "stage": 3,
+  "logo": "rd"
+ },
+ {
+  "id": "t_rd_bioethanol",
+  "name": "Date-palm bioethanol catalysis",
+  "rg": "rg_t_industrie",
+  "faction": "tropicaux",
+  "category": "rd",
+  "cost": 55,
+  "duration_hours": 3.0,
+  "order": 3,
+  "effects": {
+   "econ": 0.08,
+   "value": 7
+  },
+  "gauges": {},
+  "strategic": {
+   "climat": 6,
+   "scolaire": 5
+  },
+  "opp_strategic": {},
+  "reward": 0,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "gives": "bioethanol_rd",
+  "prereqs": [
+   "t_agroforesterie"
+  ],
+  "stage": 4,
+  "logo": "rd"
+ },
+ {
+  "id": "t_rd_eau_air",
+  "name": "Atmospheric fog harvesters",
+  "rg": "rg_t_eau",
+  "faction": "tropicaux",
+  "category": "rd",
+  "cost": 38,
+  "duration_hours": 2.0,
+  "order": 1,
+  "effects": {
+   "soil": 0.07,
+   "value": 4
+  },
+  "gauges": {},
+  "strategic": {
+   "eau_autonomie": 9
+  },
+  "opp_strategic": {},
+  "reward": 0,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [
+   "t_forage_charney"
+  ],
+  "stage": 2,
+  "logo": "rd"
+ },
+ {
+  "id": "t_pepinieres",
+  "name": "Acacia & date-palm nurseries",
+  "rg": "rg_t_agri",
+  "faction": "tropicaux",
+  "category": "agriculture",
+  "cost": 32,
+  "duration_hours": 2.0,
+  "order": 1,
+  "effects": {
+   "soil": 0.1,
+   "econ": 0.04,
+   "value": 5
+  },
+  "gauges": {},
+  "strategic": {
+   "agri_experience": 8,
+   "climat": 6
+  },
+  "opp_strategic": {},
+  "reward": 0,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "Affordable way to green arid soils quickly.",
+  "prereqs": [
+   "t_eco_camp_chantier"
+  ],
+  "stage": 1,
+  "logo": "agriculture"
+ },
+ {
+  "id": "t_boules_graines",
+  "name": "Seed-ball drone reforestation",
+  "rg": "rg_t_agri",
+  "faction": "tropicaux",
+  "category": "agriculture",
+  "cost": 45,
+  "duration_hours": 2.5,
+  "order": 2,
+  "effects": {
+   "soil": 0.14,
+   "value": 6
+  },
+  "gauges": {},
+  "strategic": {
+   "climat": 9,
+   "eau_autonomie": 5
+  },
+  "opp_strategic": {},
+  "reward": 0,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [
+   "t_pepinieres",
+   "t_edu_ouvriers"
+  ],
+  "stage": 3,
+  "logo": "agriculture"
+ },
+ {
+  "id": "t_compost_toilettes",
+  "name": "Dry-toilet compost spreading",
+  "rg": "rg_t_compost",
+  "faction": "tropicaux",
+  "category": "agriculture",
+  "cost": 28,
+  "duration_hours": 1.8,
+  "order": 1,
+  "effects": {
+   "soil": 0.12,
+   "value": 4
+  },
+  "gauges": {},
+  "strategic": {
+   "agri_experience": 7,
+   "climat": 4
+  },
+  "opp_strategic": {},
+  "reward": 0,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "Low cost and boosts soil fertility immediately.",
+  "prereqs": [
+   "t_eco_camp_chantier"
+  ],
+  "stage": 1,
+  "logo": "agriculture"
+ },
+ {
+  "id": "t_agroforesterie",
+  "name": "Oasis agroforestry terraces",
+  "rg": "rg_t_agri",
+  "faction": "tropicaux",
+  "category": "agriculture",
+  "cost": 52,
+  "duration_hours": 3.2,
+  "order": 2,
+  "effects": {
+   "soil": 0.15,
+   "econ": 0.06,
+   "value": 7
+  },
+  "gauges": {},
+  "strategic": {
+   "agri_experience": 11,
+   "climat": 7
+  },
+  "opp_strategic": {},
+  "reward": 0,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [
+   "t_pepinieres",
+   "t_compost_toilettes"
+  ],
+  "stage": 3,
+  "logo": "agriculture"
+ },
+ {
+  "id": "t_transfert_perma",
+  "name": "Urban permaculture transfer",
+  "rg": "rg_t_agri",
+  "faction": "tropicaux",
+  "category": "agriculture",
+  "cost": 38,
+  "duration_hours": 2.5,
+  "order": 2,
+  "effects": {
+   "soil": 0.09,
+   "econ": 0.05,
+   "value": 5
+  },
+  "gauges": {},
+  "strategic": {
+   "agri_experience": 14,
+   "scolaire": 4
+  },
+  "opp_strategic": {},
+  "reward": 0,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [
+   "t_compost_toilettes",
+   "t_edu_caravanes"
+  ],
+  "stage": 3,
+  "logo": "agriculture"
+ },
+ {
+  "id": "t_edu_ouvriers",
+  "name": "Field worker trade guilds",
+  "rg": "rg_t_edu",
+  "faction": "tropicaux",
+  "category": "education",
+  "cost": 30,
+  "duration_hours": 2.0,
+  "order": 1,
+  "effects": {
+   "econ": 0.05,
+   "value": 4
+  },
+  "gauges": {
+   "ordre": 3
+  },
+  "strategic": {
+   "scolaire": 9
+  },
+  "opp_strategic": {},
+  "reward": 0,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [
+   "t_eco_camp_chantier"
+  ],
+  "stage": 2,
+  "logo": "education"
+ },
+ {
+  "id": "t_edu_techniciens",
+  "name": "Hydro & solar technician school",
+  "rg": "rg_t_edu",
+  "faction": "tropicaux",
+  "category": "education",
+  "cost": 48,
+  "duration_hours": 3.0,
+  "order": 2,
+  "effects": {
+   "econ": 0.07,
+   "value": 6
+  },
+  "gauges": {},
+  "strategic": {
+   "scolaire": 12,
+   "eau_autonomie": 4
+  },
+  "opp_strategic": {},
+  "reward": 0,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [
+   "t_edu_ouvriers"
+  ],
+  "stage": 3,
+  "logo": "education"
+ },
+ {
+  "id": "t_edu_ingenieurs",
+  "name": "Desert engineering institute",
+  "rg": "rg_t_edu",
+  "faction": "tropicaux",
+  "category": "education",
+  "cost": 68,
+  "duration_hours": 4.0,
+  "order": 3,
+  "effects": {
+   "econ": 0.1,
+   "value": 8
+  },
+  "gauges": {},
+  "strategic": {
+   "scolaire": 16,
+   "climat": 5
+  },
+  "opp_strategic": {},
+  "reward": 0,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [
+   "t_edu_techniciens"
+  ],
+  "stage": 4,
+  "logo": "education"
+ },
+ {
+  "id": "t_edu_caravanes",
+  "name": "Nomadic Schooling Caravan",
+  "rg": "rg_t_edu",
+  "faction": "tropicaux",
+  "category": "education",
+  "cost": 25,
+  "duration_hours": 1.8,
+  "order": 1,
+  "effects": {
+   "value": 3
+  },
+  "gauges": {
+   "rebellion": -4,
+   "ordre": 4
+  },
+  "strategic": {
+   "scolaire": 7,
+   "mal_loges": -3
+  },
+  "opp_strategic": {},
+  "reward": 0,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [
+   "t_eco_camp_chantier",
+   "t_forage_charney"
+  ],
+  "stage": 2,
+  "logo": "education"
+ },
+ {
+  "id": "t_edu_agro",
+  "name": "Soil & water field academy",
+  "rg": "rg_t_edu",
+  "faction": "tropicaux",
+  "category": "education",
+  "cost": 36,
+  "duration_hours": 2.2,
+  "order": 2,
+  "effects": {
+   "soil": 0.06,
+   "value": 5
+  },
+  "gauges": {},
+  "strategic": {
+   "scolaire": 8,
+   "agri_experience": 10
+  },
+  "opp_strategic": {},
+  "reward": 0,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [
+   "t_edu_caravanes"
+  ],
+  "stage": 3,
+  "logo": "education"
+ },
+ {
+  "id": "t_ski_dune",
+  "name": "Dune skiing resort",
+  "rg": "rg_t_loisirs",
+  "faction": "tropicaux",
+  "category": "loisirs",
+  "cost": 42,
+  "duration_hours": 2.2,
+  "order": 1,
+  "effects": {
+   "econ": 0.09,
+   "value": 7
+  },
+  "gauges": {
+   "rebellion": -6,
+   "ordre": 5,
+   "capitaux": 6
+  },
+  "strategic": {},
+  "opp_strategic": {},
+  "reward": 35,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "Boosts morale, reduces rebellion and earns CHX!",
+  "prereqs": [
+   "t_ind_habitat_mod",
+   "t_festival_oasis"
+  ],
+  "stage": 4,
+  "logo": "leisure"
+ },
+ {
+  "id": "t_festival_oasis",
+  "name": "Oasis music & arts festival",
+  "rg": "rg_t_loisirs",
+  "faction": "tropicaux",
+  "category": "loisirs",
+  "cost": 26,
+  "duration_hours": 1.5,
+  "order": 1,
+  "effects": {
+   "econ": 0.04,
+   "value": 4
+  },
+  "gauges": {
+   "rebellion": -7,
+   "ordre": 6
+  },
+  "strategic": {},
+  "opp_strategic": {},
+  "reward": 0,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [
+   "t_eco_camp_chantier",
+   "t_com_vrac"
+  ],
+  "stage": 3,
+  "logo": "loisirs"
+ },
+ {
+  "id": "t_camp_etoiles",
+  "name": "Night Astronomy Bivouac",
+  "rg": "rg_t_loisirs",
+  "faction": "tropicaux",
+  "category": "loisirs",
+  "cost": 34,
+  "duration_hours": 2.0,
+  "order": 2,
+  "effects": {
+   "econ": 0.06,
+   "value": 5
+  },
+  "gauges": {
+   "capitaux": 4,
+   "rebellion": -4
+  },
+  "strategic": {},
+  "opp_strategic": {},
+  "reward": 22,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [
+   "t_eco_camp_chantier",
+   "t_festival_oasis"
+  ],
+  "stage": 4,
+  "logo": "leisure"
+ },
+ {
+  "id": "t_bazar_artisanat",
+  "name": "Artisan craft promenade",
+  "rg": "rg_t_loisirs",
+  "faction": "tropicaux",
+  "category": "loisirs",
+  "cost": 30,
+  "duration_hours": 1.8,
+  "order": 1,
+  "effects": {
+   "econ": 0.05,
+   "value": 4
+  },
+  "gauges": {
+   "ordre": 4,
+   "rebellion": -3
+  },
+  "strategic": {
+   "mal_loges": -3
+  },
+  "opp_strategic": {},
+  "reward": 0,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [
+   "t_com_vrac",
+   "t_edu_caravanes"
+  ],
+  "stage": 3,
+  "logo": "loisirs"
+ },
+ {
+  "id": "t_jardin_botanique",
+  "name": "Shaded botanical gardens",
+  "rg": "rg_t_loisirs",
+  "faction": "tropicaux",
+  "category": "loisirs",
+  "cost": 38,
+  "duration_hours": 2.5,
+  "order": 2,
+  "effects": {
+   "soil": 0.07,
+   "value": 5
+  },
+  "gauges": {
+   "rebellion": -5
+  },
+  "strategic": {
+   "climat": 5
+  },
+  "opp_strategic": {},
+  "reward": 0,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [
+   "t_agroforesterie"
+  ],
+  "stage": 4,
+  "logo": "loisirs"
+ },
+ {
+  "id": "t_mil_logistique",
+  "name": "Logistics truck support",
+  "rg": "rg_t_militaire",
+  "faction": "tropicaux",
+  "category": "militaire",
+  "cost": 36,
+  "duration_hours": 1.8,
+  "order": 1,
+  "effects": {
+   "econ": 0.05,
+   "value": 4
+  },
+  "gauges": {
+   "ordre": 7,
+   "rebellion": -4
+  },
+  "strategic": {
+   "mal_loges": -5
+  },
+  "opp_strategic": {},
+  "reward": 0,
+  "anim": "truck",
+  "non_eco": false,
+  "easy_tip": "Sends military trucks to improve local attractiveness and order.",
+  "prereqs": [
+   "t_eco_camp_chantier"
+  ],
+  "stage": 2,
+  "logo": "militaire"
+ },
+ {
+  "id": "t_mil_bioethanol",
+  "name": "Bioethanol surplus truck convoy",
+  "rg": "rg_t_militaire",
+  "faction": "tropicaux",
+  "category": "militaire",
+  "cost": 40,
+  "duration_hours": 2.2,
+  "order": 2,
+  "effects": {
+   "econ": 0.06,
+   "value": 5
+  },
+  "gauges": {
+   "capitaux": 6,
+   "guerre": -4
+  },
+  "strategic": {
+   "climat": 4
+  },
+  "opp_strategic": {
+   "climat": 10
+  },
+  "reward": 35,
+  "anim": "truck",
+  "non_eco": false,
+  "easy_tip": "Delivers bioethanol north by truck, improving northern climate and earning CHX.",
+  "prereqs": [
+   "t_ind_raffinerie_bio",
+   "t_mil_logistique"
+  ],
+  "stage": 4,
+  "logo": "militaire"
+ },
+ {
+  "id": "t_mil_frappe",
+  "name": "Air strike & order restoration",
+  "rg": "rg_t_militaire",
+  "faction": "tropicaux",
+  "category": "militaire",
+  "cost": 48,
+  "duration_hours": 1.5,
+  "order": 2,
+  "effects": {
+   "clear_tank": true,
+   "value": 2
+  },
+  "gauges": {
+   "ordre": 14,
+   "rebellion": -10,
+   "guerre": 5
+  },
+  "strategic": {},
+  "opp_strategic": {},
+  "reward": 0,
+  "anim": "plane",
+  "non_eco": false,
+  "easy_tip": "Sends fighter planes to neutralize hostile tanks and restore order.",
+  "prereqs": [
+   "t_mil_patrouille"
+  ],
+  "stage": 2,
+  "logo": "militaire"
+ },
+ {
+  "id": "t_mil_patrouille",
+  "name": "Border peacekeeping patrol",
+  "rg": "rg_t_militaire",
+  "faction": "tropicaux",
+  "category": "militaire",
+  "cost": 32,
+  "duration_hours": 2.0,
+  "order": 1,
+  "effects": {
+   "clear_tank": true
+  },
+  "gauges": {
+   "ordre": 8,
+   "guerre": -3
+  },
+  "strategic": {},
+  "opp_strategic": {},
+  "reward": 0,
+  "anim": "truck",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [],
+  "stage": 1,
+  "logo": "militaire"
+ },
+ {
+  "id": "t_mil_secours",
+  "name": "Emergency airlift relief",
+  "rg": "rg_t_militaire",
+  "faction": "tropicaux",
+  "category": "militaire",
+  "cost": 44,
+  "duration_hours": 1.8,
+  "order": 2,
+  "effects": {},
+  "gauges": {
+   "ordre": 6,
+   "rebellion": -8
+  },
+  "strategic": {
+   "mal_loges": -6
+  },
+  "opp_strategic": {},
+  "reward": 0,
+  "anim": "plane",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [
+   "t_eco_camp_chantier"
+  ],
+  "stage": 2,
+  "logo": "militaire"
+ },
+ {
+  "id": "t_diplo_eau",
+  "name": "Trans-Saharan water treaty",
+  "rg": "rg_t_diplo",
+  "faction": "tropicaux",
+  "category": "diplomatique",
+  "cost": 35,
+  "duration_hours": 2.5,
+  "order": 1,
+  "effects": {},
+  "gauges": {
+   "guerre": -10,
+   "ordre": 5
+  },
+  "strategic": {
+   "eau_autonomie": 6
+  },
+  "opp_strategic": {},
+  "reward": 0,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [
+   "t_forage_charney"
+  ],
+  "stage": 2,
+  "logo": "diplomatique"
+ },
+ {
+  "id": "t_diplo_paix",
+  "name": "Regional peace summit",
+  "rg": "rg_t_diplo",
+  "faction": "tropicaux",
+  "category": "diplomatique",
+  "cost": 30,
+  "duration_hours": 2.0,
+  "order": 1,
+  "effects": {},
+  "gauges": {
+   "guerre": -14,
+   "rebellion": -5
+  },
+  "strategic": {},
+  "opp_strategic": {},
+  "reward": 0,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "Best answer when war risk climbs.",
+  "prereqs": [],
+  "stage": 1,
+  "logo": "diplomatique"
+ },
+ {
+  "id": "t_diplo_dechets",
+  "name": "Nomad incinerator waste accord",
+  "rg": "rg_t_diplo",
+  "faction": "tropicaux",
+  "category": "diplomatique",
+  "cost": 28,
+  "duration_hours": 2.0,
+  "order": 2,
+  "effects": {},
+  "gauges": {
+   "capitaux": 5
+  },
+  "strategic": {},
+  "opp_strategic": {
+   "dechets": 10
+  },
+  "reward": 30,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [
+   "t_eco_camp_chantier"
+  ],
+  "stage": 3,
+  "logo": "diplomatique"
+ },
+ {
+  "id": "t_diplo_climat",
+  "name": "North-South climate charter",
+  "rg": "rg_t_diplo",
+  "faction": "tropicaux",
+  "category": "diplomatique",
+  "cost": 42,
+  "duration_hours": 3.0,
+  "order": 2,
+  "effects": {},
+  "gauges": {
+   "guerre": -8,
+   "ordre": 4
+  },
+  "strategic": {
+   "climat": 6
+  },
+  "opp_strategic": {
+   "climat": 6
+  },
+  "reward": 0,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [
+   "t_diplo_eau",
+   "t_diplo_paix"
+  ],
+  "stage": 4,
+  "logo": "diplomatique"
+ },
+ {
+  "id": "t_diplo_perma",
+  "name": "Permaculture exchange treaty",
+  "rg": "rg_t_diplo",
+  "faction": "tropicaux",
+  "category": "diplomatique",
+  "cost": 32,
+  "duration_hours": 2.2,
+  "order": 2,
+  "effects": {},
+  "gauges": {
+   "guerre": -5
+  },
+  "strategic": {
+   "agri_experience": 9
+  },
+  "opp_strategic": {
+   "equilibre_culture": 5
+  },
+  "reward": 0,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [
+   "t_pepinieres"
+  ],
+  "stage": 3,
+  "logo": "diplomatique"
+ },
+ {
+  "id": "t_fin_chx_csx",
+  "name": "CHX ↔ Consumerix clearing",
+  "rg": "rg_t_finance",
+  "faction": "tropicaux",
+  "category": "financier",
+  "cost": 30,
+  "duration_hours": 2.0,
+  "order": 1,
+  "effects": {
+   "econ": 0.06,
+   "value": 4
+  },
+  "gauges": {
+   "capitaux": 8,
+   "guerre": -4
+  },
+  "strategic": {},
+  "opp_strategic": {},
+  "reward": 45,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "Stabilizes CHX-CSX financial flows and brings CHX income.",
+  "prereqs": [
+   "t_fin_obligations"
+  ],
+  "stage": 2,
+  "logo": "financier"
+ },
+ {
+  "id": "t_fin_obligations",
+  "name": "Green oasis CHX bonds",
+  "rg": "rg_t_finance",
+  "faction": "tropicaux",
+  "category": "financier",
+  "cost": 25,
+  "duration_hours": 2.5,
+  "order": 1,
+  "effects": {},
+  "gauges": {
+   "capitaux": 10,
+   "impots": -3
+  },
+  "strategic": {},
+  "opp_strategic": {},
+  "reward": 55,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [],
+  "stage": 1,
+  "logo": "financier"
+ },
+ {
+  "id": "t_fin_microcredit",
+  "name": "Cooperative micro-credit",
+  "rg": "rg_t_finance",
+  "faction": "tropicaux",
+  "category": "financier",
+  "cost": 28,
+  "duration_hours": 2.0,
+  "order": 2,
+  "effects": {
+   "econ": 0.07,
+   "value": 5
+  },
+  "gauges": {},
+  "strategic": {
+   "mal_loges": -6,
+   "agri_experience": 4
+  },
+  "opp_strategic": {},
+  "reward": 0,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [
+   "t_com_vrac"
+  ],
+  "stage": 3,
+  "logo": "financier"
+ },
+ {
+  "id": "t_fin_speculation",
+  "name": "Fast speculative levy (non-eco)",
+  "rg": "rg_t_finance",
+  "faction": "tropicaux",
+  "category": "financier",
+  "cost": 12,
+  "duration_hours": 1.2,
+  "order": 1,
+  "effects": {},
+  "gauges": {
+   "capitaux": 15,
+   "impots": 6,
+   "rebellion": 5
+  },
+  "strategic": {
+   "climat": -5,
+   "mal_loges": 4
+  },
+  "opp_strategic": {},
+  "reward": 75,
+  "anim": "",
+  "non_eco": true,
+  "easy_tip": "",
+  "prereqs": [],
+  "stage": 1,
+  "logo": "financier"
+ },
+ {
+  "id": "t_fin_habitat",
+  "name": "Solar housing fund",
+  "rg": "rg_t_habitat",
+  "faction": "tropicaux",
+  "category": "financier",
+  "cost": 38,
+  "duration_hours": 2.5,
+  "order": 2,
+  "effects": {
+   "econ": 0.05,
+   "value": 5
+  },
+  "gauges": {},
+  "strategic": {
+   "mal_loges": -12
+  },
+  "opp_strategic": {},
+  "reward": 0,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [
+   "t_eco_camp_chantier"
+  ],
+  "stage": 2,
+  "logo": "financier"
+ },
+ {
+  "id": "t_ind_puit_petrole",
+  "name": "Create oil well",
+  "rg": "rg_t_industrie",
+  "faction": "tropicaux",
+  "category": "industriel",
+  "cost": 24,
+  "duration_hours": 2.0,
+  "order": 1,
+  "effects": {
+   "oil_well": 1,
+   "econ": 0.09,
+   "soil": -0.06,
+   "value": 5
+  },
+  "gauges": {
+   "capitaux": 16
+  },
+  "strategic": {
+   "climat": -10
+  },
+  "opp_strategic": {},
+  "reward": 90,
+  "anim": "",
+  "non_eco": true,
+  "easy_tip": "",
+  "prereqs": [],
+  "stage": 1,
+  "logo": "oil"
+ },
+ {
+  "id": "t_ind_four_solaire",
+  "name": "Solar glass-brick kiln",
+  "rg": "rg_t_habitat",
+  "faction": "tropicaux",
+  "category": "industriel",
+  "cost": 48,
+  "duration_hours": 3.0,
+  "order": 2,
+  "effects": {
+   "econ": 0.08,
+   "value": 7
+  },
+  "gauges": {},
+  "strategic": {
+   "mal_loges": -10,
+   "climat": 5
+  },
+  "opp_strategic": {},
+  "reward": 30,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [
+   "t_rd_briques_verre"
+  ],
+  "stage": 3,
+  "logo": "industriel"
+ },
+ {
+  "id": "t_ind_carriere",
+  "name": "Low-cost quarry (non-eco)",
+  "rg": "rg_t_industrie",
+  "faction": "tropicaux",
+  "category": "industriel",
+  "cost": 14,
+  "duration_hours": 1.5,
+  "order": 1,
+  "effects": {
+   "econ": 0.07,
+   "soil": -0.05,
+   "value": 3
+  },
+  "gauges": {
+   "capitaux": 10
+  },
+  "strategic": {
+   "climat": -6
+  },
+  "opp_strategic": {},
+  "reward": 55,
+  "anim": "",
+  "non_eco": true,
+  "easy_tip": "",
+  "prereqs": [],
+  "stage": 1,
+  "logo": "industriel"
+ },
+ {
+  "id": "t_ind_raffinerie_bio",
+  "name": "Bioethanol refinery",
+  "rg": "rg_t_industrie",
+  "faction": "tropicaux",
+  "category": "industriel",
+  "cost": 58,
+  "duration_hours": 3.5,
+  "order": 3,
+  "effects": {
+   "econ": 0.1,
+   "value": 8
+  },
+  "gauges": {
+   "capitaux": 8
+  },
+  "strategic": {
+   "climat": 6
+  },
+  "opp_strategic": {},
+  "reward": 45,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [
+   "t_rd_bioethanol"
+  ],
+  "stage": 4,
+  "logo": "industriel"
+ },
+ {
+  "id": "t_ind_habitat_mod",
+  "name": "Modular shade-home factory",
+  "rg": "rg_t_habitat",
+  "faction": "tropicaux",
+  "category": "industriel",
+  "cost": 46,
+  "duration_hours": 3.0,
+  "order": 2,
+  "effects": {
+   "econ": 0.06,
+   "value": 6
+  },
+  "gauges": {},
+  "strategic": {
+   "mal_loges": -14
+  },
+  "opp_strategic": {},
+  "reward": 0,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [
+   "t_eco_camp_chantier",
+   "t_fin_habitat"
+  ],
+  "stage": 3,
+  "logo": "industriel"
+ },
+ {
+  "id": "t_com_vrac",
+  "name": "Oasis bulk food market",
+  "rg": "rg_t_compost",
+  "faction": "tropicaux",
+  "category": "commercial",
+  "cost": 26,
+  "duration_hours": 1.8,
+  "order": 1,
+  "effects": {
+   "econ": 0.06,
+   "value": 4
+  },
+  "gauges": {
+   "ordre": 4,
+   "capitaux": 5
+  },
+  "strategic": {},
+  "opp_strategic": {},
+  "reward": 30,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [
+   "t_eco_camp_chantier"
+  ],
+  "stage": 1,
+  "logo": "commercial"
+ },
+ {
+  "id": "t_com_bioethanol",
+  "name": "Bioethanol export corridor",
+  "rg": "rg_t_industrie",
+  "faction": "tropicaux",
+  "category": "commercial",
+  "cost": 40,
+  "duration_hours": 2.5,
+  "order": 2,
+  "effects": {
+   "econ": 0.08,
+   "value": 6
+  },
+  "gauges": {
+   "capitaux": 9
+  },
+  "strategic": {},
+  "opp_strategic": {
+   "climat": 5
+  },
+  "reward": 55,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [
+   "t_ind_raffinerie_bio",
+   "t_com_port"
+  ],
+  "stage": 4,
+  "logo": "commercial"
+ },
+ {
+  "id": "t_com_verre",
+  "name": "Solar-glass export hub",
+  "rg": "rg_t_habitat",
+  "faction": "tropicaux",
+  "category": "commercial",
+  "cost": 42,
+  "duration_hours": 2.5,
+  "order": 2,
+  "effects": {
+   "econ": 0.09,
+   "value": 6
+  },
+  "gauges": {
+   "capitaux": 8
+  },
+  "strategic": {},
+  "opp_strategic": {},
+  "reward": 50,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [
+   "t_ind_four_solaire",
+   "t_com_port"
+  ],
+  "stage": 4,
+  "logo": "commercial"
+ },
+ {
+  "id": "t_com_import_masse",
+  "name": "Cheap mass-import bazaar (non-eco)",
+  "rg": "rg_t_finance",
+  "faction": "tropicaux",
+  "category": "commercial",
+  "cost": 15,
+  "duration_hours": 1.2,
+  "order": 1,
+  "effects": {
+   "econ": 0.05,
+   "soil": -0.03
+  },
+  "gauges": {
+   "capitaux": 12,
+   "rebellion": -2
+  },
+  "strategic": {
+   "climat": -5
+  },
+  "opp_strategic": {},
+  "reward": 60,
+  "anim": "",
+  "non_eco": true,
+  "easy_tip": "",
+  "prereqs": [],
+  "stage": 1,
+  "logo": "port"
+ },
+ {
+  "id": "t_com_equitable",
+  "name": "Fair-trade artisan network",
+  "rg": "rg_t_loisirs",
+  "faction": "tropicaux",
+  "category": "commercial",
+  "cost": 30,
+  "duration_hours": 2.0,
+  "order": 2,
+  "effects": {
+   "econ": 0.06,
+   "value": 5
+  },
+  "gauges": {
+   "capitaux": 5,
+   "rebellion": -4
+  },
+  "strategic": {
+   "mal_loges": -4
+  },
+  "opp_strategic": {},
+  "reward": 32,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [
+   "t_bazar_artisanat",
+   "t_fin_microcredit"
+  ],
+  "stage": 4,
+  "logo": "commercial"
+ },
+ {
+  "id": "s_eau_zones_humides",
+  "name": "Wetland sponge restoration",
+  "rg": "rg_s_eau",
+  "faction": "septentrionaux",
+  "category": "eau",
+  "cost": 38,
+  "duration_hours": 2.2,
+  "order": 1,
+  "effects": {
+   "soil": 0.11,
+   "value": 5
+  },
+  "gauges": {},
+  "strategic": {
+   "climat": 8
+  },
+  "opp_strategic": {},
+  "reward": 0,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "Buffers droughts and floods while improving northern climate.",
+  "prereqs": [],
+  "stage": 1,
+  "logo": "eau"
+ },
+ {
+  "id": "s_eau_bassin",
+  "name": "River basin recharge",
+  "rg": "rg_s_eau",
+  "faction": "septentrionaux",
+  "category": "eau",
+  "cost": 45,
+  "duration_hours": 2.8,
+  "order": 2,
+  "effects": {
+   "soil": 0.13,
+   "econ": 0.03,
+   "value": 6
+  },
+  "gauges": {},
+  "strategic": {
+   "climat": 9
+  },
+  "opp_strategic": {},
+  "reward": 0,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [
+   "s_eau_zones_humides"
+  ],
+  "stage": 2,
+  "logo": "eau"
+ },
+ {
+  "id": "s_eau_pluie",
+  "name": "Urban rainwater recovery",
+  "rg": "rg_s_eau",
+  "faction": "septentrionaux",
+  "category": "eau",
+  "cost": 32,
+  "duration_hours": 2.0,
+  "order": 1,
+  "effects": {
+   "soil": 0.08,
+   "value": 4
+  },
+  "gauges": {},
+  "strategic": {
+   "climat": 5,
+   "dechets": 4
+  },
+  "opp_strategic": {},
+  "reward": 0,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [],
+  "stage": 1,
+  "logo": "eau"
+ },
+ {
+  "id": "s_eau_crues",
+  "name": "Natural floodplain meadows",
+  "rg": "rg_s_eau",
+  "faction": "septentrionaux",
+  "category": "eau",
+  "cost": 40,
+  "duration_hours": 2.5,
+  "order": 2,
+  "effects": {
+   "soil": 0.1,
+   "value": 5
+  },
+  "gauges": {
+   "ordre": 3
+  },
+  "strategic": {
+   "climat": 7
+  },
+  "opp_strategic": {},
+  "reward": 0,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [
+   "s_eau_bassin"
+  ],
+  "stage": 3,
+  "logo": "eau"
+ },
+ {
+  "id": "s_eau_boucle",
+  "name": "Closed-loop industrial water",
+  "rg": "rg_s_eau",
+  "faction": "septentrionaux",
+  "category": "eau",
+  "cost": 50,
+  "duration_hours": 3.0,
+  "order": 3,
+  "effects": {
+   "soil": 0.09,
+   "econ": 0.06,
+   "value": 6
+  },
+  "gauges": {},
+  "strategic": {
+   "climat": 6,
+   "dechets": 6
+  },
+  "opp_strategic": {},
+  "reward": 0,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [
+   "s_ind_modulaire",
+   "s_eau_bassin"
+  ],
+  "stage": 4,
+  "logo": "eau"
+ },
+ {
+  "id": "s_rd_modularite",
+  "name": "Modular repairability lab",
+  "rg": "rg_s_infra",
+  "faction": "septentrionaux",
+  "category": "rd",
+  "cost": 44,
+  "duration_hours": 2.8,
+  "order": 1,
+  "effects": {
+   "econ": 0.06,
+   "value": 6
+  },
+  "gauges": {},
+  "strategic": {
+   "dechets": 10,
+   "equilibre_culture": 5
+  },
+  "opp_strategic": {},
+  "reward": 0,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [
+   "s_com_reparation"
+  ],
+  "stage": 2,
+  "logo": "rd"
+ },
+ {
+  "id": "s_rd_phosphore",
+  "name": "Dry-toilet phosphorus capture R&D",
+  "rg": "rg_s_phosphore",
+  "faction": "septentrionaux",
+  "category": "rd",
+  "cost": 40,
+  "duration_hours": 2.5,
+  "order": 1,
+  "effects": {
+   "soil": 0.1,
+   "value": 5
+  },
+  "gauges": {},
+  "strategic": {
+   "phosphore_perte": -12,
+   "climat": 4
+  },
+  "opp_strategic": {},
+  "reward": 0,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "Sharply reduces phosphorus loss using dry toilets.",
+  "prereqs": [
+   "s_agri_toilettes_seches"
+  ],
+  "stage": 2,
+  "logo": "rd"
+ },
+ {
+  "id": "s_rd_velomobile",
+  "name": "Low-tech velomobile engineering",
+  "rg": "rg_s_infra",
+  "faction": "septentrionaux",
+  "category": "rd",
+  "cost": 46,
+  "duration_hours": 2.8,
+  "order": 2,
+  "effects": {
+   "econ": 0.07,
+   "value": 6
+  },
+  "gauges": {},
+  "strategic": {
+   "climat": 8,
+   "equilibre_culture": 4
+  },
+  "opp_strategic": {},
+  "reward": 0,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [
+   "s_rd_modularite"
+  ],
+  "stage": 3,
+  "logo": "rd"
+ },
+ {
+  "id": "s_rd_perma",
+  "name": "Cold-climate permaculture lab",
+  "rg": "rg_s_permaculture",
+  "faction": "septentrionaux",
+  "category": "rd",
+  "cost": 38,
+  "duration_hours": 2.2,
+  "order": 2,
+  "effects": {
+   "soil": 0.11,
+   "value": 5
+  },
+  "gauges": {},
+  "strategic": {
+   "phosphore_perte": -6,
+   "climat": 5
+  },
+  "opp_strategic": {
+   "agri_experience": 5
+  },
+  "reward": 0,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [
+   "s_agri_permaculture"
+  ],
+  "stage": 3,
+  "logo": "rd"
+ },
+ {
+  "id": "s_rd_recyclage",
+  "name": "Zero-waste circular materials",
+  "rg": "rg_s_phosphore",
+  "faction": "septentrionaux",
+  "category": "rd",
+  "cost": 48,
+  "duration_hours": 3.0,
+  "order": 3,
+  "effects": {
+   "econ": 0.05,
+   "value": 6
+  },
+  "gauges": {},
+  "strategic": {
+   "dechets": 12,
+   "climat": 5
+  },
+  "opp_strategic": {},
+  "reward": 0,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [
+   "s_ind_modulaire",
+   "s_ind_vrac_hub"
+  ],
+  "stage": 4,
+  "logo": "rd"
+ },
+ {
+  "id": "s_agri_permaculture",
+  "name": "Urban permaculture transition",
+  "rg": "rg_s_permaculture",
+  "faction": "septentrionaux",
+  "category": "agriculture",
+  "cost": 34,
+  "duration_hours": 2.2,
+  "order": 1,
+  "effects": {
+   "soil": 0.13,
+   "econ": 0.04,
+   "value": 5
+  },
+  "gauges": {},
+  "strategic": {
+   "climat": 7,
+   "phosphore_perte": -8
+  },
+  "opp_strategic": {
+   "agri_experience": 6
+  },
+  "reward": 0,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "Core permaculture transition that also helps Tropicaux!",
+  "prereqs": [
+   "s_agri_semences",
+   "s_edu_ecologie"
+  ],
+  "stage": 3,
+  "logo": "agriculture"
+ },
+ {
+  "id": "s_agri_toilettes_seches",
+  "name": "Dry-toilet phosphorus loop",
+  "rg": "rg_s_phosphore",
+  "faction": "septentrionaux",
+  "category": "agriculture",
+  "cost": 28,
+  "duration_hours": 1.8,
+  "order": 1,
+  "effects": {
+   "soil": 0.12,
+   "value": 4
+  },
+  "gauges": {},
+  "strategic": {
+   "phosphore_perte": -14,
+   "dechets": 6
+  },
+  "opp_strategic": {},
+  "reward": 0,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "Low-cost dry-toilet network that stops phosphorus loss.",
+  "prereqs": [],
+  "stage": 1,
+  "logo": "agriculture"
+ },
+ {
+  "id": "s_agri_vergers",
+  "name": "Edible city orchard belts",
+  "rg": "rg_s_permaculture",
+  "faction": "septentrionaux",
+  "category": "agriculture",
+  "cost": 36,
+  "duration_hours": 2.5,
+  "order": 2,
+  "effects": {
+   "soil": 0.11,
+   "value": 5
+  },
+  "gauges": {},
+  "strategic": {
+   "equilibre_culture": 6,
+   "climat": 6
+  },
+  "opp_strategic": {},
+  "reward": 0,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [
+   "s_agri_permaculture"
+  ],
+  "stage": 3,
+  "logo": "agriculture"
+ },
+ {
+  "id": "s_agri_rotation",
+  "name": "Agroecological cereal rotation",
+  "rg": "rg_s_permaculture",
+  "faction": "septentrionaux",
+  "category": "agriculture",
+  "cost": 40,
+  "duration_hours": 2.5,
+  "order": 2,
+  "effects": {
+   "soil": 0.12,
+   "econ": 0.05,
+   "value": 6
+  },
+  "gauges": {},
+  "strategic": {
+   "phosphore_perte": -9,
+   "climat": 5
+  },
+  "opp_strategic": {},
+  "reward": 0,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [
+   "s_agri_semences",
+   "s_agri_toilettes_seches"
+  ],
+  "stage": 3,
+  "logo": "agriculture"
+ },
+ {
+  "id": "s_agri_semences",
+  "name": "Local peasant seed banks",
+  "rg": "rg_s_permaculture",
+  "faction": "septentrionaux",
+  "category": "agriculture",
+  "cost": 26,
+  "duration_hours": 1.8,
+  "order": 1,
+  "effects": {
+   "soil": 0.08,
+   "value": 4
+  },
+  "gauges": {},
+  "strategic": {
+   "phosphore_perte": -5,
+   "equilibre_culture": 4
+  },
+  "opp_strategic": {},
+  "reward": 0,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [],
+  "stage": 1,
+  "logo": "agriculture"
+ },
+ {
+  "id": "s_edu_distance",
+  "name": "Distance schooling network",
+  "rg": "rg_s_edu",
+  "faction": "septentrionaux",
+  "category": "education",
+  "cost": 34,
+  "duration_hours": 2.2,
+  "order": 1,
+  "effects": {
+   "econ": 0.05,
+   "value": 5
+  },
+  "gauges": {},
+  "strategic": {
+   "scolaire": 11,
+   "climat": 4
+  },
+  "opp_strategic": {},
+  "reward": 0,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "Raises school level while cutting daily commuting emissions.",
+  "prereqs": [
+   "s_fin_fiscalite"
+  ],
+  "stage": 2,
+  "logo": "education"
+ },
+ {
+  "id": "s_edu_artisanat",
+  "name": "Craft & repair apprenticeships",
+  "rg": "rg_s_edu",
+  "faction": "septentrionaux",
+  "category": "education",
+  "cost": 32,
+  "duration_hours": 2.0,
+  "order": 1,
+  "effects": {
+   "econ": 0.05,
+   "value": 5
+  },
+  "gauges": {},
+  "strategic": {
+   "scolaire": 9,
+   "equilibre_culture": 6,
+   "dechets": 5
+  },
+  "opp_strategic": {},
+  "reward": 0,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [
+   "s_com_reparation"
+  ],
+  "stage": 2,
+  "logo": "education"
+ },
+ {
+  "id": "s_edu_ecologie",
+  "name": "Ecological literacy curriculum",
+  "rg": "rg_s_edu",
+  "faction": "septentrionaux",
+  "category": "education",
+  "cost": 30,
+  "duration_hours": 2.0,
+  "order": 1,
+  "effects": {
+   "soil": 0.05,
+   "value": 4
+  },
+  "gauges": {},
+  "strategic": {
+   "scolaire": 10,
+   "phosphore_perte": -4
+  },
+  "opp_strategic": {},
+  "reward": 0,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [
+   "s_agri_toilettes_seches"
+  ],
+  "stage": 2,
+  "logo": "education"
+ },
+ {
+  "id": "s_edu_universite",
+  "name": "Open civic university",
+  "rg": "rg_s_edu",
+  "faction": "septentrionaux",
+  "category": "education",
+  "cost": 54,
+  "duration_hours": 3.2,
+  "order": 2,
+  "effects": {
+   "econ": 0.08,
+   "value": 7
+  },
+  "gauges": {},
+  "strategic": {
+   "scolaire": 15,
+   "equilibre_culture": 5
+  },
+  "opp_strategic": {},
+  "reward": 0,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [
+   "s_edu_distance",
+   "s_edu_ecologie"
+  ],
+  "stage": 3,
+  "logo": "education"
+ },
+ {
+  "id": "s_edu_mentors",
+  "name": "North-South permaculture mentors",
+  "rg": "rg_s_permaculture",
+  "faction": "septentrionaux",
+  "category": "education",
+  "cost": 36,
+  "duration_hours": 2.5,
+  "order": 2,
+  "effects": {
+   "value": 5
+  },
+  "gauges": {},
+  "strategic": {
+   "scolaire": 7
+  },
+  "opp_strategic": {
+   "agri_experience": 10,
+   "scolaire": 5
+  },
+  "reward": 0,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [
+   "s_agri_permaculture"
+  ],
+  "stage": 3,
+  "logo": "education"
+ },
+ {
+  "id": "s_loi_culture",
+  "name": "Arts, crafts & living-time transition",
+  "rg": "rg_s_culture",
+  "faction": "septentrionaux",
+  "category": "loisirs",
+  "cost": 34,
+  "duration_hours": 2.2,
+  "order": 1,
+  "effects": {
+   "value": 5
+  },
+  "gauges": {
+   "rebellion": -7,
+   "ordre": 5
+  },
+  "strategic": {
+   "equilibre_culture": 14
+  },
+  "opp_strategic": {},
+  "reward": 0,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "Rebalances consumerism toward local cultural life.",
+  "prereqs": [
+   "s_com_vrac"
+  ],
+  "stage": 2,
+  "logo": "loisirs"
+ },
+ {
+  "id": "s_loi_ateliers",
+  "name": "Neighborhood craft workshops",
+  "rg": "rg_s_culture",
+  "faction": "septentrionaux",
+  "category": "loisirs",
+  "cost": 28,
+  "duration_hours": 1.8,
+  "order": 1,
+  "effects": {
+   "econ": 0.04,
+   "value": 4
+  },
+  "gauges": {
+   "rebellion": -5
+  },
+  "strategic": {
+   "equilibre_culture": 10,
+   "dechets": 5
+  },
+  "opp_strategic": {},
+  "reward": 0,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [
+   "s_com_reparation"
+  ],
+  "stage": 2,
+  "logo": "loisirs"
+ },
+ {
+  "id": "s_loi_veloroute",
+  "name": "Velomobile greenway trails",
+  "rg": "rg_s_infra",
+  "faction": "septentrionaux",
+  "category": "loisirs",
+  "cost": 36,
+  "duration_hours": 2.2,
+  "order": 2,
+  "effects": {
+   "econ": 0.05,
+   "value": 5
+  },
+  "gauges": {
+   "rebellion": -4
+  },
+  "strategic": {
+   "equilibre_culture": 8,
+   "climat": 6
+  },
+  "opp_strategic": {},
+  "reward": 0,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [
+   "s_ind_velomobile"
+  ],
+  "stage": 3,
+  "logo": "leisure"
+ },
+ {
+  "id": "s_loi_theatre",
+  "name": "Local theater & music halls",
+  "rg": "rg_s_culture",
+  "faction": "septentrionaux",
+  "category": "loisirs",
+  "cost": 30,
+  "duration_hours": 2.0,
+  "order": 1,
+  "effects": {
+   "value": 4
+  },
+  "gauges": {
+   "rebellion": -6,
+   "ordre": 4
+  },
+  "strategic": {
+   "equilibre_culture": 11
+  },
+  "opp_strategic": {},
+  "reward": 0,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [
+   "s_loi_culture"
+  ],
+  "stage": 3,
+  "logo": "loisirs"
+ },
+ {
+  "id": "s_loi_fete",
+  "name": "Zero-waste seasonal festival",
+  "rg": "rg_s_culture",
+  "faction": "septentrionaux",
+  "category": "loisirs",
+  "cost": 24,
+  "duration_hours": 1.5,
+  "order": 1,
+  "effects": {
+   "value": 3
+  },
+  "gauges": {
+   "rebellion": -6,
+   "ordre": 5
+  },
+  "strategic": {
+   "equilibre_culture": 8,
+   "dechets": 4
+  },
+  "opp_strategic": {},
+  "reward": 0,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [
+   "s_com_vrac"
+  ],
+  "stage": 2,
+  "logo": "loisirs"
+ },
+ {
+  "id": "s_mil_bioethanol",
+  "name": "Bioethanol import truck convoy",
+  "rg": "rg_s_militaire",
+  "faction": "septentrionaux",
+  "category": "militaire",
+  "cost": 38,
+  "duration_hours": 2.0,
+  "order": 1,
+  "effects": {
+   "econ": 0.05,
+   "value": 4
+  },
+  "gauges": {
+   "ordre": 4
+  },
+  "strategic": {
+   "climat": 11
+  },
+  "opp_strategic": {
+   "climat": 3
+  },
+  "reward": 0,
+  "anim": "truck",
+  "non_eco": false,
+  "easy_tip": "Brings southern bioethanol by military truck to improve climate!",
+  "prereqs": [
+   "s_com_port",
+   "s_mil_logistique"
+  ],
+  "stage": 4,
+  "logo": "militaire"
+ },
+ {
+  "id": "s_mil_frappe",
+  "name": "Air intervention on unrest/threats",
+  "rg": "rg_s_militaire",
+  "faction": "septentrionaux",
+  "category": "militaire",
+  "cost": 46,
+  "duration_hours": 1.5,
+  "order": 2,
+  "effects": {
+   "clear_tank": true,
+   "value": 2
+  },
+  "gauges": {
+   "ordre": 14,
+   "rebellion": -10,
+   "guerre": 5
+  },
+  "strategic": {},
+  "opp_strategic": {},
+  "reward": 0,
+  "anim": "plane",
+  "non_eco": false,
+  "easy_tip": "Sends fighter planes to neutralize armed threats and restore order.",
+  "prereqs": [
+   "s_mil_protection"
+  ],
+  "stage": 2,
+  "logo": "militaire"
+ },
+ {
+  "id": "s_mil_logistique",
+  "name": "Civic logistics truck support",
+  "rg": "rg_s_militaire",
+  "faction": "septentrionaux",
+  "category": "militaire",
+  "cost": 34,
+  "duration_hours": 1.8,
+  "order": 1,
+  "effects": {
+   "econ": 0.04,
+   "value": 4
+  },
+  "gauges": {
+   "ordre": 8,
+   "rebellion": -5
+  },
+  "strategic": {},
+  "opp_strategic": {},
+  "reward": 0,
+  "anim": "truck",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [
+   "s_eau_pluie"
+  ],
+  "stage": 2,
+  "logo": "militaire"
+ },
+ {
+  "id": "s_mil_protection",
+  "name": "Strategic infrastructure guard",
+  "rg": "rg_s_militaire",
+  "faction": "septentrionaux",
+  "category": "militaire",
+  "cost": 32,
+  "duration_hours": 1.8,
+  "order": 1,
+  "effects": {
+   "clear_tank": true
+  },
+  "gauges": {
+   "ordre": 9,
+   "guerre": -2
+  },
+  "strategic": {},
+  "opp_strategic": {},
+  "reward": 0,
+  "anim": "truck",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [],
+  "stage": 1,
+  "logo": "militaire"
+ },
+ {
+  "id": "s_mil_secours",
+  "name": "Air crisis mediation & relief",
+  "rg": "rg_s_militaire",
+  "faction": "septentrionaux",
+  "category": "militaire",
+  "cost": 42,
+  "duration_hours": 1.8,
+  "order": 2,
+  "effects": {},
+  "gauges": {
+   "ordre": 7,
+   "rebellion": -8,
+   "guerre": -3
+  },
+  "strategic": {},
+  "opp_strategic": {},
+  "reward": 0,
+  "anim": "plane",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [
+   "s_mil_protection"
+  ],
+  "stage": 2,
+  "logo": "militaire"
+ },
+ {
+  "id": "s_diplo_paix",
+  "name": "Diplomatic de-escalation summit",
+  "rg": "rg_s_social",
+  "faction": "septentrionaux",
+  "category": "diplomatique",
+  "cost": 32,
+  "duration_hours": 2.0,
+  "order": 1,
+  "effects": {},
+  "gauges": {
+   "guerre": -14,
+   "rebellion": -4
+  },
+  "strategic": {},
+  "opp_strategic": {},
+  "reward": 0,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "Cuts war risk and cools international tensions.",
+  "prereqs": [],
+  "stage": 1,
+  "logo": "diplomatique"
+ },
+ {
+  "id": "s_diplo_dechets",
+  "name": "Nomad camp incinerator compensation",
+  "rg": "rg_s_phosphore",
+  "faction": "septentrionaux",
+  "category": "diplomatique",
+  "cost": 36,
+  "duration_hours": 2.2,
+  "order": 1,
+  "effects": {},
+  "gauges": {
+   "guerre": -4
+  },
+  "strategic": {
+   "dechets": 13
+  },
+  "opp_strategic": {
+   "mal_loges": -3
+  },
+  "reward": 0,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [
+   "s_fin_social"
+  ],
+  "stage": 4,
+  "logo": "diplomatique"
+ },
+ {
+  "id": "s_diplo_commerce",
+  "name": "Resource trade-war mediation",
+  "rg": "rg_s_finance",
+  "faction": "septentrionaux",
+  "category": "diplomatique",
+  "cost": 34,
+  "duration_hours": 2.2,
+  "order": 2,
+  "effects": {},
+  "gauges": {
+   "guerre": -10,
+   "capitaux": 6
+  },
+  "strategic": {},
+  "opp_strategic": {},
+  "reward": 25,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [
+   "s_diplo_paix",
+   "s_com_port"
+  ],
+  "stage": 4,
+  "logo": "diplomatique"
+ },
+ {
+  "id": "s_diplo_climat",
+  "name": "Joint hemispheric climate pact",
+  "rg": "rg_s_social",
+  "faction": "septentrionaux",
+  "category": "diplomatique",
+  "cost": 44,
+  "duration_hours": 2.8,
+  "order": 2,
+  "effects": {},
+  "gauges": {
+   "guerre": -8,
+   "ordre": 5
+  },
+  "strategic": {
+   "climat": 7
+  },
+  "opp_strategic": {
+   "climat": 7
+  },
+  "reward": 0,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [
+   "s_diplo_paix",
+   "s_edu_ecologie"
+  ],
+  "stage": 4,
+  "logo": "diplomatique"
+ },
+ {
+  "id": "s_diplo_social",
+  "name": "Social policy cohesion pact",
+  "rg": "rg_s_social",
+  "faction": "septentrionaux",
+  "category": "diplomatique",
+  "cost": 32,
+  "duration_hours": 2.0,
+  "order": 1,
+  "effects": {},
+  "gauges": {
+   "rebellion": -9,
+   "ordre": 8,
+   "impots": -3
+  },
+  "strategic": {
+   "equilibre_culture": 6
+  },
+  "opp_strategic": {},
+  "reward": 0,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [
+   "s_fin_fiscalite"
+  ],
+  "stage": 2,
+  "logo": "diplomatique"
+ },
+ {
+  "id": "s_fin_csx_chx",
+  "name": "Consumerix ↔ CHX reconfiguration",
+  "rg": "rg_s_finance",
+  "faction": "septentrionaux",
+  "category": "financier",
+  "cost": 32,
+  "duration_hours": 2.2,
+  "order": 1,
+  "effects": {
+   "econ": 0.06,
+   "value": 5
+  },
+  "gauges": {
+   "capitaux": 9,
+   "guerre": -5
+  },
+  "strategic": {},
+  "opp_strategic": {},
+  "reward": 48,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "Rebalances Consumerix (CSX) and CHX financial ties while earning CSX.",
+  "prereqs": [
+   "s_fin_fiscalite",
+   "s_com_port"
+  ],
+  "stage": 4,
+  "logo": "financier"
+ },
+ {
+  "id": "s_fin_fiscalite",
+  "name": "Ecological tax reform",
+  "rg": "rg_s_finance",
+  "faction": "septentrionaux",
+  "category": "financier",
+  "cost": 28,
+  "duration_hours": 2.0,
+  "order": 1,
+  "effects": {},
+  "gauges": {
+   "impots": -8,
+   "capitaux": 6,
+   "rebellion": -4
+  },
+  "strategic": {
+   "climat": 5,
+   "dechets": 5
+  },
+  "opp_strategic": {},
+  "reward": 35,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [],
+  "stage": 1,
+  "logo": "financier"
+ },
+ {
+  "id": "s_fin_social",
+  "name": "Social transition solidarity fund",
+  "rg": "rg_s_social",
+  "faction": "septentrionaux",
+  "category": "financier",
+  "cost": 34,
+  "duration_hours": 2.2,
+  "order": 2,
+  "effects": {},
+  "gauges": {
+   "rebellion": -10,
+   "ordre": 7
+  },
+  "strategic": {
+   "equilibre_culture": 7,
+   "scolaire": 4
+  },
+  "opp_strategic": {},
+  "reward": 0,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [
+   "s_diplo_social"
+  ],
+  "stage": 2,
+  "logo": "financier"
+ },
+ {
+  "id": "s_fin_speculation",
+  "name": "Fast speculative bond (non-eco)",
+  "rg": "rg_s_finance",
+  "faction": "septentrionaux",
+  "category": "financier",
+  "cost": 12,
+  "duration_hours": 1.2,
+  "order": 1,
+  "effects": {},
+  "gauges": {
+   "capitaux": 16,
+   "impots": 5,
+   "rebellion": 5
+  },
+  "strategic": {
+   "climat": -6,
+   "equilibre_culture": -6
+  },
+  "opp_strategic": {},
+  "reward": 80,
+  "anim": "",
+  "non_eco": true,
+  "easy_tip": "",
+  "prereqs": [],
+  "stage": 1,
+  "logo": "financier"
+ },
+ {
+  "id": "s_fin_vrac",
+  "name": "Bulk-retail credit facility",
+  "rg": "rg_s_phosphore",
+  "faction": "septentrionaux",
+  "category": "financier",
+  "cost": 26,
+  "duration_hours": 2.0,
+  "order": 2,
+  "effects": {
+   "econ": 0.05,
+   "value": 4
+  },
+  "gauges": {},
+  "strategic": {
+   "dechets": 10
+  },
+  "opp_strategic": {},
+  "reward": 30,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [
+   "s_com_vrac"
+  ],
+  "stage": 3,
+  "logo": "financier"
+ },
+ {
+  "id": "s_ind_puit_petrole",
+  "name": "Create oil well",
+  "rg": "rg_s_industrie",
+  "faction": "septentrionaux",
+  "category": "industriel",
+  "cost": 24,
+  "duration_hours": 2.0,
+  "order": 1,
+  "effects": {
+   "oil_well": 1,
+   "econ": 0.09,
+   "soil": -0.06,
+   "value": 5
+  },
+  "gauges": {
+   "capitaux": 16
+  },
+  "strategic": {
+   "climat": -10
+  },
+  "opp_strategic": {},
+  "reward": 90,
+  "anim": "",
+  "non_eco": true,
+  "easy_tip": "",
+  "prereqs": [],
+  "stage": 1,
+  "logo": "oil"
+ },
+ {
+  "id": "s_ind_modulaire",
+  "name": "Modular repairable goods plant",
+  "rg": "rg_s_infra",
+  "faction": "septentrionaux",
+  "category": "industriel",
+  "cost": 48,
+  "duration_hours": 3.0,
+  "order": 2,
+  "effects": {
+   "econ": 0.08,
+   "value": 7
+  },
+  "gauges": {},
+  "strategic": {
+   "dechets": 12,
+   "equilibre_culture": 6
+  },
+  "opp_strategic": {},
+  "reward": 32,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [
+   "s_rd_modularite",
+   "s_edu_artisanat"
+  ],
+  "stage": 3,
+  "logo": "industriel"
+ },
+ {
+  "id": "s_ind_velomobile",
+  "name": "Velomobile & rail reconfiguration",
+  "rg": "rg_s_infra",
+  "faction": "septentrionaux",
+  "category": "industriel",
+  "cost": 52,
+  "duration_hours": 3.2,
+  "order": 2,
+  "effects": {
+   "econ": 0.08,
+   "value": 7
+  },
+  "gauges": {},
+  "strategic": {
+   "climat": 10,
+   "equilibre_culture": 4
+  },
+  "opp_strategic": {},
+  "reward": 30,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [
+   "s_rd_velomobile"
+  ],
+  "stage": 3,
+  "logo": "industriel"
+ },
+ {
+  "id": "s_ind_consum",
+  "name": "Cheap fast-consumer line (non-eco)",
+  "rg": "rg_s_industrie",
+  "faction": "septentrionaux",
+  "category": "industriel",
+  "cost": 14,
+  "duration_hours": 1.4,
+  "order": 1,
+  "effects": {
+   "econ": 0.08,
+   "soil": -0.04,
+   "value": 3
+  },
+  "gauges": {
+   "capitaux": 13
+  },
+  "strategic": {
+   "climat": -6,
+   "dechets": -8,
+   "equilibre_culture": -8
+  },
+  "opp_strategic": {},
+  "reward": 68,
+  "anim": "",
+  "non_eco": true,
+  "easy_tip": "",
+  "prereqs": [],
+  "stage": 1,
+  "logo": "industriel"
+ },
+ {
+  "id": "s_ind_vrac_hub",
+  "name": "Zero-waste bulk packaging hub",
+  "rg": "rg_s_phosphore",
+  "faction": "septentrionaux",
+  "category": "industriel",
+  "cost": 38,
+  "duration_hours": 2.5,
+  "order": 2,
+  "effects": {
+   "econ": 0.06,
+   "value": 5
+  },
+  "gauges": {},
+  "strategic": {
+   "dechets": 13,
+   "phosphore_perte": -4
+  },
+  "opp_strategic": {},
+  "reward": 28,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [
+   "s_com_vrac"
+  ],
+  "stage": 3,
+  "logo": "industriel"
+ },
+ {
+  "id": "s_com_vrac",
+  "name": "Bulk retail store network",
+  "rg": "rg_s_phosphore",
+  "faction": "septentrionaux",
+  "category": "commercial",
+  "cost": 28,
+  "duration_hours": 1.8,
+  "order": 1,
+  "effects": {
+   "econ": 0.06,
+   "value": 5
+  },
+  "gauges": {
+   "capitaux": 6
+  },
+  "strategic": {
+   "dechets": 14
+  },
+  "opp_strategic": {},
+  "reward": 35,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "Cuts waste sharply and earns steady CSX.",
+  "prereqs": [],
+  "stage": 1,
+  "logo": "commercial"
+ },
+ {
+  "id": "s_com_reparation",
+  "name": "Repair & second-hand markets",
+  "rg": "rg_s_infra",
+  "faction": "septentrionaux",
+  "category": "commercial",
+  "cost": 26,
+  "duration_hours": 1.8,
+  "order": 1,
+  "effects": {
+   "econ": 0.05,
+   "value": 4
+  },
+  "gauges": {
+   "capitaux": 5,
+   "rebellion": -3
+  },
+  "strategic": {
+   "dechets": 9,
+   "equilibre_culture": 6
+  },
+  "opp_strategic": {},
+  "reward": 28,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [],
+  "stage": 1,
+  "logo": "commercial"
+ },
+ {
+  "id": "s_com_artisanat",
+  "name": "Local craft cooperatives",
+  "rg": "rg_s_culture",
+  "faction": "septentrionaux",
+  "category": "commercial",
+  "cost": 30,
+  "duration_hours": 2.0,
+  "order": 2,
+  "effects": {
+   "econ": 0.06,
+   "value": 5
+  },
+  "gauges": {},
+  "strategic": {
+   "equilibre_culture": 10
+  },
+  "opp_strategic": {},
+  "reward": 32,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [
+   "s_edu_artisanat",
+   "s_loi_ateliers"
+  ],
+  "stage": 3,
+  "logo": "commercial"
+ },
+ {
+  "id": "s_com_soldes",
+  "name": "Cheap mass-consumption clearance (non-eco)",
+  "rg": "rg_s_industrie",
+  "faction": "septentrionaux",
+  "category": "commercial",
+  "cost": 14,
+  "duration_hours": 1.2,
+  "order": 1,
+  "effects": {
+   "econ": 0.06
+  },
+  "gauges": {
+   "capitaux": 14,
+   "rebellion": -2
+  },
+  "strategic": {
+   "equilibre_culture": -10,
+   "dechets": -7,
+   "climat": -4
+  },
+  "opp_strategic": {},
+  "reward": 65,
+  "anim": "",
+  "non_eco": true,
+  "easy_tip": "",
+  "prereqs": [],
+  "stage": 1,
+  "logo": "commercial"
+ },
+ {
+  "id": "s_com_equitable",
+  "name": "CSX-CHX fair trade hub",
+  "rg": "rg_s_finance",
+  "faction": "septentrionaux",
+  "category": "commercial",
+  "cost": 38,
+  "duration_hours": 2.4,
+  "order": 2,
+  "effects": {
+   "econ": 0.07,
+   "value": 6
+  },
+  "gauges": {
+   "capitaux": 8,
+   "guerre": -4
+  },
+  "strategic": {},
+  "opp_strategic": {},
+  "reward": 48,
+  "anim": "",
+  "non_eco": false,
+  "easy_tip": "",
+  "prereqs": [
+   "s_fin_csx_chx",
+   "s_com_artisanat"
+  ],
+  "stage": 4,
+  "logo": "commercial"
+ },
+ {
+  "id": "t_com_port",
+  "name": "Build a Port",
+  "rg": "rg_t_finance",
+  "faction": "tropicaux",
+  "category": "commercial",
+  "cost": 44,
+  "duration_hours": 2.5,
+  "order": 2,
+  "effects": {
+   "soil": 0.0,
+   "econ": 0.1,
+   "value": 9,
+   "port": 1
+  },
+  "gauges": {
+   "capitaux": 5,
+   "ordre": 2
+  },
+  "strategic": {
+   "agri_experience": 3
+  },
+  "opp_strategic": {},
+  "reward": 18,
+  "anim": "truck",
+  "non_eco": false,
+  "coastal_only": true,
+  "easy_tip": "Opens maritime trade on coastal plots and displays a port logo.",
+  "prereqs": [
+   "t_eco_camp_chantier",
+   "t_mil_logistique"
+  ],
+  "stage": 3,
+  "logo": "port"
+ },
+ {
+  "id": "s_com_port",
+  "name": "Build a Port",
+  "rg": "rg_s_finance",
+  "faction": "septentrionaux",
+  "category": "commercial",
+  "cost": 46,
+  "duration_hours": 2.5,
+  "order": 2,
+  "effects": {
+   "soil": 0.0,
+   "econ": 0.1,
+   "value": 9,
+   "port": 1
+  },
+  "gauges": {
+   "capitaux": 5,
+   "ordre": 2
+  },
+  "strategic": {
+   "climat": 2
+  },
+  "opp_strategic": {},
+  "reward": 18,
+  "anim": "truck",
+  "non_eco": false,
+  "coastal_only": true,
+  "easy_tip": "Connects coastal maritime logistics for North-South cooperation.",
+  "prereqs": [
+   "s_mil_logistique"
+  ],
+  "stage": 3,
+  "logo": "port"
+ }
 ]

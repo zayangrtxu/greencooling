@@ -2,7 +2,7 @@
 
 *English version: [README.md](README.md)*
 
-**[Jouer dans le navigateur](https://zayangrtxu.github.io/greencooling/)** · **[Télécharger l'APK Android (v0.5)](https://github.com/zayangrtxu/greencooling/releases/tag/v0.5)**
+**[Jouer dans le navigateur](https://zayangrtxu.github.io/greencooling/)** · **[Télécharger l'APK Android (v0.6)](https://github.com/zayangrtxu/greencooling/releases/tag/v0.6)**
 
 **v0.5** : Moteur temps réel continu (10 min réelles = 1 jour en jeu, horloge discrète soleil/lune en haut à droite, bouton « Tour suivant » supprimé, IA temps réel avec délai et coefficient d'erreur) ; 10 jauges par camp (5 stratégiques + 5 économiques/sociales) et panneau adverse rouge affichant les 5 marqueurs stratégiques du camp opposé ; cartes imbriquées en 3 couches (8 octogones primaires → 5 secondaires → 5 terminaux avec topographie, agronomie, pédologie, biotope, hydrologie, puits de pétrole et chars hostiles) + calque ALERTES de 5 s sur les 3 couches ; 10 personnages RG (RoleGame) distincts par camp avec ascenseur fonctionnel ; 100 tâches en 10 catégories texturées (ski sur dune, puits de pétrole, tâches non-écologiques rentables, camions militaires et avions de chasse, échanges CHX ↔ Consumerix CSX) ; file d'attente défilante avec confirmation rouge/verte, dissolution et réutilisation permanente des tâches ; animations migratoires avec transfert de capitaux ; info-bulle singe en mode Facile ; illustrations des deux territoires et radiance solaire à l'écran titre ; traductions françaises complètes sans résidus ; APK signé (arm64-v8a) et version Web.
 
@@ -31,7 +31,15 @@ La monnaie du jeu s'appelle **Carbon-Hydrix**.
 
 **Chaque échec enseigne.** Quand un chantier échoue, le jeu explique pourquoi (« Vos palmiers dattiers sont morts : il fallait créer un couloir de pompe biotique »). Les réussites débloquent des **notes de découverte** tirées d'une frise du climat et de l'écologie, de 1824 à 2022.
 
-## État actuel : la v0.2
+## État actuel : la v0.6
+
+- **Cinématiques vectorielles en boucle & fins ≤ 20 s :** dessins vectoriels animés sur l'écran d'accueil (reverdissement agro-écologique du Sahara et transition culturelle/sobriété au Nord) et pour les deux fins (Félicitations et GAME OVER, avec Revoir/Passer).
+- **Arbres de dépendances par faction & guidage Facile :** trame causale optimisée pour Tropicaux (Éco-campement de chantier en prérequis) et Septentrionaux, surbrillance rouge de blocage (info-bulle du prérequis manquant en Facile) et surbrillance prioritaire en mode Facile.
+- **Cartographie géographique 3 couches & petits logos rangés :** côtes continentales et méridionales, aperçu des couches inférieures dans les plots primaires, zoom Région → Ville/Géo-parcellaire → Quartier/Zone atmosphérique, tâche « Construire un port » (Commercial) avec logo port côtier, logos uniformes pour tous les aménagements finalisés et info-bulles de migration (cause + conséquence en Facile).
+- **Barres de vie des bâtiments & calque ALERTES temps réel :** chaque bâtiment possède une barre de vie (0–100 %) impactée par les rébellions civiles (faible) ou attaques militaires (forte) avec réparation ; le bouton ALERTES active directement le calque temps réel des jauges de vie et marqueurs sur la carte (sans pop-up).
+- **Ergonomie, glisser/défiler tactile & traductions globales en 6 langues :** noms propres sans préfixe RG, barre d'horloge horizontale, défilement tactile fluide, renommages « Caravane de scolarisation nomade » et « Bivouac nocturne d'astronomie », et traduction complète des termes scientifiques et notes de découvertes (FR, EN, IT, JA, PT, ES).
+
+## Historique : la v0.2
 
 ### Nouveautés de la v0.2
 

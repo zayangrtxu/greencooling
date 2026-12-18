@@ -1,6 +1,6 @@
 class_name BotIcon
 extends Button
-## Scroll-friendly RG (RoleGame) character icon button for the left column.
+## Scroll-friendly character icon button for the left column (clean name, NO 'RG' prefix).
 
 var rg_data: Dictionary
 
@@ -20,7 +20,7 @@ func _init(rg: Dictionary) -> void:
 		expand_icon = true
 		icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	else:
-		text = String(rg.get("glyph", "RG"))
+		text = String(rg.get("glyph", "•"))
 		add_theme_font_size_override("font_size", 28)
 		add_theme_color_override("font_color", Ui.TEXT)
-	tooltip_text = I18n.t(String(rg.get("name", "RG")))
+	tooltip_text = I18n.t(String(rg.get("name", "")))
